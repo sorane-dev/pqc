@@ -68,5 +68,6 @@ emitPwaAssets(outDir, config, [
   "assets/ai-labels/partially-modified.svg",
   "assets/ai-labels/basic.svg",
   "data/pqc-faq.json",
+  ...(feed.feature?.artwork?.src ? [feed.feature.artwork.src] : []),
   ...recentArticles,
 ]);
