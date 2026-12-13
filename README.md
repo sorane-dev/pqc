@@ -23,6 +23,14 @@ FAQの原稿は `data/faq.json` に保存します。`entries` で質問・回�
 
 スタイルは `assets/news-edition.css`、表示の切り替えとURLへの条件保存は `assets/news-feed.mjs` にあります。`?view=stories&topic=pki` のようなURLで表示条件を共有できます。
 
+## PWAとWebMCP
+
+このサイトのPWAとWebMCPは `sorane.yaml` で有効になります。最初のオンライン訪問で保存が完了すると、トップ、新着記事（最大30件）、FAQ、関連文書、情報源、サイト内検索をオフラインで開けます。アプリのインストールは、対応ブラウザーのメニューから行います。
+
+WebMCPに対応したブラウザーには、公開ページを検索する `search_site` と、本文・出典・AI生成表示を取得する `read_page` を提供します。サイト独自の検索UIからも、従来どおりFAQを検索できます。
+
+公開用ビルドの最後に、整形後のページとFAQデータ、関連する資産を含めてオフライン用のキャッシュを生成します。公開時は、PWAを実装したsoraneSitesの版を `.github/workflows/site.yml` に固定します。
+
 初期デザインで使用した `assets/network-fiber.webp` は組み込みImageGenで生成したイメージ画像です。
 
 > Use case: photorealistic-natural. A wide 3:2 photographic cover illustration for a Japanese technical newsroom about the transition to post-quantum cryptography. Macro editorial photograph of real optical fiber patch cables curving across a dark server rack, with a tiny number of warm amber status LEDs. The curving light-blue fibers should read at thumbnail size, with the main curve diagonal across center. Midnight petrol blue, cool steel, delicate cyan highlights with natural grain and restrained dramatic directional light. Credible network infrastructure photographed for a serious engineering publication. Clean composition, no humans, no padlocks, no shields, no logos, no words, no graphics overlaid, no watermark. The photo will be cropped as a wide 2.65:1 banner mostly through the vertical center.

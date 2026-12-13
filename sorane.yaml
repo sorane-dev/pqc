@@ -4,9 +4,23 @@ site:
   description: 実装・運用担当者のための耐量子計算機暗号の更新情報と原典
   base_url: https://pqc.sorane.dev
   lang: ja
+  favicon: assets/pqc-icon-192.png
 build:
   content_dir: content
   static_dir: assets
+  pwa:
+    short_name: PQCポータル
+    theme_color: "#14583f"
+    background_color: "#f6f8f7"
+    icon_192: assets/pqc-icon-192.png
+    icon_512: assets/pqc-icon-512.png
+    precache:
+      - faq.html
+      - cms-documents.html
+      - cms-sources.html
+      - assets/news-edition.css
+      - assets/news-feed.mjs
+      - assets/faq-search.mjs
   ai_disclosure:
     show_on_lists: true
   blog:
@@ -18,3 +32,6 @@ build:
     faq_data: true
     catalog: true
     llms_txt: true
+search:
+  webmcp:
+    read_page: true

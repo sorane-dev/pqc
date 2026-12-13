@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/sites
-          ref: da9bbf4905699c72400e39e8c620d5e9f6e68bc4
+          ref: 1c482c30ff27f2f55fff1eb338d3333ac6a996a2
           path: .deps/sites
           persist-credentials: false
 
@@ -46,6 +46,9 @@ jobs:
         run: |
           npm ci --prefix "$SORANE_SITES_REPO"
           node tools/build-public.mjs
+          test -s dist/manifest.webmanifest
+          test -s dist/sw.js
+          test -s dist/assets/webmcp-content.json
           "$SORANE_SITES_REPO/node_modules/.bin/wrangler" versions upload --dry-run --config wrangler.jsonc
 
       - name: Deploy to pqc.sorane.dev
@@ -67,5 +70,18 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           curl --fail --silent --show-error --retry 5 --max-time 20 https://pqc.sorane.dev/ --output /dev/null
-          curl --fail --silent --show-error --retry 5 --max-time 20 https://pqc.sorane.dev/data/pqc-faq.json |
-            cmp - dist/data/pqc-faq.json
+          check_asset() {
+            local path="$1"
+            for attempt in {1..6}; do
+              if curl --fail --silent --show-error --max-time 15 "https://pqc.sorane.dev/$path" |
+                cmp -s - "dist/$path"; then
+                return 0
+              fi
+              if [ "$attempt" -lt 6 ]; then sleep 3; fi
+            done
+            echo "Public asset does not match the build: $path" >&2
+            return 1
+          }
+          for path in data/pqc-faq.json manifest.webmanifest sw.js assets/webmcp-content.json; do
+            check_asset "$path"
+          done
