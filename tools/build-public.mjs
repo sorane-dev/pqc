@@ -1,13 +1,14 @@
 import { execFileSync } from "node:child_process";
 import { cp, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderNewsEdition } from "./render-news-edition.mjs";
 import { loadFaq, writeFaqContent } from "./render-faq.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const engine = resolve(root, process.env.SORANE_SITES_REPO || "../sites-pqc-cms");
 const cli = join(engine, "packages/cli/src/main.ts");
+const engineModule = (path) => import(pathToFileURL(join(engine, path)).href);
 const run = (...args) => execFileSync(process.execPath, args, { cwd: root, stdio: "inherit" });
 
 run("tools/render-catalog.mjs");
@@ -17,7 +18,8 @@ run(cli, "validate", "--cwd", root);
 run(cli, "build", "--cwd", root, "--clean");
 
 const feed = JSON.parse(await readFile(new URL("../data/news-feed.json", import.meta.url), "utf8"));
-await renderNewsEdition(join(root, "dist"), engine, feed, faq);
+const outDir = join(root, "dist");
+const recentArticles = await renderNewsEdition(outDir, engine, feed, faq);
 
 await cp(join(engine, "faq/static/related-search.mjs"), join(root, "dist/assets/faq-related-search.mjs"));
 await writeFile(new URL("../dist/data/pqc-faq.json", import.meta.url), JSON.stringify(faq.data, null, 2) + "\n");
@@ -39,3 +41,18 @@ await writeFile(new URL("../dist/_redirects", import.meta.url), [
   "/archive/ /archive/index.html 200",
   "",
 ].join("\n"));
+
+// Assemble the offline pack after the portal has finished rewriting its pages.
+const [{ loadSoraneConfig }, { emitPwaAssets }] = await Promise.all([
+  engineModule("packages/cli/src/config-load.ts"),
+  engineModule("packages/core/src/pwa.ts"),
+]);
+emitPwaAssets(outDir, loadSoraneConfig(root), [
+  "search.html",
+  "assets/faq-related-search.mjs",
+  "assets/ai-labels/fully-generated.svg",
+  "assets/ai-labels/partially-modified.svg",
+  "assets/ai-labels/basic.svg",
+  "data/pqc-faq.json",
+  ...recentArticles,
+]);

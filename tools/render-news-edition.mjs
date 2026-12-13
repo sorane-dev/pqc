@@ -322,7 +322,8 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
   // Use the same HTML parser installed by the soraneSites build.
   const resolveModule = createRequire(join(engine, "package.json"));
   const { parse, parseFragment, serialize, serializeOuter } = await import(pathToFileURL(resolveModule.resolve("parse5")));
-  const filenames = (await readdir(outDir, { recursive: true })).filter((path) => path.endsWith(".html"));
+  const filenames = (await readdir(outDir, { recursive: true }))
+    .filter((path) => path.endsWith(".html") && path !== "assets/pwa-offline.html");
   const pages = new Map();
   const articles = new Map();
 
@@ -448,4 +449,5 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
 
     await writeFile(join(outDir, path), serialize(document));
   }
+  return news.slice(0, recentLimit).map((item) => item.path);
 }
