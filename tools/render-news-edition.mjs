@@ -2,6 +2,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { glossaryPage } from "./glossary.mjs";
 
 const siteTitle = "PQC移行ポータル";
 const latestTitle = "最新情報";
@@ -11,6 +12,7 @@ const sections = [
   ["index.html", latestTitle],
   [guidePage, guideTag],
   ["cms-documents.html", "関連文書"],
+  [glossaryPage, "用語集"],
   ["faq.html", "FAQ"],
   ["cms-sources.html", "情報源"],
 ];
@@ -52,6 +54,7 @@ const aiLabels = new Map([
   ["basic.svg", "AI関与"],
 ]);
 const localOrigin = "https://portal.invalid/";
+const portalOrigin = new URL(localOrigin).origin;
 const japaneseDate = new Intl.DateTimeFormat("ja-JP", {
   year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
 });
@@ -188,8 +191,9 @@ function siteFooter(prefix, hasArchive) {
 function referenceLinks() {
   const resources = [
     ["cms-documents.html", "関連文書"],
+    [glossaryPage, "用語集"],
     ["faq.html", "実装・運用FAQ"],
-    ["cms-sources.html", "情報源ディレクトリ"],
+    ["cms-sources.html", "情報源"],
     ["feed.xml", "Atom購読"],
   ];
   return `<aside class="feed-resources" aria-labelledby="reference-links-title">
@@ -250,7 +254,7 @@ function frontPage(news, editorial, hasArchive) {
   const available = new Set([...recent, ...featuredStories.flatMap((story) => story.items)].flatMap((item) => item.topics));
   const availableTopics = editorial.topics.filter((topic) => available.has(topic));
   return `<div class="front-page" data-news-feed>
-    <h1 class="visually-hidden">${latestTitle}</h1>
+    <h1>${latestTitle}</h1>
     <div class="feed-layout">
       ${recent.length ? `<section class="feed-panel" aria-label="最新情報">
         <div class="feed-controls">
@@ -324,7 +328,7 @@ function faqSourceDirectory(faq) {
   </details>`;
 }
 
-export async function renderNewsEdition(outDir, engine, editorial, faq) {
+export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
   // Use the same HTML parser installed by the soraneSites build.
   const resolveModule = createRequire(join(engine, "package.json"));
   const { parse, parseFragment, serialize, serializeOuter } = await import(pathToFileURL(resolveModule.resolve("parse5")));
@@ -347,7 +351,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
   function listItem(node, path, link) {
     const href = attr(find(node, link), "href");
     const target = href && new URL(href, new URL(path, localOrigin));
-    const articlePath = target?.origin === new URL(localOrigin).origin && decodeURIComponent(target.pathname.slice(1));
+    const articlePath = target?.origin === portalOrigin && decodeURIComponent(target.pathname.slice(1));
     const article = articles.get(articlePath);
     if (!article) return undefined;
     const badge = find(node, byClass("ai-disclosure-compact"));
@@ -381,6 +385,28 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
       topics: editorial.topics.filter((topic) => topic.tags.some((tag) => item.tags.includes(tag))),
     }));
 
+  const glossaryIndex = required(pages.get(glossaryPage), byClass("glossary-term-index"), "glossary index");
+  if ([...elements(glossaryIndex, byClass("glossary-term-index-item"))].length !== terms.size) {
+    throw new Error("Unexpected number of published glossary terms");
+  }
+  for (const [id, { slug }] of terms) {
+    const page = pages.get(slug + ".html");
+    if (attr(find(page, byClass("glossary-term")), "id") !== id) throw new Error(`Missing term: ${id}`);
+    required(page, byClass("article-sources"), `sources for ${id}`);
+  }
+  for (const [path, document] of pages) {
+    const backlinks = new Set(elements(find(document, byClass("glossary-references")), byTag("a")));
+    for (const link of elements(document, byTag("a"))) {
+      const url = URL.parse(attr(link, "href"), localOrigin + path);
+      if (url?.origin !== portalOrigin) continue;
+      if (!url.pathname.startsWith("/term-") && !backlinks.has(link)) continue;
+      const target = pages.get(url.pathname.slice(1));
+      if (!target || (url.hash && !find(target, (node) => attr(node, "id") === decodeURIComponent(url.hash.slice(1))))) {
+        throw new Error(`Broken term link in ${path}: ${url.href}`);
+      }
+    }
+  }
+
   function setContent(node, markup) {
     node.childNodes = parseFragment(node, markup).childNodes;
     for (const child of node.childNodes) child.parentNode = node;
@@ -407,6 +433,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
     }
     let active = path;
     if (guide) active = guidePage;
+    else if (find(main, byClass("glossary-term-page"))) active = glossaryPage;
     else if (articles.has(path) || /^(archive|tag|page)\//.test(path)) active = "index.html";
 
     let script = "";
@@ -423,6 +450,9 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
       setContent(main, frontPage(news, editorial, pages.has("archive/index.html")));
     } else if (path === guidePage) {
       const reference = required(main, byClass("reference-page"), "technical guides page");
+      // The guide introduction already covers the metadata summary.
+      const guideHeader = required(reference, byClass("reference-header"), "technical guides header");
+      guideHeader.childNodes = guideHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
       const guides = news.filter((item) => item.tags.includes(guideTag));
       setContent(reference, serialize(reference) + feedList(guides, 2));
     } else if (path === "faq.html") {
@@ -470,6 +500,14 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
           ${feedSummary(item, { includeBody: true })}
           ${feedSources(item)}`);
       }
+    }
+
+    // The selected tab already identifies the section visually. Keep the heading for screen readers.
+    if (sections.some(([href]) => href === path)) {
+      const heading = required(main, byTag("h1"), `section heading in ${path}`);
+      const classes = heading.attrs.find((entry) => entry.name === "class");
+      if (classes) classes.value += " visually-hidden";
+      else heading.attrs.push({ name: "class", value: "visually-hidden" });
     }
 
     if (path === "404.html") {

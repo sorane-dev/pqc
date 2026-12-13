@@ -3,6 +3,7 @@ import { cp, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderNewsEdition } from "./render-news-edition.mjs";
+import { glossaryBundle, glossaryPage, loadGlossary, verifyGlossaryIndexes } from "./glossary.mjs";
 import { loadFaq, writeFaqContent } from "./render-faq.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -15,13 +16,15 @@ const run = (...args) => execFileSync(process.execPath, args, { cwd: root, stdio
 
 run("tools/render-catalog.mjs");
 const faq = await loadFaq();
-await writeFaqContent(faq);
+const terms = await loadGlossary(root, engineModule);
+await writeFaqContent(faq, terms);
 run(cli, "validate", "--cwd", root);
 run(cli, "build", "--cwd", root, "--clean");
 
 const feed = JSON.parse(await readFile(new URL("../data/news-feed.json", import.meta.url), "utf8"));
 const outDir = join(root, "dist");
-const recentArticles = await renderNewsEdition(outDir, engine, feed, faq);
+await verifyGlossaryIndexes(outDir, terms, faq);
+const recentArticles = await renderNewsEdition(outDir, engine, feed, faq, terms);
 
 await cp(join(engine, "faq/static/related-search.mjs"), join(root, "dist/assets/faq-related-search.mjs"));
 await cp(join(mark, "assets/sorane-mark.css"), join(root, "dist/assets/sorane-mark.css"));
@@ -52,6 +55,9 @@ const [{ loadSoraneConfig }, { emitPwaAssets }] = await Promise.all([
 ]);
 emitPwaAssets(outDir, loadSoraneConfig(root), [
   "search.html",
+  glossaryPage,
+  glossaryBundle,
+  ...[...terms.values()].map(({ slug }) => slug + ".html"),
   "assets/faq-related-search.mjs",
   "assets/sorane-mark.css",
   "assets/ai-labels/fully-generated.svg",

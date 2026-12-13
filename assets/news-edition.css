@@ -140,8 +140,19 @@ a:hover { text-decoration-thickness: 2px; }
 .footer-content nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; font-size: 0.84rem; }
 
 .article-page, .reference-page, .faq-page, .blog-index, .page-heading, .search { max-width: 52rem; margin-inline: auto; }
-.article-page { max-width: 48rem; }
-.article-page h1, .faq-page h1, .reference-page h1, .blog-header h1, .page-heading h1 { margin: 0 0 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); font-size: clamp(1.65rem, 4.1vw, 2.55rem); font-weight: 780; letter-spacing: -0.018em; line-height: 1.4; }
+.article-page, .glossary-term-page { max-width: 48rem; margin-inline: auto; }
+.glossary-term-header { display: flex; flex-direction: column; }
+.glossary-term-parent { order: -1; margin: 0; font-size: 0.88rem; }
+.glossary-term-title { margin-block: 0.35rem 0; font-size: clamp(1.65rem, 4.1vw, 2.55rem); }
+.glossary-term-description { margin: 0.5rem 0 0; font-size: 1.08rem; color: var(--text); }
+.glossary-definition { line-height: 1.9; }
+.glossary-references h2 { margin: 1.65rem 0 0.5rem; font-size: 1.1rem; }
+.glossary-references ul { margin: 0; padding-inline-start: 1.25rem; }
+.glossary-references li + li { margin-top: 0.45rem; }
+.glossary-term-index-link { font-weight: 700; font-size: 1.1rem; }
+.glossary-term-index-desc { margin: 0.28rem 0 0; color: var(--text); font-size: 0.98rem; }
+.glossary-download { display: inline-block; margin-bottom: 0.8rem; font-size: 0.9rem; }
+.article-page h1, .blog-header h1:not(.visually-hidden), .page-heading h1 { margin: 0 0 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); font-size: clamp(1.65rem, 4.1vw, 2.55rem); font-weight: 780; letter-spacing: -0.018em; line-height: 1.4; }
 .article-page h1 { margin: 0.35rem 0 0.65rem; border: 0; padding: 0; }
 .article-page > header { display: flex; flex-direction: column; }
 .article-page .article-meta { order: -1; }
@@ -200,6 +211,7 @@ a:hover { text-decoration-thickness: 2px; }
 .faq-source-directory li { margin-block: 0.55rem; font-size: 0.87rem; }
 .faq-source-directory li span { display: block; color: var(--muted); font-size: 0.78rem; }
 .reference-body h2 { margin-top: 1.85rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); font-size: 1.2rem; }
+.reference-body > :first-child { margin-top: 0; }
 .reference-body ul { padding-left: 1.4rem; }
 .blog-list { padding: 0; margin: 0; list-style: none; }
 .blog-list > li { margin: 0; padding: 0.8rem 0.15rem; border-bottom: 1px solid var(--border); }
@@ -224,7 +236,8 @@ a:hover { text-decoration-thickness: 2px; }
   .masthead-actions .masthead-feed { display: none; }
   .masthead-actions { gap: 0; }
   .site-brand p { font-size: 0.65rem; }
-  .site-nav a { font-size: 0.82rem; }
+  .site-nav { justify-content: space-between; gap: 0 0.32rem; }
+  .site-nav a { font-size: 0.82rem; padding-inline: 0; }
   .feed-controls { padding-inline: 0.4rem; }
   .feed-views { gap: 0.2rem; }
   .feed-views a { padding-inline: 0.36rem; }
@@ -235,6 +248,10 @@ a:hover { text-decoration-thickness: 2px; }
   .feed-meta time { position: static; font-size: 0.78rem; }
   .faq-search-input-row { font-size: 0.84rem; }
   .faq-filter-row p { margin-inline-start: 0; }
+}
+
+@media (max-width: 22rem) {
+  .site-nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
 }
 
 @media print {

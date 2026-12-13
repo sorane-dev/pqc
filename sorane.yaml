@@ -35,6 +35,7 @@ build:
     index_archive_limit: 8
   outputs:
     faq_data: true
+    glossary_bundle: true
     catalog: true
     llms_txt: true
 search:

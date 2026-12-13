@@ -25,9 +25,17 @@ FAQの原稿は `data/faq.json` に保存します。`entries` で質問・回�
 
 スタイルは `assets/news-edition.css`、表示の切り替えとURLへの条件保存は `assets/news-feed.mjs` にあります。`?view=stories&topic=pki` のようなURLで表示条件を共有できます。
 
+## 用語集
+
+`content/term-<id>.md` に1語ずつ `type: glossary-term` で定義します。`term_id` とファイル名の `<id>` は一致させ、公開後は固定します。表記を改めるときは `title` を変更します。定義の要約は `description`、原典のURLと表題は `sources` に記載します。用例は [ML-KEM](content/term-ml-kem.md) にあります。
+
+記事や別の用語からは `[ML-KEM](term-ml-kem.md)` と書きます。FAQでは `data/faq.json` の該当の質問に `"terms": ["ml-kem", "ml-dsa"]` を指定します。ビルド時に通常のMarkdownリンクに展開し、用語ページに記事や質問への戻り先を表示します。用語の初出や補足が必要な箇所に明示的にリンクを付けます。
+
+一覧は `glossary/terms/index.html`、個別ページは `term-<id>.html` です。一覧から取得できる `okf/glossary.tar.gz` は、索引と公開用語の原稿を含むOKF 0.3バンドルです。
+
 ## PWAとWebMCP
 
-このサイトのPWAとWebMCPは `sorane.yaml` で有効になります。最初のオンライン訪問で保存が完了すると、トップ、新着記事（最大30件）、FAQ、関連文書、情報源、サイト内検索をオフラインで開けます。アプリのインストールは、対応ブラウザーのメニューから行います。
+このサイトのPWAとWebMCPは `sorane.yaml` で有効になります。最初のオンライン訪問で保存が完了すると、トップ、新着記事（最大30件）、FAQ、用語集、関連文書、情報源、サイト内検索をオフラインで開けます。アプリのインストールは、対応ブラウザーのメニューから行います。
 
 WebMCPに対応したブラウザーには、公開ページを検索する `search_site` と、本文・出典・AI生成表示を取得する `read_page` を提供します。サイト独自の検索UIからも、従来どおりFAQを検索できます。
 
