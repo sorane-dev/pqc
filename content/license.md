@@ -2,7 +2,7 @@
 type: reference
 title: ライセンス
 profile: sorane-okf/0.3
-description: PQC移行ポータルの記事とコードの利用条件。
+description: PQC移行メモの記事とコードの利用条件。
 excludeFromList: true
 ---
 

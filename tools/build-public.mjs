@@ -30,7 +30,7 @@ const { loadSoraneConfig } = await engineModule("packages/cli/src/config-load.ts
 const config = loadSoraneConfig(root);
 await verifyGlossaryIndexes(outDir, terms, faq);
 await verifyTopics(outDir, config.build.topics, feed, faq, terms);
-const recentArticles = await renderNewsEdition(outDir, engine, feed, faq, terms);
+const recentArticles = await renderNewsEdition(outDir, engine, config.site, feed, faq, terms);
 
 await cp(join(engine, "faq/static/related-search.mjs"), join(root, "dist/assets/faq-related-search.mjs"));
 await cp(join(mark, "assets/sorane-mark.css"), join(root, "dist/assets/sorane-mark.css"));
@@ -54,7 +54,7 @@ await writeFile(new URL("../dist/_redirects", import.meta.url), [
   "",
 ].join("\n"));
 
-// Assemble the offline pack after the portal has finished rewriting its pages.
+// Assemble the offline pack after rewriting the site pages.
 const { emitPwaAssets } = await engineModule("packages/core/src/pwa.ts");
 emitPwaAssets(outDir, config, [
   "search.html",

@@ -1,6 +1,6 @@
 ---
 type: index
-title: PQC移行ポータル
+title: PQC移行メモ
 profile: sorane-okf/0.3
 ---
 
