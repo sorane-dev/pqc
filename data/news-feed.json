@@ -1,5 +1,6 @@
 {
   "topics": [
+    { "id": "technical-guides", "title": "技術解説", "tags": ["技術解説"] },
     { "id": "tls", "title": "TLS", "tags": ["TLS"] },
     { "id": "ssh", "title": "SSH", "tags": ["SSH", "OpenSSH"] },
     { "id": "pki", "title": "証明書・PKI", "tags": ["PKI", "証明書"] },
