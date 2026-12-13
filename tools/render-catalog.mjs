@@ -21,7 +21,7 @@ const { documents } = await data("documents");
 const { sources } = await data("sources");
 const sourceCategories = [...new Set(sources.map(source => source.category || "その他"))];
 await Promise.all([
-  writePage("cms-documents", "重要文書", [
+  writePage("cms-documents", "関連文書", [
     "PQC移行の実装・運用に使う原典です。ニュース収集の起点より前の文書も掲載します。",
     ...[...new Set(documents.map(doc => doc.kind))].map(kind => [
       `## ${kind}`,
@@ -38,6 +38,6 @@ await Promise.all([
       sources.filter(source => (source.category || "その他") === category).map(source =>
         `- [${source.title}](${source.homepage})${source.feed ? `（[購読フィード](${source.feed})）` : ""}`).join("\n"),
     ].join("\n\n")),
-    "標準化団体や行政機関の参照先は [重要文書](cms-documents.html) に掲載しています。",
+    "標準化団体や行政機関の参照先は [関連文書](cms-documents.html) に掲載しています。",
   ].join("\n\n")),
 ]);

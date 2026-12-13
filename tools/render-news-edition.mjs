@@ -7,7 +7,7 @@ const siteTitle = "PQC移行ポータル";
 const latestTitle = "最新情報";
 const sections = [
   ["index.html", latestTitle],
-  ["cms-documents.html", "重要文書"],
+  ["cms-documents.html", "関連文書"],
   ["faq.html", "FAQ"],
   ["cms-sources.html", "情報源"],
 ];
@@ -184,7 +184,7 @@ function siteFooter(prefix, hasArchive) {
 
 function referenceLinks() {
   const resources = [
-    ["cms-documents.html", "重要文書"],
+    ["cms-documents.html", "関連文書"],
     ["faq.html", "実装・運用FAQ"],
     ["cms-sources.html", "情報源ディレクトリ"],
     ["feed.xml", "Atom購読"],

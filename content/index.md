@@ -6,7 +6,7 @@ profile: sorane-okf/0.3
 
 耐量子計算機暗号（PQC）の実装、移行方針、関連する規制を追います。TLS・SSH、証明書、Bitcoinなどの暗号資産、AI各社の動向、量子計算の輸出管理を原典とともに掲載します。
 
-- [重要文書](cms-documents.html) — 標準、移行ガイド、国内の調達・運用資料
+- [関連文書](cms-documents.html) — 標準、移行ガイド、国内の調達・運用資料
 - [FAQ](faq.html) — 自分のシステムで最初に確認すること
 - [情報源](cms-sources.html) — 更新を追う公式サイト
 - [サイト内検索](search.html) · [Atom購読](feed.xml)
