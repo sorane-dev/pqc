@@ -177,11 +177,12 @@ function siteHeader(prefix, active, current) {
   <nav class="site-width site-nav" aria-label="主要メニュー">${nav}</nav>`;
 }
 
-function siteFooter(prefix, hasArchive) {
+function siteFooter(prefix, hasArchive, footerInfo) {
   return `<div class="site-width footer-content">
     <div><a class="footer-title" href="${prefix}index.html">${siteTitle}</a>
       <p>ニュース収録開始 <time datetime="2026-12-01">2026年12月1日</time>（日本時間）</p></div>
-    <nav aria-label="サイト情報">
+    ${footerInfo}
+    <nav aria-label="購読とアーカイブ">
       ${hasArchive ? `<a href="${prefix}archive/index.html">年別アーカイブ</a>` : ""}
       <a href="${prefix}feed.xml">Atom購読</a>
     </nav>
@@ -444,7 +445,12 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     setContent(head, serialize(head) + `${markStyles}<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
     setContent(header, siteHeader(prefix, active, path));
     const footerMetadata = find(footer, byClass("site-footer-meta"));
-    setContent(footer, siteFooter(prefix, pages.has("archive/index.html")) + (footerMetadata ? serializeOuter(footerMetadata) : ""));
+    const footerInfo = find(footer, byClass("site-footer-info"));
+    setContent(footer, siteFooter(
+      prefix,
+      pages.has("archive/index.html"),
+      footerInfo ? serializeOuter(footerInfo) : "",
+    ) + (footerMetadata ? serializeOuter(footerMetadata) : ""));
 
     if (path === "index.html") {
       setContent(main, frontPage(news, editorial, pages.has("archive/index.html")));

@@ -1,0 +1,23 @@
+name: 訂正・情報提供
+description: 記事の訂正、掲載候補の情報提供、サイトの不具合を知らせる
+body:
+  - type: markdown
+    attributes:
+      value: 投稿は公開されます。個人情報や組織内の非公開情報の記載は避けてください。
+  - type: input
+    id: page
+    attributes:
+      label: 対象ページのURL
+      description: 対象となるページがある場合は、そのURLを記載してください。
+  - type: textarea
+    id: details
+    attributes:
+      label: 内容
+      description: 訂正や情報提供の内容、または発生した不具合を教えてください。
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 参考資料
+      description: 参考になる公開資料のURLがあれば添えてください。

@@ -15,7 +15,7 @@ concurrency:
 
 env:
   SORANE_SITES_REPO: .deps/sites
-  SORANE_SITES_COMMIT: 7e2bbb9668330eb3ee7348fffda1f9e30eed54a5
+  SORANE_SITES_COMMIT: 76ff272bf1819f00ebe43779c0116e030a3022f2
   SORANE_MARK_REPO: .deps/mark
   SORANE_MARK_COMMIT: 3a90fbb76f4e518648a915894ec478c1f0c9c0d2
   WRANGLER_SEND_METRICS: "false"
@@ -75,6 +75,8 @@ jobs:
           test -s dist/manifest.webmanifest
           test -s dist/sw.js
           test -s dist/assets/webmcp-content.json
+          grep -Fq '運営 空音プロジェクト' dist/index.html
+          grep -Fq 'https://github.com/sorane-dev/pqc/issues/new/choose' dist/about.html
           grep -Fq 'class="prompt-preview"' dist/portal-tls.html
           grep -Fq 'class="command-block"' dist/portal-tls.html
           grep -Fq 'class="diagram diagram--ascii-art"' dist/portal-tls.html
