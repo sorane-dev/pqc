@@ -108,6 +108,7 @@
     {
       "title": "暗号研究を受けた移行方針",
       "articles": [
+        "ny-psc-utilities-2026-12-12.html",
         "new-zealand-ncsc-2026-12-04.html",
         "anssi-2026-12-04.html",
         "csa-singapore-2026-12-04.html",
@@ -139,6 +140,7 @@
     {
       "title": "AI各社の暗号対応と利用・公開方針",
       "articles": [
+        "cryptographers-letter-2026-12-11.html",
         "anthropic-policy-2026-12-08.html",
         "microsoft-ai-2026-12-08.html",
         "openai-anthropic-2026-12-05.html"
@@ -149,6 +151,12 @@
       "articles": [
         "us-bis-quantum-2026-12-12.html",
         "sipri-2026-12-08.html"
+      ]
+    },
+    {
+      "title": "暗号資産業界の耐量子ロードマップ",
+      "articles": [
+        "blockchain-association-2026-12-09.html"
       ]
     }
   ]
