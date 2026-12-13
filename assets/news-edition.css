@@ -153,6 +153,15 @@ a:hover { text-decoration-thickness: 2px; }
 .ai-disclosure-title { margin: 0; font-weight: 750; }
 .ai-disclosure-detail, .ai-disclosure-meta { margin: 0.1rem 0 0; color: var(--muted); }
 .article-body, .reference-body, .faq-answer { line-height: 1.9; }
+.article-body .diagram { margin-inline: 0; }
+.article-body .prompt-preview { border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem; background: var(--surface); }
+.article-body .prompt-preview pre { margin: 0.5rem 0; padding: 0; background: transparent; font: inherit; line-height: 1.65; }
+.article-body .prompt-preview pre code { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.prompt-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.75rem; font-size: 0.85rem; }
+.prompt-controls button { font: inherit; color: var(--link); background: var(--paper); border: 1px solid var(--border); border-radius: 4px; padding: 0.25rem 0.65rem; cursor: pointer; }
+.prompt-controls button:hover { border-color: var(--link); }
+.prompt-controls [role="status"] { color: var(--muted); }
+.article-body .sorane-spec { overflow-wrap: anywhere; }
 .article-sources { margin-top: 2rem; padding: 0.8rem 1rem; border: 1px solid var(--border); background: var(--surface); }
 .article-sources h2 { margin: 0; font-size: 1rem; }
 .article-sources ul { margin: 0.45rem 0 0; padding-left: 1.2rem; }

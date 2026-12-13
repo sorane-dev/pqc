@@ -32,6 +32,28 @@ sources:
 
 TLSの項目は、測定日時、ホスト名、クライアントを持つ観測記録として扱う。ポータルで `X25519MLKEM768` と `X25519` を指定して接続した際は、どちらのサーバー認証署名もECDSAだった。[前回のTLS測定](portal-tls.html)と同じ条件をCBOMに残しておくと、証明書更新後にも比較できる。
 
+[公開CBOM](build-evidence/cbom.json)から、ハイブリッド鍵交換を観測した1件を抜き出す。TLSのバージョンと、観測した鍵交換・認証署名を同じ行で読める。
+
+```cyclonedx preview view=crypto title="PQCポータルのCBOM抜粋"
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {"component": {"type": "application", "name": "PQC移行ポータル"}},
+  "components": [{
+    "type": "cryptographic-asset",
+    "name": "TLS 1.3 for pqc.sorane.dev with X25519MLKEM768",
+    "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "tls", "version": "1.3"}},
+    "properties": [
+      {"name": "測定日時", "value": "2026-12-13T16:42:11+09:00"},
+      {"name": "クライアント", "value": "OpenSSL 3.5.10"},
+      {"name": "鍵交換グループ", "value": "X25519MLKEM768"},
+      {"name": "認証署名", "value": "ecdsa_secp256r1_sha256"}
+    ]
+  }]
+}
+```
+
 ## 署名を確認した成果物を配信する
 
 ビルドジョブで三つの部品表を生成し、ハッシュ一覧の `site-manifest.json` と一緒にCI成果物として保存する。PQCポータルでは、ビルドと別のジョブでSLSAのattesterがCI成果物を取得し、一覧そのものを含む各ファイルをハッシュして署名付き来歴を作る。デプロイ前に、署名主体、ビルドしたワークフロー、コミット、一覧に載る各ファイルを照合する。公開後には部品表・ハッシュ一覧・来歴をHTTPSで取得し、CI成果物と比較した。
@@ -63,6 +85,21 @@ jq -er '.files[] | select(.path == "build-evidence/cbom.json") |
 ```
 
 証拠を集める間にサイトが更新されることもある。署名された一覧と取得したファイルが一致しないときは、一組まとめて取得し直すと、新旧の混在を切り分けられる。
+
+照合結果から運用記録を作るときは、手元の検証器の出力とCBOMの該当項目を次のプロンプトに添える。
+
+```prompt title="CBOMの照合と再測定の記録をまとめる"
+次の出力をもとに、配信時の確認記録を作ってください。
+1. SLSAの検証結果と確認できたビルド元
+2. CBOMのSHA-256照合結果
+3. CBOMのTLS観測日時、鍵交換グループ、認証署名
+4. 今回の測定で前回から変わった点と、次に確認する項目
+
+コマンドの出力を根拠にし、出力が不足している項目は「未確認」としてください。
+署名の検証結果とTLS接続の測定結果を別の欄に記録してください。
+
+[slsa-verifierとshasumの出力、CBOMの該当行、今回のTLS測定結果を貼り付ける]
+```
 
 ## 次に見直す項目
 
