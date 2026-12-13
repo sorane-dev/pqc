@@ -2,6 +2,8 @@
 
 実装・運用を担う技術者向けの試作です。ニュースの収集起点は2026年12月1日 00:00 JSTです。公開時期の古い現行規格やガイドは、重要文書台帳に加えます。初期掲載ニュースは原典を確認した選集です。
 
+記事の訂正や掲載候補の情報提供は [GitHub Issues](https://github.com/sorane-dev/pqc/issues/new/choose) で受け付けます。対象ページのURLと、参考となる公開資料を添えてください。記事や用語集の修正はプルリクエストでも提案できます。
+
 ## ローカルプレビュー
 
 soraneSitesのチェックアウトとNode.jsが必要です。CIは `.node-version` と `.github/workflows/site.yml` に記載したsoraneSitesのコミットを使います。ローカルで別のsoraneSitesチェックアウトを使う場合は、依存関係をインストールし、そのディレクトリを `SORANE_SITES_REPO` で指定します。
@@ -53,7 +55,7 @@ WebMCPに対応したブラウザーには、公開ページを検索する `sea
 
 CIは、配信ファイルのSBOM、ジェネレーターのロックファイルから作ったSBOM、CBOM、配信ファイルのSHA-256一覧と署名済みビルド来歴を `/build-evidence/` に出力します。デプロイはCIの `pqc-portal-dist` を受け取り、来歴の署名、作成したワークフローとコミット、一覧に記録されたファイルを照合してから公開します。CBOMのTLS項目には `data/tls-observations.json` の測定日時とクライアントを記載します。
 
-本番の来歴を署名すると、非公開リポジトリの名前がSigstoreの公開透明性ログに記録されます。来歴の対象は `site-manifest.json` を含む `pqc-portal-dist` 内の各ファイルです。
+本番の来歴を署名すると、GitHub Actionsで使ったリポジトリ名がSigstoreの公開透明性ログに記録されます。来歴の対象は `site-manifest.json` を含む `pqc-portal-dist` 内の各ファイルです。
 
 ## soraneSitesのCMSで試す
 

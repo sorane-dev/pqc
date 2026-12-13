@@ -6,6 +6,15 @@ site:
   google_analytics_id: G-9NGPSGN9HD
   lang: ja
   favicon: assets/pqc-icon-192.png
+  organization:
+    name: 空音プロジェクト
+    type: Organization
+  contact:
+    url: https://github.com/sorane-dev/pqc/issues/new/choose
+  footer:
+    about_page: about.html
+    show_organization: true
+    show_contact: true
 build:
   content_dir: content
   static_dir: assets
@@ -23,6 +32,7 @@ build:
       - faq.html
       - cms-documents.html
       - cms-sources.html
+      - about.html
       - assets/news-edition.css
       - assets/news-feed.mjs
       - assets/faq-search.mjs
