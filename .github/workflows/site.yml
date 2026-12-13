@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
-      manifest_sha256: ${{ steps.evidence.outputs.manifest_sha256 }}
+      subjects: ${{ steps.evidence.outputs.subjects }}
     steps:
       - name: Check out the portal
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -64,8 +64,8 @@ jobs:
             --hash-usage "PWA offline cache version (soraneSites packages/core/src/pwa.ts)" \
             --build-sbom "$RUNNER_TEMP/build-sbom.json" \
             --tls-observations data/tls-observations.json
-          digest="$(sha256sum dist/build-evidence/site-manifest.json | cut -d ' ' -f 1)"
-          echo "manifest_sha256=$digest" >> "$GITHUB_OUTPUT"
+          subjects="$(cd dist/build-evidence && sha256sum site-manifest.json | base64 -w0)"
+          printf 'subjects=%s\n' "$subjects" >> "$GITHUB_OUTPUT"
 
       - name: Dry-run the Workers upload
         run: |
@@ -79,9 +79,24 @@ jobs:
           if-no-files-found: error
           include-hidden-files: true
 
+  provenance:
+    name: Sign the site manifest
+    needs: [build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      actions: read
+      contents: write # The generator declares this for its optional release job.
+      id-token: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      base64-subjects: ${{ needs.build.outputs.subjects }}
+      provenance-name: site-provenance.intoto.jsonl
+      # The repository owner approved recording its identity in public Rekor.
+      private-repository: true
+
   deploy:
     name: Deploy the verified build
-    needs: [build]
+    needs: [build, provenance]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -115,11 +130,28 @@ jobs:
           name: pqc-portal-dist
           path: dist
 
-      - name: Verify the manifest and every file selected for deployment
-        env:
-          MANIFEST_SHA256: ${{ needs.build.outputs.manifest_sha256 }}
+      - name: Download signed provenance
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.provenance.outputs.provenance-name }}
+          path: dist/build-evidence
+
+      - name: Verify provenance and every file selected for deployment
         run: |
-          echo "$MANIFEST_SHA256  dist/build-evidence/site-manifest.json" | sha256sum --check
+          verifier="$RUNNER_TEMP/slsa-verifier"
+          curl --fail --silent --show-error --location \
+            https://github.com/slsa-framework/slsa-verifier/releases/download/v2.7.1/slsa-verifier-linux-amd64 \
+            --output "$verifier"
+          echo "946dbec729094195e88ef78e1734324a27869f03e2c6bd2f61cbc06bd5350339  $verifier" | sha256sum --check
+          chmod +x "$verifier"
+          evidence=dist/build-evidence
+          "$verifier" verify-artifact "$evidence/site-manifest.json" \
+            --provenance-path "$evidence/site-provenance.intoto.jsonl" \
+            --source-uri github.com/sorane-dev/pqc --source-branch main \
+            --builder-id https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml \
+            --print-provenance |
+            jq -e --arg commit "$GITHUB_SHA" \
+              '.predicate.invocation.configSource | .digest.sha1 == $commit and .entryPoint == ".github/workflows/site.yml"'
           node "$SORANE_SITES_REPO/scripts/site-build-evidence.mjs" verify \
             --dist dist --source "github.com/sorane-dev/sites@$SORANE_SITES_COMMIT"
 
@@ -155,6 +187,6 @@ jobs:
           for path in data/pqc-faq.json manifest.webmanifest sw.js assets/webmcp-content.json; do
             check_asset "$path"
           done
-          for file in site-manifest.json sbom.json build-sbom.json cbom.json; do
+          for file in site-manifest.json site-provenance.intoto.jsonl sbom.json build-sbom.json cbom.json; do
             check_asset "build-evidence/$file"
           done
