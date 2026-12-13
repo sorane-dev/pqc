@@ -15,6 +15,7 @@ build:
     icon_192: assets/pqc-icon-192.png
     icon_512: assets/pqc-icon-512.png
     precache:
+      - technical-guides.html
       - faq.html
       - cms-documents.html
       - cms-sources.html

@@ -96,9 +96,9 @@ a:hover { text-decoration-thickness: 2px; }
 .feed-meta time { position: absolute; inset-inline-start: 0; color: var(--muted); font-size: 0.86rem; font-weight: 675; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .feed-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.55rem; color: var(--muted); font-size: 0.76rem; line-height: 1.35; }
 .feed-topic { padding: 0.05rem 0.36rem; border-radius: 3px; background: var(--wash); }
-.feed-entry h3, .feed-entry h4 { margin: 0.28rem 0 0; font-size: clamp(0.99rem, 1.5vw, 1.11rem); font-weight: 740; line-height: 1.42; letter-spacing: -0.008em; }
-.feed-entry h3 a, .feed-entry h4 a, .blog-list h2 a { color: var(--text); text-decoration: none; }
-.feed-entry h3 a:hover, .feed-entry h4 a:hover, .blog-list h2 a:hover { color: var(--link); text-decoration: underline; }
+.feed-entry :is(h2, h3, h4) { margin: 0.28rem 0 0; font-size: clamp(0.99rem, 1.5vw, 1.11rem); font-weight: 740; line-height: 1.42; letter-spacing: -0.008em; }
+.feed-entry :is(h2, h3, h4) a, .blog-list h2 a { color: var(--text); text-decoration: none; }
+.feed-entry :is(h2, h3, h4) a:hover, .blog-list h2 a:hover { color: var(--link); text-decoration: underline; }
 .feed-summary { max-width: 44rem; margin-top: 0.46rem; font-size: 0.93rem; line-height: 1.72; }
 .feed-summary > * { margin: 0; }
 .feed-summary > * + * { margin-top: 0.42rem; }

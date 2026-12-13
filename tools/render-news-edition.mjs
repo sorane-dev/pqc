@@ -5,8 +5,11 @@ import { pathToFileURL } from "node:url";
 
 const siteTitle = "PQC移行ポータル";
 const latestTitle = "最新情報";
+const guideTag = "技術解説";
+const guidePage = "technical-guides.html";
 const sections = [
   ["index.html", latestTitle],
+  [guidePage, guideTag],
   ["cms-documents.html", "関連文書"],
   ["faq.html", "FAQ"],
   ["cms-sources.html", "情報源"],
@@ -160,7 +163,7 @@ function siteHeader(prefix, active, current) {
     <div class="site-width masthead-content">
       <div class="site-brand">
         <a class="site-title" href="${prefix}index.html"><span class="brand-acronym">PQC</span>移行ポータル</a>
-        <p>耐量子計算機暗号の実装・運用ニュース</p>
+        <p>耐量子計算機暗号の実装・運用情報</p>
       </div>
       <div class="masthead-actions">
         <a href="${prefix}search.html"${current === "search.html" ? ' aria-current="page"' : ""}>${searchIcon()}検索</a>
@@ -203,11 +206,12 @@ function feedSummary(item, { includeBody = false } = {}) {
 
 function feedSources(item) {
   if (!item.sources.length) return "";
+  const sourceLabel = item.tags.includes(guideTag) ? "参考資料" : "原典";
   const links = item.sources.map(({ href, title }) => {
     const label = html(title || new URL(href).hostname);
-    return `<li><a href="${html(href)}" aria-label="原典 ${label}">${label} <span aria-hidden="true">↗</span></a></li>`;
+    return `<li><a href="${html(href)}" aria-label="${sourceLabel} ${label}">${label} <span aria-hidden="true">↗</span></a></li>`;
   });
-  return `<div class="feed-entry-links"><span>原典</span><ul role="list">${links.join("")}</ul></div>`;
+  return `<div class="feed-entry-links"><span>${sourceLabel}</span><ul role="list">${links.join("")}</ul></div>`;
 }
 
 function feedList(items, headingLevel) {
@@ -237,16 +241,18 @@ function frontPage(news, editorial, hasArchive) {
   const stories = editorial.stories.map((story) => ({
     title: story.title,
     items: news.filter((item) => story.articles.includes(item.path)),
-  })).filter((story) => story.items.length)
+  }));
+  const ungrouped = recent.filter((item) => !groupedPaths.has(item.path) && !item.tags.includes(guideTag));
+  stories.push({ title: guideTag, items: recent.filter((item) => item.tags.includes(guideTag)) });
+  const featuredStories = stories.filter((story) => story.items.length)
     .sort((a, b) => (b.items[0].date ?? "").localeCompare(a.items[0].date ?? ""));
-  const ungrouped = recent.filter((item) => !groupedPaths.has(item.path));
-  if (ungrouped.length) stories.push({ title: "個別のニュース", items: ungrouped });
-  const available = new Set([...recent, ...stories.flatMap((story) => story.items)].flatMap((item) => item.topics));
+  if (ungrouped.length) featuredStories.push({ title: "個別のニュース", items: ungrouped });
+  const available = new Set([...recent, ...featuredStories.flatMap((story) => story.items)].flatMap((item) => item.topics));
   const availableTopics = editorial.topics.filter((topic) => available.has(topic));
   return `<div class="front-page" data-news-feed>
     <h1 class="visually-hidden">${latestTitle}</h1>
     <div class="feed-layout">
-      ${recent.length ? `<section class="feed-panel" aria-label="ニュースフィード">
+      ${recent.length ? `<section class="feed-panel" aria-label="最新情報">
         <div class="feed-controls">
           <nav class="feed-views" aria-label="表示方法">
             <a href="#news-latest" data-feed-view="latest">新着順</a>
@@ -268,13 +274,13 @@ function frontPage(news, editorial, hasArchive) {
         </section>
         <section id="news-stories" data-feed-panel="stories" aria-labelledby="news-stories-title">
           <h2 class="visually-hidden" id="news-stories-title">話題別</h2>
-          ${stories.map(({ title, items }) => `<section class="feed-story" data-feed-story>
+          ${featuredStories.map(({ title, items }) => `<section class="feed-story" data-feed-story>
             <h3>${html(title)} <span data-feed-story-count>${items.length}件</span></h3>
             ${feedList(items, 4)}
           </section>`).join("")}
         </section>
         ${hasArchive ? `<div class="feed-archive"><a href="archive/index.html">年別アーカイブ <span aria-hidden="true">→</span></a>${news.length > recentLimit ? `<span>新着順は最新${recentLimit}件を表示</span>` : ""}</div>` : ""}
-      </section>` : '<p class="feed-empty">掲載中のニュースはありません。</p>'}
+      </section>` : '<p class="feed-empty">掲載中の記事はありません。</p>'}
       ${referenceLinks()}
     </div>
   </div>`;
@@ -331,7 +337,11 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
     const document = parse(await readFile(join(outDir, path), "utf8"));
     pages.set(path, document);
     const article = find(document, byClass("article-page"));
-    if (article && !hasClass(article, "not-found-page")) articles.set(path, articleData(document, article, serializeOuter));
+    if (article && !hasClass(article, "not-found-page")) {
+      const entry = articleData(document, article, serializeOuter);
+      if (entry.tags.includes(guideTag)) entry.publisher = siteTitle;
+      articles.set(path, entry);
+    }
   }
 
   function listItem(node, path, link) {
@@ -382,7 +392,9 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
     const header = required(document, byClass("site-header"), "site header");
     const main = required(document, byTag("main"), "main content");
     const footer = required(document, byClass("site-footer"), "site footer");
-    const active = articles.has(path) || /^(archive|tag|page)\//.test(path) ? "index.html" : path;
+    let active = path;
+    if (articles.get(path)?.tags.includes(guideTag)) active = guidePage;
+    else if (articles.has(path) || /^(archive|tag|page)\//.test(path)) active = "index.html";
 
     const script = path === "faq.html" ? "faq-search.mjs" : path === "index.html" && news.length ? "news-feed.mjs" : "";
     setContent(head, serialize(head) + `<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
@@ -392,6 +404,10 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
 
     if (path === "index.html") {
       setContent(main, frontPage(news, editorial, pages.has("archive/index.html")));
+    } else if (path === guidePage) {
+      const reference = required(main, byClass("reference-page"), "technical guides page");
+      const guides = news.filter((item) => item.tags.includes(guideTag));
+      setContent(reference, serialize(reference) + feedList(guides, 2));
     } else if (path === "faq.html") {
       const faqPage = required(main, byClass("faq-page"), "FAQ page");
       const faqHeader = required(faqPage, byClass("faq-header"), "FAQ header");
