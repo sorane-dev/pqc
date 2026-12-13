@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/sites
-          ref: 16176628fd1a46abf125e885b9228836d716c7bf
+          ref: 1c482c30ff27f2f55fff1eb338d3333ac6a996a2
           path: .deps/sites
           persist-credentials: false
 
