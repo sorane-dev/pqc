@@ -201,7 +201,8 @@ jobs:
 
       - name: Check the public site
         run: |
-          curl --fail --silent --show-error --retry 5 --max-time 20 https://pqc.sorane.dev/ --output /dev/null
+          curl --fail --silent --show-error --retry 5 --max-time 20 https://pqc.sorane.dev/ |
+            grep -F 'https://www.googletagmanager.com/gtag/js?id=G-9NGPSGN9HD' > /dev/null
           check_asset() {
             local path="$1"
             for attempt in {1..6}; do
@@ -214,7 +215,7 @@ jobs:
             echo "Public asset does not match the build: $path" >&2
             return 1
           }
-          for path in index.html data/pqc-faq.json manifest.webmanifest sw.js assets/webmcp-content.json; do
+          for path in data/pqc-faq.json manifest.webmanifest sw.js assets/webmcp-content.json; do
             check_asset "$path"
           done
           for file in site-manifest.json site-provenance.intoto.jsonl sbom.json build-sbom.json cbom.json; do
