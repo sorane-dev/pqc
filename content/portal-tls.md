@@ -28,7 +28,7 @@ sources:
 
 | 提示したグループ | 選ばれたグループ | サーバーの認証署名 |
 | --- | --- | --- |
-| `X25519MLKEM768` | `X25519MLKEM768` | `ecdsa_secp256r1_sha256` |
+| `[X25519MLKEM768](term-x25519mlkem768.md)` | `X25519MLKEM768` | `ecdsa_secp256r1_sha256` |
 | `X25519` | `X25519` | `ecdsa_secp256r1_sha256` |
 
 [耐量子ハイブリッド鍵交換](term-hybrid-key-exchange.md)では、X25519と[ML-KEM-768](term-ml-kem.md)を組み合わせて通信鍵を確立する。今回の接続では、どちらのグループでも暗号スイートは `TLS_AES_256_GCM_SHA384` だった。TLS 1.3で鍵交換の耐量子対応を調べるときは、暗号スイートと併せて、実際に選ばれたグループを確認する。
