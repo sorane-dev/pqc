@@ -13,14 +13,18 @@ concurrency:
   group: pqc-portal-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  SORANE_SITES_REPO: .deps/sites
+  SORANE_SITES_COMMIT: 493d44c3fe84639754586734a87765dd2af256fc
+  WRANGLER_SEND_METRICS: "false"
+
 jobs:
-  site:
-    name: Build and deploy
+  build:
+    name: Build and validate
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      SORANE_SITES_REPO: .deps/sites
-      WRANGLER_SEND_METRICS: "false"
+    outputs:
+      manifest_sha256: ${{ steps.evidence.outputs.manifest_sha256 }}
     steps:
       - name: Check out the portal
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,7 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sorane-dev/sites
-          ref: 1c482c30ff27f2f55fff1eb338d3333ac6a996a2
+          ref: ${{ env.SORANE_SITES_COMMIT }}
           path: .deps/sites
           persist-credentials: false
 
@@ -49,10 +53,77 @@ jobs:
           test -s dist/manifest.webmanifest
           test -s dist/sw.js
           test -s dist/assets/webmcp-content.json
+
+      - name: Generate SBOM, CBOM and deploy manifest
+        id: evidence
+        run: |
+          npm --prefix "$SORANE_SITES_REPO" sbom --package-lock-only --sbom-format=cyclonedx > "$RUNNER_TEMP/build-sbom.json"
+          node "$SORANE_SITES_REPO/scripts/site-build-evidence.mjs" prepare \
+            --dist dist --name "PQC移行ポータル" \
+            --source "github.com/sorane-dev/sites@$SORANE_SITES_COMMIT" \
+            --hash-usage "PWA offline cache version (soraneSites packages/core/src/pwa.ts)" \
+            --build-sbom "$RUNNER_TEMP/build-sbom.json" \
+            --tls-observations data/tls-observations.json
+          digest="$(sha256sum dist/build-evidence/site-manifest.json | cut -d ' ' -f 1)"
+          echo "manifest_sha256=$digest" >> "$GITHUB_OUTPUT"
+
+      - name: Dry-run the Workers upload
+        run: |
           "$SORANE_SITES_REPO/node_modules/.bin/wrangler" versions upload --dry-run --config wrangler.jsonc
 
+      - name: Upload the static deployment artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pqc-portal-dist
+          path: dist
+          if-no-files-found: error
+          include-hidden-files: true
+
+  deploy:
+    name: Deploy the verified build
+    needs: [build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the portal deployment configuration
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out soraneSites deployment tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sorane-dev/sites
+          ref: ${{ env.SORANE_SITES_COMMIT }}
+          path: .deps/sites
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: .deps/sites/package-lock.json
+
+      - name: Install the pinned deployment tools
+        run: npm ci --prefix "$SORANE_SITES_REPO"
+
+      - name: Download the static deployment artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: pqc-portal-dist
+          path: dist
+
+      - name: Verify the manifest and every file selected for deployment
+        env:
+          MANIFEST_SHA256: ${{ needs.build.outputs.manifest_sha256 }}
+        run: |
+          echo "$MANIFEST_SHA256  dist/build-evidence/site-manifest.json" | sha256sum --check
+          node "$SORANE_SITES_REPO/scripts/site-build-evidence.mjs" verify \
+            --dist dist --source "github.com/sorane-dev/sites@$SORANE_SITES_COMMIT"
+
       - name: Deploy to pqc.sorane.dev
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -67,7 +138,6 @@ jobs:
             jq -e --arg version "$version" '.versions == [{version_id: $version, percentage: 100}]'
 
       - name: Check the public site
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           curl --fail --silent --show-error --retry 5 --max-time 20 https://pqc.sorane.dev/ --output /dev/null
           check_asset() {
@@ -84,4 +154,7 @@ jobs:
           }
           for path in data/pqc-faq.json manifest.webmanifest sw.js assets/webmcp-content.json; do
             check_asset "$path"
+          done
+          for file in site-manifest.json sbom.json build-sbom.json cbom.json; do
+            check_asset "build-evidence/$file"
           done
