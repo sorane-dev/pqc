@@ -73,8 +73,10 @@ jobs:
           test -s dist/sw.js
           test -s dist/assets/webmcp-content.json
           grep -Fq 'class="prompt-preview"' dist/portal-tls.html
+          grep -Fq 'class="command-block"' dist/portal-tls.html
           grep -Fq 'class="diagram diagram--ascii-art"' dist/portal-tls.html
           grep -Fq 'class="prompt-preview"' dist/portal-supply-chain.html
+          grep -Fq 'class="command-block"' dist/portal-supply-chain.html
           grep -Fq 'Cryptographic assets' dist/portal-supply-chain.html
 
       - name: Generate SBOM, CBOM and deploy manifest

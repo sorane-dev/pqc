@@ -25,7 +25,7 @@ build:
       - assets/news-edition.css
       - assets/news-feed.mjs
       - assets/faq-search.mjs
-      - assets/prompt-copy.mjs
+      - assets/article-copy.mjs
   ai_disclosure:
     show_on_lists: true
   blog:
