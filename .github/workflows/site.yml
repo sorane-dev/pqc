@@ -19,7 +19,7 @@ env:
   SORANE_SITES_REPO: .deps/sites
   SORANE_SITES_COMMIT: 9692564b3cf247315b13edf7b15ef9ac54f10204
   SORANE_MARK_REPO: .deps/mark
-  SORANE_MARK_COMMIT: 3a90fbb76f4e518648a915894ec478c1f0c9c0d2
+  SORANE_MARK_COMMIT: 70c18d3d876068a558a2f2e049489dd80d44622f
   WRANGLER_SEND_METRICS: "false"
 
 jobs:
@@ -90,7 +90,8 @@ jobs:
           grep -Fq 'class="diagram diagram--ascii-art"' dist/portal-tls.html
           grep -Fq 'class="prompt-preview"' dist/portal-supply-chain.html
           grep -Fq 'class="command-block"' dist/portal-supply-chain.html
-          grep -Fq 'Cryptographic assets' dist/portal-supply-chain.html
+          grep -Fq 'class="cyclonedx-section"' dist/portal-supply-chain.html
+          grep -Fq '<details class="cyclonedx-source"><summary>Original JSON</summary>' dist/portal-supply-chain.html
 
       - name: Generate SBOM, CBOM and deploy manifest
         run: |

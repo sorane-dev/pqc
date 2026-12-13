@@ -32,9 +32,9 @@ sources:
 
 TLSの項目は、測定日時、ホスト名、クライアントを持つ観測記録として扱う。ポータルで `X25519MLKEM768` と `X25519` を指定して接続した際は、どちらのサーバー認証署名もECDSAだった。[前回のTLS測定](portal-tls.html)と同じ条件をCBOMに残しておくと、証明書更新後にも比較できる。
 
-[公開CBOM](build-evidence/cbom.json)から、ハイブリッド鍵交換を観測した1件を抜き出す。TLSのバージョンと、観測した鍵交換・認証署名を同じ行で読める。
+[公開CBOM](build-evidence/cbom.json)から、ハイブリッド鍵交換を観測した1件を抜き出す。項目を開くとTLSのバージョン、鍵交換グループ、認証署名を確認できる。抜粋のJSONも展開できる。
 
-```cyclonedx preview view=crypto title="PQCポータルのCBOM抜粋"
+```cyclonedx preview view=crypto source=full title="PQCポータルのCBOM抜粋"
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
