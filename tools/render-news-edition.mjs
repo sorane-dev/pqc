@@ -8,9 +8,12 @@ const siteTitle = "PQC移行ポータル";
 const latestTitle = "最新情報";
 const guideTag = "技術解説";
 const guidePage = "technical-guides.html";
+const eventTag = "イベント";
+const eventPage = "events.html";
 const sections = [
   ["index.html", latestTitle],
   [guidePage, guideTag],
+  [eventPage, eventTag],
   ["cms-documents.html", "関連文書"],
   [glossaryPage, "用語集"],
   ["faq.html", "FAQ"],
@@ -434,6 +437,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     }
     let active = path;
     if (guide) active = guidePage;
+    else if (articles.get(path)?.tags.includes(eventTag)) active = eventPage;
     else if (find(main, byClass("glossary-term-page"))) active = glossaryPage;
     else if (articles.has(path) || /^(archive|tag|page)\//.test(path)) active = "index.html";
 
@@ -461,6 +465,12 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
       guideHeader.childNodes = guideHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
       const guides = news.filter((item) => item.tags.includes(guideTag));
       setContent(reference, serialize(reference) + feedList(guides, 2));
+    } else if (path === eventPage) {
+      const reference = required(main, byClass("reference-page"), "events page");
+      const eventHeader = required(reference, byClass("reference-header"), "events header");
+      eventHeader.childNodes = eventHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
+      const events = news.filter((item) => item.tags.includes(eventTag));
+      setContent(reference, serialize(reference) + feedList(events, 2));
     } else if (path === "faq.html") {
       const faqPage = required(main, byClass("faq-page"), "FAQ page");
       const faqHeader = required(faqPage, byClass("faq-header"), "FAQ header");
