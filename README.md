@@ -41,6 +41,8 @@ WebMCPに対応したブラウザーには、公開ページを検索する `sea
 
 プルリクエストでビルドと配信パッケージを検証します。`main` へのプッシュでは、ビルドした成果物を既存のWorker `sorane-pqc-portal` に公開し、稼働中のバージョンと公開データを確認します。公開設定はリポジトリ変数 `CLOUDFLARE_ACCOUNT_ID` と、対象WorkerのEditor権限を持つリポジトリシークレット `CLOUDFLARE_API_TOKEN` を使います。
 
+CIは、配信ファイルのSBOM、ジェネレーターのロックファイルから作ったSBOM、CBOM、配信ファイルのSHA-256一覧を `/build-evidence/` に出力します。デプロイはCIの `pqc-portal-dist` を受け取り、一覧に記録されたファイルを照合してから公開します。CBOMのTLS項目には `data/tls-observations.json` の測定日時とクライアントを記載します。
+
 ## soraneSitesのCMSで試す
 
 CMS機能入りの管理Worker環境で、最初にこのサイトの基準コミットをビルドしてください。サイト管理画面の「ニュース・情報源」で起点日を保存し、`data/sources.json` で `feed` がある情報源を登録できます。「重要文書」のJSON取り込みに `data/documents.json` を入力できます。
