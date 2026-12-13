@@ -1,0 +1,981 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "basics",
+      "title": "基礎・標準暗号"
+    },
+    {
+      "id": "migration",
+      "title": "移行計画・調達"
+    },
+    {
+      "id": "inventory",
+      "title": "暗号棚卸し・CBOM"
+    },
+    {
+      "id": "tls",
+      "title": "TLS・証明書"
+    },
+    {
+      "id": "ssh",
+      "title": "SSH"
+    },
+    {
+      "id": "signatures",
+      "title": "署名・アプリ"
+    },
+    {
+      "id": "cloud",
+      "title": "クラウド・製品"
+    },
+    {
+      "id": "policy",
+      "title": "政府・規制"
+    },
+    {
+      "id": "assets",
+      "title": "Bitcoin・暗号資産"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nccoe",
+      "publisher": "NIST NCCoE",
+      "title": "PQC移行FAQ",
+      "url": "https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/FAQ/index.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "nist-faq",
+      "publisher": "NIST",
+      "title": "PQC標準に関するFAQ",
+      "url": "https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "fips203",
+      "publisher": "NIST",
+      "title": "FIPS 203（ML-KEM）",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "fips204",
+      "publisher": "NIST",
+      "title": "FIPS 204（ML-DSA）",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "fips205",
+      "publisher": "NIST",
+      "title": "FIPS 205（SLH-DSA）",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "nist8547",
+      "publisher": "NIST",
+      "title": "移行指針 NIST IR 8547",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "ncsc-timeline",
+      "publisher": "英国NCSC",
+      "title": "PQC移行の推奨日程",
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "ncsc-research",
+      "publisher": "英国NCSC",
+      "title": "最近のPQC研究に関する声明",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "asd-vendors",
+      "publisher": "豪州ASD",
+      "title": "調達・契約更新時にベンダーへ尋ねる質問集",
+      "url": "https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "csa-advisory",
+      "publisher": "シンガポールCSA",
+      "title": "PQC移行のアドバイザリー",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "cryptrec",
+      "publisher": "CRYPTREC",
+      "title": "電子政府の調達で参照する暗号リスト",
+      "url": "https://www.cryptrec.go.jp/list.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "cryptrec-consultation",
+      "publisher": "CRYPTREC",
+      "title": "PQC暗号リスト改定に関する意見募集",
+      "url": "https://www.cryptrec.go.jp/topics/cryptrec_202610_listpc.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "cao",
+      "publisher": "内閣府",
+      "title": "人工知能戦略専門調査会の領域別戦略案・54ページ",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_expert_panel/9kai/shiryo1_3.pdf#page=54",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "enisa",
+      "publisher": "ENISA",
+      "title": "EUCCの暗号ガイドとACM第3版",
+      "url": "https://certification.enisa.europa.eu/publications/eucc-guidelines-cryptography_en",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "bis",
+      "publisher": "米商務省BIS",
+      "title": "量子・半導体関連技術の輸出管理規則・事前閲覧版",
+      "url": "https://public-inspection.federalregister.gov/2026-25447.pdf",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "tls-rfc",
+      "publisher": "IETF",
+      "title": "RFC 10024（TLS 1.3のハイブリッド鍵確立）",
+      "url": "https://www.rfc-editor.org/rfc/rfc10024.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "x509-rfc",
+      "publisher": "IETF",
+      "title": "RFC 9881（X.509におけるML-DSA）",
+      "url": "https://www.rfc-editor.org/rfc/rfc9881.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "composite-rfc",
+      "publisher": "IETF",
+      "title": "RFC 10073（X.509における複合署名）",
+      "url": "https://www.rfc-editor.org/rfc/rfc10073.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "openssh-faq",
+      "publisher": "OpenSSH",
+      "title": "PQCの利用と警告に関するFAQ",
+      "url": "https://www.openssh.org/pq.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "openssh-release",
+      "publisher": "OpenSSH",
+      "title": "リリースノート",
+      "url": "https://www.openssh.org/releasenotes.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "openssh-keygen",
+      "publisher": "Portable OpenSSH",
+      "title": "ssh-keygen既定の鍵種別を変更したコミット",
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "openssl35",
+      "publisher": "OpenSSL",
+      "title": "OpenSSL 3.5のTLS設定の公式マニュアル",
+      "url": "https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "cloudflare-origin",
+      "publisher": "Cloudflare",
+      "title": "CloudflareからオリジンまでのPQC",
+      "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "cloudflare-docs",
+      "publisher": "Cloudflare",
+      "title": "PQCの対応範囲",
+      "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "chrome",
+      "publisher": "Google Chrome",
+      "title": "HTTPS証明書の移行方針・12月11日更新",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "android",
+      "publisher": "Android Developers",
+      "title": "Android 17の機能とAPI",
+      "url": "https://developer.android.com/about/versions/17/features",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "aws-kms",
+      "publisher": "AWS",
+      "title": "AWS KMSの耐量子鍵",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "aws-tls",
+      "publisher": "AWS",
+      "title": "AWS SDKでのハイブリッドPQ TLS",
+      "url": "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "google-kms",
+      "publisher": "Google Cloud",
+      "title": "Cloud KMSの鍵用途とアルゴリズム",
+      "url": "https://docs.cloud.google.com/kms/docs/algorithms",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "labs-statement",
+      "publisher": "OpenAI・Anthropic",
+      "title": "12月5日の暗号に関する共同声明",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "bip360",
+      "publisher": "Bitcoin BIPs",
+      "title": "BIP 360（Pay-to-Merkle-Root）",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "bip361",
+      "publisher": "Bitcoin BIPs",
+      "title": "BIP 361（PQC移行と従来署名の終了案）",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "optech",
+      "publisher": "Bitcoin Optech",
+      "title": "Bitcoinの耐量子化に関する技術解説",
+      "url": "https://bitcoinops.org/en/topics/quantum-resistance/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "ethereum",
+      "publisher": "Ethereum Foundation",
+      "title": "EthereumのPQC・AIに関するFAQ",
+      "url": "https://pq.ethereum.org/faq/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "ethereum-plan",
+      "publisher": "Ethereum Foundation",
+      "title": "PQCのロードマップ",
+      "url": "https://pq.ethereum.org/plan/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "cyclonedx-cbom",
+      "publisher": "OWASP CycloneDX",
+      "title": "CBOMで記録できる暗号資産",
+      "url": "https://cyclonedx.org/capabilities/cbom/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "cyclonedx-json-16",
+      "publisher": "OWASP CycloneDX",
+      "title": "CycloneDX 1.6 JSON仕様",
+      "url": "https://cyclonedx.org/docs/1.6/json/",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "cbomkit",
+      "publisher": "CBOMkit",
+      "title": "CBOMkitのソースコード解析",
+      "url": "https://github.com/cbomkit/cbomkit",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "cbomkit-theia",
+      "publisher": "CBOMkit",
+      "title": "CBOMkit-theiaのイメージ・ディレクトリ解析",
+      "url": "https://github.com/cbomkit/cbomkit-theia",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "slsa-verifying-artifacts",
+      "publisher": "SLSA",
+      "title": "SLSA v1.2の成果物検証",
+      "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "ipa-sbom-guide",
+      "publisher": "IPA",
+      "title": "SBOM導入・運用の手引き",
+      "url": "https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2024/sbom.html",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "openssl35-s-client",
+      "publisher": "OpenSSL",
+      "title": "OpenSSL 3.5のs_client",
+      "url": "https://docs.openssl.org/3.5/man1/openssl-s_client/",
+      "checked_on": "2026-12-13"
+    }
+  ],
+  "entries": [
+    {
+      "id": "pqc-definition",
+      "topic": "basics",
+      "question": "PQCとは何ですか？導入に量子コンピューターは必要ですか？",
+      "answer": "耐量子計算機暗号（PQC）は、量子計算機を使う攻撃にも耐えるよう設計された暗号です。既存のサーバーや端末で動かせます。導入では利用するプロトコル、ソフトウェア、ハードウェアの対応を確認します。",
+      "keywords": [
+        "耐量子暗号 量子コンピュータ 必要 動く 古典コンピューター QSC post quantum 意味"
+      ],
+      "sources": [
+        "nccoe"
+      ]
+    },
+    {
+      "id": "harvest-now-decrypt-later",
+      "topic": "basics",
+      "question": "いま盗聴された通信が、将来解読されるとはどういうことですか？",
+      "answer": "攻撃者が暗号化された通信を保存し、将来利用できる計算能力で解読を試みるリスクです。HNDLと呼ばれます。機密性を長期間保つ必要があるデータの通信経路は、移行の優先候補になります。",
+      "keywords": [
+        "HNDL harvest now decrypt later 先取り解読 収集 今 後で 解読 盗聴 保存 長期 機密"
+      ],
+      "sources": [
+        "nccoe",
+        "ncsc-timeline"
+      ]
+    },
+    {
+      "id": "kem-vs-signature",
+      "topic": "basics",
+      "question": "ML-KEMとML-DSAは何に使いますか？",
+      "answer": "ML-KEM（FIPS 203）は相手と共有する鍵を確立する仕組みです。ML-DSA（FIPS 204）はデジタル署名を作成・検証する方式です。TLSでの鍵確立と、証明書やソフトウェアが真正であることを確かめる署名を、用途ごとに管理します。",
+      "keywords": [
+        "KEM DSA Kyber Dilithium 鍵共有 鍵交換 署名 FIPS203 FIPS204 アルゴリズム 違い"
+      ],
+      "sources": [
+        "fips203",
+        "fips204"
+      ]
+    },
+    {
+      "id": "slh-dsa",
+      "topic": "basics",
+      "question": "SLH-DSAとは何ですか？",
+      "answer": "SLH-DSAはFIPS 205で規定された、ハッシュ関数に安全性の根拠を置くステートレスなデジタル署名方式です。署名方式を選ぶときは、適用プロトコルの仕様に加え、署名サイズや性能、使う実装の対応を確認します。",
+      "keywords": [
+        "SPHINCS ハッシュベース hash based FIPS205 ステートレス 署名"
+      ],
+      "sources": [
+        "fips205",
+        "nist-faq"
+      ]
+    },
+    {
+      "id": "aes-pqc",
+      "topic": "basics",
+      "question": "PQC移行では、保存データのAESもすべて入れ替えますか？",
+      "answer": "PQC移行の中心はRSAや楕円曲線などの公開鍵暗号です。AESで保存データを暗号化している場合も、データ鍵の保護や転送に公開鍵暗号が使われていれば、その境界を棚卸しします。対称鍵の強度は、適用する基準と情報の保護期間を踏まえて確認します。",
+      "keywords": [
+        "AES AES256 AES-256 AES128 ディスク 保存 暗号化 共通鍵 対称鍵 鍵ラップ"
+      ],
+      "sources": [
+        "nist8547",
+        "nccoe"
+      ]
+    },
+    {
+      "id": "ai-research-standard-impact",
+      "topic": "basics",
+      "question": "最近のAIによる暗号研究で、NISTのPQC標準は破られましたか？",
+      "answer": "英国NCSCは12月1日、公開された格子暗号の研究を理論上の進展と評価し、標準化済みのML-KEMとML-DSAへの実用上の脅威には至っていないと説明しました。OpenAIとAnthropicが12月5日に発表した、既存暗号に関する別の知見も、両社によればNISTのPQC標準には影響しません。",
+      "keywords": [
+        "AI Claude Anthropic OpenAI 格子暗号 研究 暗号解読 壊れた 破った 破られた もう危険"
+      ],
+      "sources": [
+        "ncsc-research",
+        "labs-statement"
+      ]
+    },
+    {
+      "id": "cryptographic-inventory",
+      "topic": "migration",
+      "question": "移行計画のために何を棚卸ししますか？",
+      "answer": "システムや通信経路ごとに、使われている暗号方式、用途、鍵長や設定、ライブラリとバージョン、製品・供給事業者、担当チームを記録します。通信の鍵確立、証明書、コード署名、保存データの鍵保護は、切り替え手順が異なるため用途別に管理します。",
+      "keywords": [
+        "暗号の棚卸し インベントリ inventory 暗号資産台帳 暗号一覧 洗い出し 暗号資産の把握 どこから 始める"
+      ],
+      "sources": [
+        "nccoe",
+        "ncsc-timeline"
+      ]
+    },
+    {
+      "id": "inventory-audit-logs",
+      "topic": "migration",
+      "question": "暗号の棚卸しで、実際に使われている方式をどう確かめますか？",
+      "answer": "設定ファイルや構成情報に加え、監査ログなどから、接続で選ばれたプロトコルや方式、実際に使われる鍵や証明書を確認します。予定の構成と運用中の構成を照合できるように、確認した経路と時点も記録します。",
+      "keywords": [
+        "インベントリ 暗号探索 discovery ログ 監査ログ トレース 方式の検出 実測 ネゴシエーション"
+      ],
+      "sources": [
+        "nccoe"
+      ]
+    },
+    {
+      "id": "crypto-agility",
+      "topic": "migration",
+      "question": "暗号アジリティとは何ですか？",
+      "answer": "暗号方式、鍵長、ライブラリなどを、システム全体の作り直しに頼らず変更できる運用・設計上の能力です。方式の設定を管理し、鍵・証明書を差し替え、対向システムとの相互運用や切り戻しを試験できると、移行後の変更にも対応しやすくなります。",
+      "keywords": [
+        "暗号アジリティ アジリティ クリプトアジリティ crypto agility 暗号方式 取り替え 切り替え 切戻し"
+      ],
+      "sources": [
+        "nccoe",
+        "ncsc-timeline"
+      ]
+    },
+    {
+      "id": "pqc-migration-priority",
+      "topic": "migration",
+      "question": "最初にどのシステムをPQCへ移行すべきですか？",
+      "answer": "長く機密性を保ちたいデータの通信経路、重要サービス、更新に長い時間がかかる設備などから、影響と切り替えに必要な時間を見積もります。依存するサービスや供給事業者の対応予定も、優先順位に反映します。",
+      "keywords": [
+        "優先順位 何から 優先度 移行順序 古い設備 レガシー 重要システム 運用 リスク"
+      ],
+      "sources": [
+        "ncsc-timeline",
+        "csa-advisory"
+      ]
+    },
+    {
+      "id": "vendor-questions",
+      "topic": "migration",
+      "question": "調達や契約更新で、ベンダーに何を聞けばよいですか？",
+      "answer": "製品やバージョンごとの対象機能、採用方式と対応時期、既存製品を更新できる範囲、相互運用の実績や検証方法、サポート終了時期を確認します。ハイブリッド対応の有無や、従来方式へフォールバックする条件も確認項目です。",
+      "keywords": [
+        "ベンダー 取引先 調達 購買 委託 契約更新 製品選定 サプライヤー チェックリスト 何を聞く"
+      ],
+      "sources": [
+        "asd-vendors"
+      ]
+    },
+    {
+      "id": "inventory-cbom",
+      "topic": "migration",
+      "question": "CBOMは暗号インベントリ（棚卸し）にどう使えますか？",
+      "answer": "CBOMは製品などに含まれる暗号の構成情報を追う資料です。ライブラリやアルゴリズムの把握に使い、運用環境で実際に使う設定や鍵、外部サービスなどの情報と突き合わせます。供給事業者に依頼するときは、対象バージョンも確認します。",
+      "keywords": [
+        "CBOM SBOM 暗号部品表 暗号BOM cryptographic bill of materials 依存関係 暗号インベントリ"
+      ],
+      "sources": [
+        "nccoe",
+        "asd-vendors"
+      ]
+    },
+    {
+      "id": "vendor-cbom-delivery",
+      "topic": "migration",
+      "question": "調達でCBOMの提出を求めるとき、何を指定しますか？",
+      "answer": "対象製品の版、提供形態、対象機能、同梱・外部依存の範囲を示し、希望する機械可読形式とその版を指定します。例えばCycloneDX 1.6で、方式、用途、関連するライブラリやプロトコル、不明・対象外の範囲を依頼します。提供できない項目の代替資料と、版更新時の再提供、問い合わせの担当窓口も契約時に決めます。",
+      "keywords": [
+        "調達仕様書 質問票 チェックシート サプライヤー ベンダー CBOM 提出 契約要件 納品 提供 依頼 フォーマット"
+      ],
+      "sources": [
+        "asd-vendors",
+        "ipa-sbom-guide",
+        "cyclonedx-cbom"
+      ]
+    },
+    {
+      "id": "vendor-pqc-acceptance",
+      "topic": "migration",
+      "question": "ベンダーの「PQC対応済み」を受入試験でどう確認しますか？",
+      "answer": "対象版と有効化の条件を確かめ、自組織で使う構成と接続先で試験します。TLSなら鍵交換と認証を別々に判定し、どの接続区間が対象か、旧クライアントを許可する場合にどの方式が選ばれるかも確認します。試験に使った版、設定、対向製品、実測結果を残すと、次の更新でも比較できます。",
+      "keywords": [
+        "ベンダー回答 受け入れ検査 受入試験 受入基準 検収 実証 対応済み エビデンス フォールバック 相互運用"
+      ],
+      "sources": [
+        "asd-vendors",
+        "nccoe",
+        "tls-rfc"
+      ]
+    },
+    {
+      "id": "sbom-openssl-next-steps",
+      "topic": "inventory",
+      "question": "SBOMにOpenSSLが載っていたら、次に何を調べますか？",
+      "answer": "対象の配布物とOpenSSLの版を確かめ、どの実行ファイルやサービスがどのライブラリを読み込むかを調べます。CBOMや構成を使って、TLS、署名、鍵管理などの用途を関連付けます。TLSを使うサービスなら、実際の接続で選ばれた鍵交換と認証方式まで確認し、対象の環境と観測日時を記録します。",
+      "keywords": [
+        "SBOMにOpenSSLが入っている OpenSSL libssl libcrypto コンテナ 依存ライブラリ パッケージ 利用箇所 動的リンク どこで使う 実行ファイル"
+      ],
+      "sources": [
+        "cyclonedx-cbom",
+        "nccoe"
+      ]
+    },
+    {
+      "id": "cbom-discovery-coverage",
+      "topic": "inventory",
+      "question": "ソースコードからCBOMを生成したら、何を追加で調べますか？",
+      "answer": "ソース解析では呼び出す暗号APIやコードに現れる方式を拾います。CBOMkitではソース解析と、Theiaによるコンテナ・ディレクトリ解析を組み合わせられます。たとえば同じリリースについて、ソース側の暗号APIと配布イメージ中の証明書や暗号設定を比較します。使ったツールの版、入力のコミットやイメージのダイジェスト、別途確認した実行時設定を記録します。",
+      "keywords": [
+        "CBOM 自動生成 OSS ツール 静的解析 ソーススキャン バイナリ イメージ CBOMkit theia スキャナー"
+      ],
+      "sources": [
+        "cbomkit",
+        "cbomkit-theia",
+        "nccoe"
+      ]
+    },
+    {
+      "id": "bom-artifact-digest",
+      "topic": "inventory",
+      "question": "手元のSBOM・CBOMが配布物と同じビルドのものか、どう確かめますか？",
+      "answer": "配布物の版やビルド構成に加え、BOMに記載された対象のダイジェストを配布物と照合します。同じ版でも、アーキテクチャやオプションが違えば別に照合します。署名付きのビルド来歴（provenance）も受け取った場合は、発行者と署名を確認し、そこに記載された成果物のダイジェストが手元のファイルやイメージと一致するか確認します。",
+      "keywords": [
+        "別ビルド 同じリリース 対応するBOM SBOM CBOM ダイジェスト ハッシュ SHA-256 イメージ 成果物 digest provenance 来歴 attestation"
+      ],
+      "sources": [
+        "slsa-verifying-artifacts",
+        "cyclonedx-json-16"
+      ]
+    },
+    {
+      "id": "cbom-unknown-coverage",
+      "topic": "inventory",
+      "question": "暗号スキャンが0件だったとき、棚卸しにどう記録しますか？",
+      "answer": "検出件数と確認範囲をセットで記録します。対象のビルド、ツールの版、調査した範囲を明記し、暗号を使うか判断できない部分は未確認として残します。例えば、コンテナに対するスキャンでは別サービスのKMS設定を調べていなければ、その範囲を明記します。CycloneDXでは、構成や関係の網羅性をcompositionsで表現できます。",
+      "keywords": [
+        "検出ゼロ 0件 何も見つからない 空のCBOM 取りこぼし 不明 未検出 未確認 カバレッジ incomplete unknown compositions"
+      ],
+      "sources": [
+        "cyclonedx-json-16",
+        "nccoe"
+      ]
+    },
+    {
+      "id": "inventory-managed-crypto",
+      "topic": "inventory",
+      "question": "HSMやクラウドKMSの鍵IDは、暗号インベントリにどう記録しますか？",
+      "answer": "サービスや装置から得た鍵の識別子、方式、用途、管理主体を台帳のアプリや機能と紐付けます。KMSでは管理APIの鍵属性と監査ログの呼び出し元を照合すると、署名や暗号化を実際に行っているサービスを追えます。台帳の共有時は、必要な識別情報と属性に範囲を絞ります。",
+      "keywords": [
+        "クラウド KMS HSM 外部サービス マネージド鍵 鍵ID 鍵識別子 メタデータ 洗い出し 監査ログ 暗号台帳"
+      ],
+      "sources": [
+        "nccoe",
+        "aws-kms"
+      ]
+    },
+    {
+      "id": "cbom-refresh-ci",
+      "topic": "inventory",
+      "question": "SBOM・CBOMをCIに組み込む場合、いつ作り直して何を比較しますか？",
+      "answer": "配布用のビルドごとにBOMを出力して配布物と一緒に保管し、直前版と暗号ライブラリ、方式、用途、検出範囲の差を確認します。ツールの更新でも検出結果は変わるので、ツールの版を残します。配布後のTLS終端やKMSの設定変更は、変更時の運用台帳と観測記録に反映します。",
+      "keywords": [
+        "BOM差分 継続更新 継続的インテグレーション CI CD パイプライン 再生成 差分レビュー リリース 更新頻度"
+      ],
+      "sources": [
+        "ipa-sbom-guide",
+        "cyclonedx-cbom",
+        "nccoe"
+      ]
+    },
+    {
+      "id": "inventory-crypto-dependencies",
+      "topic": "inventory",
+      "question": "暗号方式を変更すると、どの機能や接続に影響するかをどう追いますか？",
+      "answer": "暗号方式の一覧に加えて、その方式を使うライブラリやプロトコル、それらを必要とするシステムや接続先の関係を記録します。例えば署名方式を変える場合は、署名を作る機能から、検証する機器やクライアント、担当チームまで辿れるようにします。暗号資産とソフトウェア部品の関係はCycloneDXの依存関係でも表現できます。",
+      "keywords": [
+        "暗号依存関係 影響範囲 依存先 依存グラフ 影響調査 ライブラリ プロトコル 用途 紐付け 関係 dependencies"
+      ],
+      "sources": [
+        "cyclonedx-cbom",
+        "cyclonedx-json-16",
+        "asd-vendors"
+      ]
+    },
+    {
+      "id": "tls-key-agreement-and-authentication",
+      "topic": "tls",
+      "question": "TLSのハイブリッド鍵交換を有効にしたら、証明書も移行済みですか？",
+      "answer": "TLSの鍵確立と証明書による認証は別々に確認します。ハイブリッド鍵確立が使われていても、証明書チェーンでは従来の署名方式を使うことがあります。接続ごとの鍵確立グループと、証明書チェーンの署名方式をそれぞれ記録します。",
+      "keywords": [
+        "鍵交換 TLS 証明書 認証 移行済み サーバー証明書 チェーン HTTPS KEM 署名 別"
+      ],
+      "sources": [
+        "tls-rfc",
+        "x509-rfc"
+      ]
+    },
+    {
+      "id": "tls13-pqc",
+      "topic": "tls",
+      "question": "TLS 1.3を有効にすればハイブリッドのPQC鍵交換が使われますか？",
+      "answer": "TLS 1.3への対応に加え、接続の両端が同じハイブリッド鍵確立グループを使えることが必要です。例えばX25519MLKEM768を許可し、実際の接続で選ばれたグループを確認します。既存クライアントへのフォールバック方針も把握しておきます。",
+      "keywords": [
+        "TLS1.3 TLS 1.3 有効化 条件 X25519MLKEM768 ClientHello グループ 交渉 tls 1.2"
+      ],
+      "sources": [
+        "tls-rfc",
+        "nccoe"
+      ]
+    },
+    {
+      "id": "tls-pqc-handshake-check",
+      "topic": "tls",
+      "question": "TLS接続でML-KEMが使われたか、OpenSSLでどう確認しますか？",
+      "answer": "OpenSSL 3.5で、対象のホストに `openssl s_client -connect example.com:443 -servername example.com -tls1_3 -brief` のように新規接続します。`Negotiated TLS1.3 group` に `X25519MLKEM768` などのハイブリッドグループが表示されたかを確認します。CDNとオリジンの間など別の接続区間も、そこを実際に通る接続やログで確認します。証明書・署名の方式は別に点検します。",
+      "keywords": [
+        "openssl s_client コマンド 実測 見分ける ネゴシエート 握手 ハンドシェイク negotiated group X25519MLKEM768 動作確認"
+      ],
+      "sources": [
+        "openssl35-s-client",
+        "tls-rfc",
+        "cloudflare-origin"
+      ]
+    },
+    {
+      "id": "tls-cdn-origin",
+      "topic": "tls",
+      "question": "CloudflareなどのCDNやロードバランサーでTLSを終端する場合、どこを確認しますか？",
+      "answer": "利用者からTLS終端までと、終端からオリジンまでを別の接続として点検します。プロキシの手前でハイブリッド鍵交換が選ばれていても、背後の接続はオリジン側の対応や設定によって変わります。両区間で実際に選ばれた方式を確認します。",
+      "keywords": [
+        "CDN LB Cloudflareからオリジン Cloudflare オリジンサーバー オリジン サーバー間 バックエンド origin エッジ ブラウザ ロードバランサー TLS終端 プロキシ どこ 確認"
+      ],
+      "sources": [
+        "cloudflare-origin",
+        "tls-rfc"
+      ]
+    },
+    {
+      "id": "cloudflare-clienthello-size",
+      "topic": "tls",
+      "question": "ハイブリッドTLSを有効にすると、一部の接続が失敗するのはなぜですか？",
+      "answer": "鍵共有のデータが大きくなるため、ClientHelloが複数のパケットに分割される場合があります。途中の装置やオリジンの実装によっては扱いに問題が出るため、代表的な経路とクライアントで相互運用性を試験し、原因のある区間を特定します。",
+      "keywords": [
+        "巨大 ClientHello パケット 分割 PQC TLS 接続失敗 障害 timeout 中間装置 middlebox MTU"
+      ],
+      "sources": [
+        "cloudflare-origin",
+        "tls-rfc"
+      ]
+    },
+    {
+      "id": "openssl35-tls",
+      "topic": "tls",
+      "question": "OpenSSL 3.5で利用できるPQCのTLSグループは何ですか？",
+      "answer": "OpenSSL 3.5には、X25519MLKEM768、SecP256r1MLKEM768、SecP384r1MLKEM1024のハイブリッドグループがあります。アプリケーションが実際にリンクするライブラリと設定、対向機器との交渉結果を確認します。",
+      "keywords": [
+        "OpenSSL 3.5 TLS group SSL_CONF_cmd グループ X25519MLKEM768 SecP384r1MLKEM1024"
+      ],
+      "sources": [
+        "openssl35",
+        "tls-rfc"
+      ]
+    },
+    {
+      "id": "chrome-p256-ca",
+      "topic": "tls",
+      "question": "ChromeのP-256 CAの信頼停止は、社内のプライベートCAにも適用されますか？",
+      "answer": "Chromeの12月11日更新では、2027年3月15日に予定する変更を、Chrome Root Storeを起点とする証明書チェーンに限定しています。端末にローカルで信頼を設定したプライベートPKIは今回の対象外です。公開サイトでは発行CAを含むチェーンを確認してください。",
+      "keywords": [
+        "Chrome P-256 P256 secp256r1 CA 独自CA 社内CA プライベートPKI 信頼停止 証明書 3月15日"
+      ],
+      "sources": [
+        "chrome"
+      ]
+    },
+    {
+      "id": "openssh-pqc-warning",
+      "topic": "ssh",
+      "question": "OpenSSHのPQC警告は何を示しますか？",
+      "answer": "OpenSSH 10.1以降では、接続が耐量子の鍵確立方式を使っていない場合にクライアントが警告します。サーバーとクライアントのバージョン、許可している鍵交換、実際に選ばれた方式を確認します。ソフトウェアの更新が難しい場合は、接続経路や扱うデータのリスクを評価します。",
+      "keywords": [
+        "OpenSSH SSH 警告 warning post-quantum key exchange 量子安全でない 何を意味"
+      ],
+      "sources": [
+        "openssh-faq",
+        "openssh-release"
+      ]
+    },
+    {
+      "id": "openssh-kex-versions",
+      "topic": "ssh",
+      "question": "OpenSSHで耐量子のSSH鍵交換を使えるバージョンは？",
+      "answer": "OpenSSHのFAQでは、9.0以降でsntrup761x25519-sha512、9.9以降でmlkem768x25519-sha256に対応したと説明しています。10.0から後者を既定で優先します。配布元の設定や対向サーバーにより実際に選ばれる方式は変わります。",
+      "keywords": [
+        "OpenSSH バージョン 9.0 9.9 10.0 ML-KEM sntrup761x25519-sha512 mlkem768x25519-sha256 KexAlgorithms 既定"
+      ],
+      "sources": [
+        "openssh-faq",
+        "openssh-release"
+      ]
+    },
+    {
+      "id": "ssh-keygen-vs-kex",
+      "topic": "ssh",
+      "question": "ssh-keygenで作る認証鍵と、SSHの耐量子鍵交換は同じ設定ですか？",
+      "answer": "認証鍵は利用者やホストを識別するために使い、鍵交換は接続を保護するための鍵を共有する処理です。たとえば開発版でのssh-keygenの既定値変更は認証用の鍵生成に関するもので、接続時のハイブリッド鍵交換の対応は別途確認します。",
+      "keywords": [
+        "ssh-keygen P384 ECDSA Ed25519 authorized_keys ホスト鍵 利用者鍵 認証鍵 鍵交換"
+      ],
+      "sources": [
+        "openssh-faq",
+        "openssh-keygen"
+      ]
+    },
+    {
+      "id": "x509-mldsa-identifiers",
+      "topic": "signatures",
+      "question": "ML-DSAをX.509証明書で使う仕様はありますか？",
+      "answer": "RFC 9881が、X.509証明書や証明書失効リストでML-DSAを表すアルゴリズム識別子などを規定しています。実装や導入では、発行CA、検証ライブラリ、接続先のクライアントが対応しているかをそれぞれ確認します。",
+      "keywords": [
+        "X509 X.509 RFC9881 ML-DSA OID 証明書 失効リスト CRL 識別子"
+      ],
+      "sources": [
+        "x509-rfc"
+      ]
+    },
+    {
+      "id": "composite-mldsa",
+      "topic": "signatures",
+      "question": "複合署名（Composite ML-DSA）は何を組み合わせますか？",
+      "answer": "RFC 10073は、ML-DSAと従来のRSA、ECDSA、EdDSAなどを特定の組み合わせで使用するX.509向けの複合署名を規定しています。採用する組み合わせと、発行側・検証側での相互運用を確認します。",
+      "keywords": [
+        "複合署名 composite MLDSA RFC10073 ハイブリッド 署名 X509 PKIX Ed25519 RSA ECDSA"
+      ],
+      "sources": [
+        "composite-rfc"
+      ]
+    },
+    {
+      "id": "android-pqc-apk",
+      "topic": "signatures",
+      "question": "Android 17ではAPKに耐量子署名を付けられますか？",
+      "answer": "Android 17は、RSAや楕円曲線の従来鍵とML-DSAを組み合わせるAPK署名方式に対応しています。配布経路や署名ツール、対象OSごとに使える設定を確認し、既存アプリの更新が継続できるかを試験します。",
+      "keywords": [
+        "Android 17 APK 署名 アプリ ML-DSA Google Play Play App Signing パッケージ"
+      ],
+      "sources": [
+        "android"
+      ]
+    },
+    {
+      "id": "aws-kms-mldsa-large",
+      "topic": "signatures",
+      "question": "AWS KMSで4 KBを超えるデータにML-DSA署名を付けるには？",
+      "answer": "AWS KMSにRAWとして渡せるメッセージは4 KBまでです。それを超える場合は、FIPS 204で定義された64バイトのメッセージ表現μを外部で計算し、署名APIでEXTERNAL_MUとして渡します。任意のハッシュ値を渡す方式とは区別します。",
+      "keywords": [
+        "AWS KMS ML-DSA 4KB 4 KB 上限 大きい ファイル RAW EXTERNAL_MU 署名 メッセージ mu"
+      ],
+      "sources": [
+        "aws-kms",
+        "fips204"
+      ]
+    },
+    {
+      "id": "aws-kms-purpose",
+      "topic": "cloud",
+      "question": "AWS KMSの耐量子鍵は、署名用と鍵確立用をどう選びますか？",
+      "answer": "署名の作成・検証にはML-DSA、鍵を共有する用途にはML-KEMを選びます。AWS KMSではそれぞれに対応する鍵仕様とAPIを用意しています。KMS APIへ接続するTLSの方式は、KMS内で使う鍵の方式とは別に確認します。",
+      "keywords": [
+        "AWS KMS AWS鍵管理 ML-DSA ML-KEM 鍵仕様 KeySpec KMSキー 署名 鍵確立"
+      ],
+      "sources": [
+        "aws-kms",
+        "aws-tls"
+      ]
+    },
+    {
+      "id": "aws-sdk-pqtls",
+      "topic": "cloud",
+      "question": "AWSのAPI通信でハイブリッドのPQC TLSを使うには何を更新しますか？",
+      "answer": "利用するサービスのエンドポイントに加え、SDKとそのTLS実装・実行環境の対応を確認します。AWSのガイドでは、SDKによって既定で対応する場合と設定が必要な場合を分けて案内しています。例えばGo版SDKはGoの標準TLS実装に依存します。",
+      "keywords": [
+        "AWS SDK boto3 Python Go Node.js S3 KMS HTTPS API TLS post quantum pqtls SDK 更新"
+      ],
+      "sources": [
+        "aws-tls"
+      ]
+    },
+    {
+      "id": "google-kms-purpose",
+      "topic": "cloud",
+      "question": "Google Cloud KMSの耐量子鍵は、どの表で対応を確認できますか？",
+      "answer": "Cloud KMSのアルゴリズム一覧で鍵の用途と保護レベルを指定して確認します。鍵確立用のML-KEMやX-Wingと、デジタル署名用のアルゴリズムは用途が異なります。実際に使うリージョン、保護レベル、提供段階も、製品ドキュメントで確認します。",
+      "keywords": [
+        "Google Cloud GCP Cloud KMS X-Wing XWING 鍵の用途 保護レベル HSM software 鍵 管理"
+      ],
+      "sources": [
+        "google-kms"
+      ]
+    },
+    {
+      "id": "cloudflare-support",
+      "topic": "cloud",
+      "question": "Cloudflareでブラウザーとの通信にPQCを使える条件は？",
+      "answer": "Cloudflareでは、ブラウザーとの通信にTLS 1.3系のプロトコルを使い、クライアントが対応するハイブリッド鍵確立グループを提供すると、耐量子の鍵確立が使えます。Cloudflareの対応一覧ではHTTP/3も対象です。オリジンへの通信は別区間として確認します。",
+      "keywords": [
+        "Cloudflare HTTP3 HTTP/3 QUIC TLS 1.3 ブラウザ エッジ 対応条件 ブラウザー サポート"
+      ],
+      "sources": [
+        "cloudflare-docs",
+        "cloudflare-origin"
+      ]
+    },
+    {
+      "id": "cryptrec-pqc-list",
+      "topic": "policy",
+      "question": "日本の政府調達で参照するPQCの暗号リストはどれですか？",
+      "answer": "CRYPTRECの「電子政府における調達のために参照すべき暗号のリスト」を参照します。2026年3月30日改定版は、電子政府推奨暗号リストにPQCの表を設け、鍵共有としてML-KEMを掲載しました。個別の調達では、適用する版と仕様書を確認します。",
+      "keywords": [
+        "日本 政府 調達 CRYPTREC クリプトレック 電子政府推奨暗号リスト 国内 ML-KEM R2"
+      ],
+      "sources": [
+        "cryptrec"
+      ]
+    },
+    {
+      "id": "cryptrec-public-comments",
+      "topic": "policy",
+      "question": "CRYPTRECのPQCリスト改定案は、どう確認すればよいですか？",
+      "answer": "CRYPTRECの意見募集ページで、改定案と募集の状態を確認できます。調達や実装で採用できる方式を判断するときは、改定案と別に、CRYPTRECの暗号リストに掲示されている確定版を確認します。",
+      "keywords": [
+        "CRYPTREC パブコメ 意見募集 改定案 リスト 現行 最新版 公募 署名"
+      ],
+      "sources": [
+        "cryptrec-consultation",
+        "cryptrec"
+      ]
+    },
+    {
+      "id": "japan-migration-deadline",
+      "topic": "policy",
+      "question": "日本政府のPQC移行は2035年までですか？",
+      "answer": "12月7日の内閣府の調査会資料案では、政府機関等は原則2035年までの移行を目指し、2026年度に工程表を策定するとしています。優先度の高いシステムには早い期限を定めることも検討対象です。個別の適用条件は工程表や調達文書で確認します。",
+      "keywords": [
+        "日本政府 内閣府 2035 年 移行期限 ロードマップ 工程表 政府機関 日本 国内 デジタル庁 期限"
+      ],
+      "sources": [
+        "cao"
+      ]
+    },
+    {
+      "id": "uk-migration-milestones",
+      "topic": "policy",
+      "question": "英国NCSCが示す2028年・2031年・2035年の区切りは？",
+      "answer": "英国NCSCの推奨は、2028年までに把握・評価と初期計画を進め、2031年までに優先度の高いシステムの移行を終え、2035年までに移行を完了するという三段階です。自組織に適用される規制や契約上の期日は別途確認します。",
+      "keywords": [
+        "英国 イギリス UK NCSC 2028 2031 2035 段階 移行日程 期限 マイルストーン"
+      ],
+      "sources": [
+        "ncsc-timeline",
+        "ncsc-research"
+      ]
+    },
+    {
+      "id": "singapore-migration-cii",
+      "topic": "policy",
+      "question": "シンガポールの重要情報インフラのPQC移行期限は？",
+      "answer": "シンガポールCSAの12月4日アドバイザリーは、重要情報インフラ（CII）の所有者に対し、その対象システムの移行を2031年末までに完了することを求めています。その他の対象組織には2035年までの移行を推奨しています。",
+      "keywords": [
+        "シンガポール CSA Singapore CII 重要インフラ 2031 2035 移行 期限"
+      ],
+      "sources": [
+        "csa-advisory"
+      ]
+    },
+    {
+      "id": "eucc-crypto-guide",
+      "topic": "policy",
+      "question": "EUCCの認証を見据えた暗号方式は、どの資料で確認しますか？",
+      "answer": "ENISAのEUCC暗号ガイドには、適用版としてECCGのAgreed Cryptographic Mechanisms第3版と、非推奨になった方式の別表が掲載されています。対象製品の評価では、方式・パラメーターと評価条件を個別に照合します。",
+      "keywords": [
+        "EU 欧州 EUCC ENISA ECCG ACM v3 認証 評価 非推奨 Common Criteria コモンクライテリア"
+      ],
+      "sources": [
+        "enisa"
+      ]
+    },
+    {
+      "id": "us-quantum-export-rule",
+      "topic": "policy",
+      "question": "米BISが事前公開した量子関連の輸出管理規則は、何が対象ですか？",
+      "answer": "12月13日時点の事前閲覧版では、大型ヘリウム冷却装置、極低温回路設計用ソフト、超安定共振器、背面電源供給関連のソフト・技術などが挙げられています。正式掲載と発効は米国時間12月15日の予定です。適用範囲の判断には正式版の品目分類と条件を確認します。",
+      "keywords": [
+        "米国 BIS EAR 輸出規制 輸出管理 量子計算機 量子コンピュータ クライオ 冷却装置 ECCN 官報"
+      ],
+      "sources": [
+        "bis"
+      ]
+    },
+    {
+      "id": "bitcoin-bip360",
+      "topic": "assets",
+      "question": "BitcoinのBIP 360で耐量子署名は使えるようになりますか？",
+      "answer": "BIP 360は、スクリプトのMerkleルートで支出条件を指定するP2MRの提案です。Taprootのような鍵だけで支出できる経路を設けず、鍵の長期露出を減らす設計ですが、耐量子署名方式の追加には別の仕様が必要です。BIP 360は草案です。",
+      "keywords": [
+        "Bitcoin ビットコイン BIP360 BIP 360 P2MR Taproot 公開鍵 露出 耐量子署名"
+      ],
+      "sources": [
+        "bip360",
+        "optech"
+      ]
+    },
+    {
+      "id": "bitcoin-bip361",
+      "topic": "assets",
+      "question": "BitcoinのBIP 361は、既存ウォレットに何を提案していますか？",
+      "answer": "BIP 361は、耐量子方式への移行期間を設け、従来の署名による支出を段階的に制限する草案です。採用や有効化にはBitcoinの合意手続きが必要です。ウォレットの対応判断では、草案の段階とメインネットの有効なルールを区別します。",
+      "keywords": [
+        "Bitcoin ビットコイン BIP361 BIP 361 従来署名 sunset 廃止 ウォレット 段階 移行"
+      ],
+      "sources": [
+        "bip361",
+        "optech"
+      ]
+    },
+    {
+      "id": "ethereum-accounts-validators",
+      "topic": "assets",
+      "question": "EthereumではウォレットとバリデーターでPQC移行がどう違いますか？",
+      "answer": "EthereumのFAQでは、外部所有アカウント（EOA）で使われるECDSAと、バリデーターが使うBLS署名を別の対象に挙げています。利用者の取引認証は実行層、バリデーターの署名は合意形成層の更新として、それぞれの仕様と展開状況を確認します。",
+      "keywords": [
+        "Ethereum イーサリアム ETH EOA BLS バリデータ バリデーター ウォレット 署名 コンセンサス"
+      ],
+      "sources": [
+        "ethereum",
+        "ethereum-plan"
+      ]
+    },
+    {
+      "id": "ethereum-hegota",
+      "topic": "assets",
+      "question": "EthereumのHegotáの予定と、PQC対応済みかどうかはどこで確認できますか？",
+      "answer": "Ethereum FoundationはHegotáを2027年1〜3月期にメインネットへ導入する目標を支持しています。ロードマップでは実行層・合意形成層の進捗を分けて読めます。開発ネットや提案の段階と、メインネット稼働後の利用可否を区別して確認します。",
+      "keywords": [
+        "Ethereum ETH Hegota Hegotá メインネット いつ PQAI 実行層 devnet ヘゴタ アップグレード"
+      ],
+      "sources": [
+        "ethereum-plan",
+        "ethereum"
+      ]
+    }
+  ]
+}

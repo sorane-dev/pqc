@@ -1,0 +1,14 @@
+dist/
+.sorane/
+node_modules/
+.wrangler/
+.deps/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.DS_Store
+/preview/
+/content/cms-documents.md
+/content/cms-sources.md
+/content/faq.md

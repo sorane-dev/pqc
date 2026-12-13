@@ -1,0 +1,135 @@
+{
+  "news_since": "2026-12-01",
+  "sources": [
+    {
+      "category": "技術実装・運用",
+      "title": "Cloudflare Blog（PQC）",
+      "homepage": "https://blog.cloudflare.com/tag/post-quantum/",
+      "feed": "https://blog.cloudflare.com/tag/post-quantum/rss/"
+    },
+    {
+      "category": "技術実装・運用",
+      "title": "OpenSSL Releases",
+      "homepage": "https://www.openssl-library.org/news/timeline/",
+      "feed": "https://github.com/openssl/openssl/releases.atom"
+    },
+    {
+      "category": "技術実装・運用",
+      "title": "OpenSSHのリリースノート",
+      "homepage": "https://www.openssh.org/releasenotes.html"
+    },
+    {
+      "category": "技術実装・運用",
+      "title": "Google Security Blog",
+      "homepage": "https://blog.google/security/",
+      "feed": "https://blog.google/security/rss/"
+    },
+    {
+      "category": "技術実装・運用",
+      "title": "Google CloudのPQC情報",
+      "homepage": "https://cloud.google.com/security/resources/post-quantum-cryptography"
+    },
+    {
+      "category": "技術実装・運用",
+      "title": "Mozilla Blog",
+      "homepage": "https://blog.mozilla.org/en/mozilla/"
+    },
+    {
+      "category": "技術実装・運用",
+      "title": "IBM Newsroom",
+      "homepage": "https://newsroom.ibm.com/"
+    },
+    {
+      "category": "Bitcoin・暗号資産",
+      "title": "Delving Bitcoin（開発者フォーラム）",
+      "homepage": "https://delvingbitcoin.org/",
+      "feed": "https://delvingbitcoin.org/latest.rss"
+    },
+    {
+      "category": "Bitcoin・暗号資産",
+      "title": "Bitcoin Optech",
+      "homepage": "https://bitcoinops.org/en/newsletters/",
+      "feed": "https://bitcoinops.org/feed.xml"
+    },
+    {
+      "category": "Bitcoin・暗号資産",
+      "title": "EthereumのPQC更新情報",
+      "homepage": "https://pq.ethereum.org/updates/"
+    },
+    {
+      "category": "Bitcoin・暗号資産",
+      "title": "Solana Foundationのニュース",
+      "homepage": "https://solana.com/news"
+    },
+    {
+      "category": "Bitcoin・暗号資産",
+      "title": "Fireblocks Blog",
+      "homepage": "https://www.fireblocks.com/blog"
+    },
+    {
+      "category": "AI・暗号研究",
+      "title": "Anthropic Newsroom",
+      "homepage": "https://www.anthropic.com/news"
+    },
+    {
+      "category": "AI・暗号研究",
+      "title": "OpenAIのセキュリティ発表",
+      "homepage": "https://openai.com/news/security/"
+    },
+    {
+      "category": "AI・暗号研究",
+      "title": "Microsoft公式ブログ",
+      "homepage": "https://blogs.microsoft.com/blog/"
+    },
+    {
+      "category": "AI・暗号研究",
+      "title": "SIPRIのAI・量子計算の政策分析",
+      "homepage": "https://www.sipri.org/commentary/topical-backgrounder/2026/emerging-risks-interface-artificial-intelligence-and-quantum-computing"
+    },
+    {
+      "category": "標準・政府・輸出管理",
+      "title": "NISTのPQCニュース",
+      "homepage": "https://csrc.nist.gov/projects/post-quantum-cryptography/news"
+    },
+    {
+      "category": "標準・政府・輸出管理",
+      "title": "米NSAの発表",
+      "homepage": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/"
+    },
+    {
+      "category": "標準・政府・輸出管理",
+      "title": "米商務省BISの規則情報",
+      "homepage": "https://www.bis.gov/learn-support/export-administration-regulations"
+    },
+    {
+      "category": "標準・政府・輸出管理",
+      "title": "ENISAのEUCC暗号ガイド",
+      "homepage": "https://certification.enisa.europa.eu/publications/eucc-guidelines-cryptography_en"
+    },
+    {
+      "category": "標準・政府・輸出管理",
+      "title": "英国NCSCのPQC移行情報",
+      "homepage": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    },
+    {
+      "category": "標準・政府・輸出管理",
+      "title": "フランスANSSIのPQC情報",
+      "homepage": "https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/"
+    },
+    {
+      "category": "標準・政府・輸出管理",
+      "title": "シンガポールCSAのアドバイザリー",
+      "homepage": "https://www.csa.gov.sg/alerts-and-advisories/advisories/"
+    },
+    {
+      "category": "標準・政府・輸出管理",
+      "title": "豪州ASDのInformation Security Manual",
+      "homepage": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-cryptography"
+    },
+    {
+      "category": "標準・政府・輸出管理",
+      "title": "内閣府 人工知能戦略専門調査会",
+      "homepage": "https://www8.cao.go.jp/cstp/ai/ai_expert_panel/ai_expert_panel.html"
+    }
+  ]
+}

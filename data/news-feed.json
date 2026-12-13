@@ -1,0 +1,40 @@
+{
+  "topics": [
+    { "id": "tls", "title": "TLS", "tags": ["TLS"] },
+    { "id": "ssh", "title": "SSH", "tags": ["SSH", "OpenSSH"] },
+    { "id": "pki", "title": "証明書・PKI", "tags": ["PKI", "証明書"] },
+    { "id": "signatures", "title": "デジタル署名", "tags": ["署名"] },
+    { "id": "bitcoin", "title": "Bitcoin", "tags": ["Bitcoin"] },
+    { "id": "digital-assets", "title": "その他の暗号資産", "tags": ["暗号資産"] },
+    { "id": "ai", "title": "AIと暗号", "tags": ["AI"] },
+    { "id": "quantum-policy", "title": "量子計算・輸出管理", "tags": ["量子計算", "輸出管理"] },
+    { "id": "standards", "title": "標準・方針", "tags": ["標準", "方針", "認証"] },
+    { "id": "operations", "title": "導入・運用", "tags": ["運用", "実装"] }
+  ],
+  "stories": [
+    {
+      "title": "公開WebのTLS・証明書移行",
+      "articles": ["chrome-pki-2026-12-11.html", "cloudflare-2026-12-11.html", "edge-pki-2026-12-04.html", "google-cloud-2026-12-04.html", "mozilla-2026-12-03.html", "cloudflare-2026-12-03.html"]
+    },
+    {
+      "title": "暗号研究を受けた移行方針",
+      "articles": ["anssi-2026-12-04.html", "csa-singapore-2026-12-04.html", "australia-asd-2026-12-03.html", "nist-2026-12-03.html", "nsa-2026-12-02.html", "ncsc-2026-12-01.html", "cloudflare-2026-12-01.html"]
+    },
+    {
+      "title": "Bitcoinの耐量子署名と移行案",
+      "articles": ["bitcoin-design-2026-12-08.html", "bitcoin-devs-2026-12-04.html", "fireblocks-2026-12-01.html"]
+    },
+    {
+      "title": "Ethereum・Solanaの耐量子署名計画",
+      "articles": ["ethereum-2026-12-08.html", "solana-2026-12-03.html"]
+    },
+    {
+      "title": "AI各社の暗号対応と利用・公開方針",
+      "articles": ["anthropic-policy-2026-12-08.html", "microsoft-ai-2026-12-08.html", "openai-anthropic-2026-12-05.html"]
+    },
+    {
+      "title": "量子計算の輸出管理",
+      "articles": ["us-bis-quantum-2026-12-12.html", "sipri-2026-12-08.html"]
+    }
+  ]
+}

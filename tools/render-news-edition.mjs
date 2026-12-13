@@ -1,0 +1,451 @@
+import { readFile, readdir, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const siteTitle = "PQC移行ポータル";
+const latestTitle = "最新情報";
+const sections = [
+  ["index.html", latestTitle],
+  ["cms-documents.html", "重要文書"],
+  ["faq.html", "FAQ"],
+  ["cms-sources.html", "情報源"],
+];
+const recentLimit = 30;
+const inlineSummaryLimit = 500;
+const proseTags = new Set([
+  "p", "ul", "ol", "li", "blockquote", "a", "em", "strong", "code", "span", "br",
+  "b", "i", "s", "del", "sub", "sup", "ruby", "rt", "rp",
+]);
+const publishers = {
+  "blog.cloudflare.com": "Cloudflare",
+  "nist.gov": "NIST",
+  "nsa.gov": "NSA",
+  "anthropic.com": "Anthropic",
+  "blog.ethereum.org": "Ethereum Foundation",
+  "blog.google": "Google",
+  "blog.mozilla.org": "Mozilla",
+  "blogs.microsoft.com": "Microsoft",
+  "blogs.windows.com": "Microsoft Edge",
+  "certification.enisa.europa.eu": "ENISA",
+  "cloud.google.com": "Google Cloud",
+  "csa.gov.sg": "シンガポールCSA",
+  "cyber.gouv.fr": "ANSSI",
+  "cyber.gov.au": "豪州ASD",
+  "delvingbitcoin.org": "Delving Bitcoin",
+  "public-inspection.federalregister.gov": "米商務省BIS",
+  "fireblocks.com": "Fireblocks",
+  "ncsc.gov.uk": "英国NCSC",
+  "newsroom.ibm.com": "IBM",
+  "openai.com": "OpenAI",
+  "sipri.org": "SIPRI",
+  "solana.com": "Solana Foundation",
+  "whitehouse.gov": "米ホワイトハウス",
+  "www8.cao.go.jp": "内閣府",
+};
+const aiLabels = new Map([
+  ["fully-generated.svg", "AI生成"],
+  ["partially-modified.svg", "AIによる一部改変"],
+  ["basic.svg", "AI関与"],
+]);
+const localOrigin = "https://portal.invalid/";
+const japaneseDate = new Intl.DateTimeFormat("ja-JP", {
+  year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+});
+
+const attr = (node, name) => node?.attrs?.find((entry) => entry.name === name)?.value;
+const hasClass = (node, name) => attr(node, "class")?.split(/\s+/).includes(name);
+const byClass = (name) => (node) => hasClass(node, name);
+const byTag = (name) => (node) => node.tagName === name;
+
+function* elements(node, match) {
+  for (const child of node?.childNodes ?? []) {
+    if (match(child)) yield child;
+    yield* elements(child, match);
+  }
+}
+
+const find = (node, match) => elements(node, match).next().value;
+
+function required(node, match, label) {
+  const child = find(node, match);
+  if (!child) throw new Error(`soraneSites output is missing ${label}`);
+  return child;
+}
+
+const html = (value = "") => value.replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[char]));
+const nodeText = (node) => node?.value ?? node?.childNodes?.map(nodeText).join("") ?? "";
+
+function publisherFrom(source) {
+  const url = URL.parse(source);
+  if (url?.hostname === "github.com" && url.pathname.startsWith("/openssh/")) return "OpenSSH";
+  const host = url?.hostname.replace(/^www\./, "");
+  return host ? (Object.hasOwn(publishers, host) ? publishers[host] : host) : "";
+}
+
+function singleLinkUrl(node) {
+  const children = node.childNodes.filter((child) => child.tagName || nodeText(child).trim());
+  if (children.length !== 1) return undefined;
+  const [child] = children;
+  if (node.tagName === "li" && child.tagName === "p") return singleLinkUrl(child);
+  return child.tagName === "a" ? attr(child, "href") : undefined;
+}
+
+function inlineSummary(body, sources, serializeOuter) {
+  if (!body) return "";
+  const urls = new Set(sources.map((source) => source.href));
+  const blocks = body.childNodes.filter((node) => {
+    if (!node.tagName && !nodeText(node).trim()) return false;
+    if (node.tagName === "p") return !urls.has(singleLinkUrl(node));
+    if (node.tagName !== "ul") return true;
+    const entries = node.childNodes.filter((child) => child.tagName || nodeText(child).trim());
+    return !entries.length || !entries.every((entry) => entry.tagName === "li" && urls.has(singleLinkUrl(entry)));
+  });
+
+  const contextDependent = (node) => node.tagName && (
+    !proseTags.has(node.tagName) || attr(node, "id") !== undefined ||
+    (node.tagName === "a" && !/^(?:https?:\/\/|\/(?!\/))/i.test(attr(node, "href") ?? ""))
+  );
+  const length = blocks.map(nodeText).join("").trim().length;
+  if (!length || length > inlineSummaryLimit) return "";
+  if (blocks.some((block) => contextDependent(block) || find(block, contextDependent))) return "";
+  return blocks.map((block) => serializeOuter(block)).join("\n");
+}
+
+function articleData(document, article, serializeOuter) {
+  const header = find(article, byTag("header"));
+  const description = find(document, (node) => node.tagName === "meta" && attr(node, "name") === "description");
+  const sources = [...elements(find(article, byClass("article-sources")), byTag("a"))]
+    .map((link) => ({ href: attr(link, "href"), title: nodeText(link).trim() }))
+    .filter((source) => /^https?:\/\//i.test(source.href ?? ""));
+  return {
+    title: nodeText(find(header, byTag("h1"))),
+    date: attr(find(header, byTag("time")), "datetime"),
+    lead: attr(description, "content")?.trim(),
+    publisher: publisherFrom(sources[0]?.href ?? ""),
+    sources,
+    inlineSummary: inlineSummary(find(article, byClass("article-body")), sources, serializeOuter),
+    tags: [...elements(find(header, byClass("article-tags")), byTag("a"))].map(nodeText),
+  };
+}
+
+function dateLabel(value) {
+  const date = /^\d{4}-\d{2}-\d{2}/.exec(value ?? "")?.[0];
+  if (!date || Number.isNaN(Date.parse(date))) return "";
+  return japaneseDate.format(new Date(date));
+}
+
+function newsMeta(item) {
+  const date = dateLabel(item.date);
+  return `<div class="news-meta">${[
+    item.publisher && `<span class="news-publisher">${html(item.publisher)}</span>`,
+    date && `<time datetime="${html(item.date)}">${date}</time>`,
+    item.aiLabel && `<span class="news-ai-label">${html(item.aiLabel)}</span>`,
+  ].filter(Boolean).join("")}</div>`;
+}
+
+function searchIcon() {
+  return '<span class="search-mark" aria-hidden="true"></span>';
+}
+
+function siteHeader(prefix, active, current) {
+  const nav = sections.map(([path, label]) => {
+    const marker = active === path ? ' class="is-active"' : "";
+    const page = current === path ? ' aria-current="page"' : "";
+    return `<a href="${prefix}${path}"${marker}${page}>${label}</a>`;
+  }).join("");
+  return `<div class="masthead">
+    <div class="site-width masthead-content">
+      <div class="site-brand">
+        <a class="site-title" href="${prefix}index.html"><span class="brand-acronym">PQC</span>移行ポータル</a>
+        <p>耐量子計算機暗号の実装・運用ニュース</p>
+      </div>
+      <div class="masthead-actions">
+        <a href="${prefix}search.html"${current === "search.html" ? ' aria-current="page"' : ""}>${searchIcon()}検索</a>
+        <a class="masthead-feed" href="${prefix}feed.xml">Atom購読 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <nav class="site-width site-nav" aria-label="主要メニュー">${nav}</nav>`;
+}
+
+function siteFooter(prefix, hasArchive) {
+  return `<div class="site-width footer-content">
+    <div><a class="footer-title" href="${prefix}index.html">${siteTitle}</a>
+      <p>ニュース収録開始 <time datetime="2026-12-01">2026年12月1日</time>（日本時間）</p></div>
+    <nav aria-label="サイト情報">
+      ${hasArchive ? `<a href="${prefix}archive/index.html">年別アーカイブ</a>` : ""}
+      <a href="${prefix}feed.xml">Atom購読</a>
+    </nav>
+  </div>`;
+}
+
+function referenceLinks() {
+  const resources = [
+    ["cms-documents.html", "重要文書"],
+    ["faq.html", "実装・運用FAQ"],
+    ["cms-sources.html", "情報源ディレクトリ"],
+    ["feed.xml", "Atom購読"],
+  ];
+  return `<aside class="feed-resources" aria-labelledby="reference-links-title">
+    <h2 id="reference-links-title">実装・運用リファレンス</h2>
+    <ul>${resources.map(([href, title]) => `<li><a href="${href}">${title}<span aria-hidden="true">→</span></a></li>`).join("")}</ul>
+  </aside>`;
+}
+
+function feedSummary(item, { includeBody = false } = {}) {
+  const lead = item.lead ? `<p>${html(item.lead)}</p>` : "";
+  const summary = (includeBody && item.inlineSummary) || lead;
+  return summary ? `<div class="feed-summary">${summary}</div>` : "";
+}
+
+function feedSources(item) {
+  if (!item.sources.length) return "";
+  const links = item.sources.map(({ href, title }) => {
+    const label = html(title || new URL(href).hostname);
+    return `<li><a href="${html(href)}" aria-label="原典 ${label}">${label} <span aria-hidden="true">↗</span></a></li>`;
+  });
+  return `<div class="feed-entry-links"><span>原典</span><ul role="list">${links.join("")}</ul></div>`;
+}
+
+function feedList(items, headingLevel) {
+  return `<ul class="feed-list">${items.map((item) => {
+    const { title, date, publisher, aiLabel, topics, href } = item;
+    const fullDate = dateLabel(date);
+    const shortDate = fullDate && date.slice(5, 10).split("-").map(Number).join("/");
+    return `<li class="feed-entry" data-feed-topics="${topics.map((topic) => html(topic.id)).join(" ")}">
+      <article>
+        <div class="feed-meta">
+          ${fullDate ? `<time datetime="${html(date)}" aria-label="${fullDate}" title="${fullDate}">${shortDate}</time>` : ""}
+          ${publisher ? `<span class="news-publisher">${html(publisher)}</span>` : ""}
+          ${topics.map((topic) => `<span class="feed-topic">${html(topic.title)}</span>`).join("")}
+          ${aiLabel ? `<span class="news-ai-label">${html(aiLabel)}</span>` : ""}
+        </div>
+        <h${headingLevel}><a href="${html(href)}">${html(title)}</a></h${headingLevel}>
+        ${feedSummary(item)}
+        ${feedSources(item)}
+      </article>
+    </li>`;
+  }).join("")}</ul>`;
+}
+
+function frontPage(news, editorial, hasArchive) {
+  const recent = news.slice(0, recentLimit);
+  const groupedPaths = new Set(editorial.stories.flatMap((story) => story.articles));
+  const stories = editorial.stories.map((story) => ({
+    title: story.title,
+    items: news.filter((item) => story.articles.includes(item.path)),
+  })).filter((story) => story.items.length)
+    .sort((a, b) => (b.items[0].date ?? "").localeCompare(a.items[0].date ?? ""));
+  const ungrouped = recent.filter((item) => !groupedPaths.has(item.path));
+  if (ungrouped.length) stories.push({ title: "個別のニュース", items: ungrouped });
+  const available = new Set([...recent, ...stories.flatMap((story) => story.items)].flatMap((item) => item.topics));
+  const availableTopics = editorial.topics.filter((topic) => available.has(topic));
+  return `<div class="front-page" data-news-feed>
+    <h1 class="visually-hidden">${latestTitle}</h1>
+    <div class="feed-layout">
+      ${recent.length ? `<section class="feed-panel" aria-label="ニュースフィード">
+        <div class="feed-controls">
+          <nav class="feed-views" aria-label="表示方法">
+            <a href="#news-latest" data-feed-view="latest">新着順</a>
+            <a href="#news-stories" data-feed-view="stories">話題別</a>
+          </nav>
+          ${availableTopics.length ? `<div class="feed-filter" data-feed-filter hidden>
+            <label for="news-topic">トピック</label>
+            <select id="news-topic">
+              <option value="">すべてのトピック</option>
+              ${availableTopics.map((topic) => `<option value="${html(topic.id)}">${html(topic.title)}</option>`).join("")}
+            </select>
+          </div>` : ""}
+        </div>
+        <p class="feed-empty" data-feed-empty hidden>このトピックの記事は、この一覧にありません。</p>
+        <p class="visually-hidden" data-feed-status role="status"></p>
+        <section id="news-latest" data-feed-panel="latest" aria-labelledby="news-latest-title">
+          <h2 class="visually-hidden" id="news-latest-title">新着順</h2>
+          ${feedList(recent, 3)}
+        </section>
+        <section id="news-stories" data-feed-panel="stories" aria-labelledby="news-stories-title">
+          <h2 class="visually-hidden" id="news-stories-title">話題別</h2>
+          ${stories.map(({ title, items }) => `<section class="feed-story" data-feed-story>
+            <h3>${html(title)} <span data-feed-story-count>${items.length}件</span></h3>
+            ${feedList(items, 4)}
+          </section>`).join("")}
+        </section>
+        ${hasArchive ? `<div class="feed-archive"><a href="archive/index.html">年別アーカイブ <span aria-hidden="true">→</span></a>${news.length > recentLimit ? `<span>新着順は最新${recentLimit}件を表示</span>` : ""}</div>` : ""}
+      </section>` : '<p class="feed-empty">掲載中のニュースはありません。</p>'}
+      ${referenceLinks()}
+    </div>
+  </div>`;
+}
+
+function faqControls(faq) {
+  const examples = ["TLS 証明書", "暗号の棚卸し", "SBOM CBOM", "OpenSSH 警告", "Bitcoin"];
+  return `<div class="faq-explainer"><span class="news-ai-label">AI生成</span><p>公式FAQ・技術文書をもとにした日本語の要約です。</p><a href="#faq-sources">原典一覧</a></div>
+    <div class="faq-search-controls" data-faq-controls hidden>
+      <form class="faq-search-form" role="search" aria-label="FAQ内検索">
+        <label for="faq-query">質問やキーワードで探す</label>
+        <div class="faq-search-input-row">
+          <input type="search" id="faq-query" name="q" maxlength="240" placeholder="例　TLSの鍵交換を変えたら証明書も変わる？">
+          <button type="submit">FAQを検索</button>
+        </div>
+        <div class="faq-search-examples"><span>検索例</span>${examples.map((example) => `<button type="button" data-faq-example="${html(example)}">${html(example)}</button>`).join("")}</div>
+      </form>
+      <div class="faq-filter-row">
+        <label for="faq-topic">分野</label>
+        <select id="faq-topic"><option value="">すべての分野</option>${faq.data.topics.map((topic) => `<option value="${html(topic.id)}">${html(topic.title)}</option>`).join("")}</select>
+        <button type="button" data-faq-reset hidden>条件をクリア</button>
+        <p data-faq-status role="status"></p>
+      </div>
+    </div>
+    <p class="faq-empty" data-faq-empty hidden>一致するFAQが見つかりません。製品名や規格番号でも検索できます。</p>`;
+}
+
+function faqSourceDirectory(faq) {
+  const items = [...faq.sources.values()].flatMap((source) => {
+    const entries = faq.entriesBySource.get(source.id);
+    if (!entries.length) return [];
+    return `<li>
+      <a href="${html(source.url)}">${html(source.publisher)} · ${html(source.title)}</a>
+      <span>${entries.length}件 · 確認日 <time datetime="${source.checked_on}">${dateLabel(source.checked_on)}</time></span>
+    </li>`;
+  }).join("");
+  return `<details class="faq-source-directory" id="faq-sources">
+    <summary>収録したFAQの原典とデータ</summary>
+    <p><a href="data/pqc-faq.json">原典情報付きFAQデータ（JSON）</a></p>
+    <ul>${items}</ul>
+  </details>`;
+}
+
+export async function renderNewsEdition(outDir, engine, editorial, faq) {
+  // Use the same HTML parser installed by the soraneSites build.
+  const resolveModule = createRequire(join(engine, "package.json"));
+  const { parse, parseFragment, serialize, serializeOuter } = await import(pathToFileURL(resolveModule.resolve("parse5")));
+  const filenames = (await readdir(outDir, { recursive: true })).filter((path) => path.endsWith(".html"));
+  const pages = new Map();
+  const articles = new Map();
+
+  for (const path of filenames) {
+    const document = parse(await readFile(join(outDir, path), "utf8"));
+    pages.set(path, document);
+    const article = find(document, byClass("article-page"));
+    if (article && !hasClass(article, "not-found-page")) articles.set(path, articleData(document, article, serializeOuter));
+  }
+
+  function listItem(node, path, link) {
+    const href = attr(find(node, link), "href");
+    const target = href && new URL(href, new URL(path, localOrigin));
+    const articlePath = target?.origin === new URL(localOrigin).origin && decodeURIComponent(target.pathname.slice(1));
+    const article = articles.get(articlePath);
+    if (!article) return undefined;
+    const badge = find(node, byClass("ai-disclosure-compact"));
+    const badgeFile = attr(badge, "src")?.split("/").at(-1);
+    return { ...article, path: articlePath, href, aiLabel: badge && (aiLabels.get(badgeFile) ?? attr(badge, "alt")) };
+  }
+
+  // Read the published news list and its AI disclosure flags before rewriting the pages.
+  const published = new Map();
+  const listTitle = byClass("blog-list-title");
+  for (const [path, document] of pages) {
+    if (!/^archive\/\d{4}-\d{2}\.html$/.test(path)) continue;
+    for (const row of elements(document, byClass("blog-list-item"))) {
+      const item = listItem(row, path, listTitle);
+      if (item) published.set(item.path, item);
+    }
+  }
+  const index = pages.get("index.html");
+  const featured = find(index, byClass("blog-featured"));
+  const featuredItem = featured && listItem(featured, "index.html", byTag("a"));
+  if (featuredItem && !published.has(featuredItem.path)) published.set(featuredItem.path, featuredItem);
+  for (const row of elements(index, byClass("blog-list-item"))) {
+    const item = listItem(row, "index.html", listTitle);
+    if (item && !published.has(item.path)) published.set(item.path, item);
+  }
+  const news = [...published.values()]
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
+    .map((item) => ({
+      ...item,
+      href: item.path.split("/").map(encodeURIComponent).join("/"),
+      topics: editorial.topics.filter((topic) => topic.tags.some((tag) => item.tags.includes(tag))),
+    }));
+
+  function setContent(node, markup) {
+    node.childNodes = parseFragment(node, markup).childNodes;
+    for (const child of node.childNodes) child.parentNode = node;
+  }
+
+  for (const [path, document] of pages) {
+    const prefix = path === "404.html" ? "/" : "../".repeat(path.split("/").length - 1) || "./";
+    const head = required(document, byTag("head"), "head");
+    const header = required(document, byClass("site-header"), "site header");
+    const main = required(document, byTag("main"), "main content");
+    const footer = required(document, byClass("site-footer"), "site footer");
+    const active = articles.has(path) || /^(archive|tag|page)\//.test(path) ? "index.html" : path;
+
+    const script = path === "faq.html" ? "faq-search.mjs" : path === "index.html" && news.length ? "news-feed.mjs" : "";
+    setContent(head, serialize(head) + `<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
+    setContent(header, siteHeader(prefix, active, path));
+    const footerMetadata = find(footer, byClass("site-footer-meta"));
+    setContent(footer, siteFooter(prefix, pages.has("archive/index.html")) + (footerMetadata ? serializeOuter(footerMetadata) : ""));
+
+    if (path === "index.html") {
+      setContent(main, frontPage(news, editorial, pages.has("archive/index.html")));
+    } else if (path === "faq.html") {
+      const faqPage = required(main, byClass("faq-page"), "FAQ page");
+      const faqHeader = required(faqPage, byClass("faq-header"), "FAQ header");
+      setContent(faqHeader, serialize(faqHeader) + faqControls(faq));
+      const questions = [...elements(faqPage, byClass("faq"))];
+      if (questions.length !== faq.entries.size) throw new Error("FAQ output has a different question count from the catalogue");
+      for (const question of questions) {
+        const id = attr(question, "id");
+        const entry = faq.entries.get(id);
+        if (!entry) throw new Error(`FAQ output has an unknown question: ${id}`);
+        question.attrs.push({ name: "data-faq-topic", value: entry.topic });
+        question.attrs.push({ name: "data-faq-keywords", value: entry.keywords.join(" ") });
+        const topic = faq.topics.get(entry.topic).title;
+        setContent(question, `<p class="faq-topic-label">${html(topic)}</p>${serialize(question)}`);
+      }
+      setContent(faqPage, serialize(faqPage) + faqSourceDirectory(faq));
+    } else if (path === "search.html") {
+      const intro = find(main, byClass("search-intro"));
+      const search = required(main, byClass("search"), "search interface");
+      setContent(main, `<header class="page-heading"><h1>サイト内検索</h1>${intro ? serializeOuter(intro) : ""}</header>${serializeOuter(search)}`);
+    } else if (articles.has(path)) {
+      const article = articles.get(path);
+      const articleHead = find(find(main, byClass("article-page")), byTag("header"));
+      const meta = find(articleHead, byClass("article-meta"));
+      const time = find(meta, byTag("time"));
+      const formattedDate = dateLabel(attr(time, "datetime"));
+      if (formattedDate) setContent(time, formattedDate);
+      if (meta && article.publisher) {
+        setContent(meta, `<span class="news-publisher">${html(article.publisher)}</span>${serialize(meta)}`);
+      }
+      const titleIndex = articleHead.childNodes.findIndex(byTag("h1"));
+      if (article.lead && titleIndex >= 0) {
+        const [lead] = parseFragment(articleHead, `<p class="article-lead">${html(article.lead)}</p>`).childNodes;
+        lead.parentNode = articleHead;
+        articleHead.childNodes.splice(titleIndex + 1, 0, lead);
+      }
+    } else {
+      for (const row of elements(main, byClass("blog-list-item"))) {
+        const item = listItem(row, path, byClass("blog-list-title"));
+        if (!item) continue;
+        setContent(row, `${newsMeta(item)}
+          <h2><a class="blog-list-title" href="${html(item.href)}">${html(item.title)}</a></h2>
+          ${feedSummary(item, { includeBody: true })}
+          ${feedSources(item)}`);
+      }
+    }
+
+    if (path === "404.html") {
+      // Cloudflare serves this document at the requested URL, including nested paths.
+      for (const node of elements(document, (element) => element.attrs?.some((entry) => entry.name === "href" && entry.value.startsWith("./")))) {
+        const href = node.attrs.find((entry) => entry.name === "href");
+        href.value = href.value.replace(/^\.\//, "/");
+      }
+    }
+
+    await writeFile(join(outDir, path), serialize(document));
+  }
+}

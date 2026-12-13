@@ -1,0 +1,20 @@
+preset: blog
+site:
+  title: PQC移行ポータル
+  description: 実装・運用担当者のための耐量子計算機暗号の更新情報と原典
+  base_url: https://pqc.sorane.dev
+  lang: ja
+build:
+  content_dir: content
+  static_dir: assets
+  ai_disclosure:
+    show_on_lists: true
+  blog:
+    archives: true
+    tags: true
+    featured_mode: excerpt
+    index_archive_limit: 8
+  outputs:
+    faq_data: true
+    catalog: true
+    llms_txt: true

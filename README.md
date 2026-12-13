@@ -1,0 +1,40 @@
+# PQC移行ポータル
+
+実装・運用を担う技術者向けの試作です。ニュースの収集起点は2026年12月1日 00:00 JSTです。公開時期の古い現行規格やガイドは、重要文書台帳に加えます。初期掲載ニュースは原典を確認した選集です。
+
+## ローカルプレビュー
+
+soraneSitesのチェックアウトとNode.jsが必要です。CIは `.node-version` と `.github/workflows/site.yml` に記載したsoraneSitesのコミットを使います。ローカルで別のsoraneSitesチェックアウトを使う場合は、依存関係をインストールし、そのディレクトリを `SORANE_SITES_REPO` で指定します。
+
+```sh
+node tools/build-public.mjs
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+`data/documents.json` が重要文書台帳の初期データで、同じデータから公開ページを生成できます。`data/sources.json` には情報源と起点日を入れています。購読先を確認した情報源には `feed` も記録します。
+
+公開用ビルドは、soraneSitesが生成した記事と月別アーカイブをもとに、トップの新着30件を組み立てます。話題別では、`data/news-feed.json` の `stories` に記事の公開パスを指定して、複数の発表を一つの話題として掲載できます。まだ話題に登録していない新着記事は「個別のニュース」に並びます。同ファイルの `topics` は、記事の `tags` とトップで絞り込むトピックとの対応です。
+
+各ニュースの `description` には、何が起きたかを短く伝えるリードを書きます。トップの新着順・話題別ではリードと原典リンクを表示し、記事ページではリードの下に本文を掲載します。月別アーカイブとタグ一覧では、短い記事の本文も読めます。
+
+FAQの原稿は `data/faq.json` に保存します。`entries` で質問・回答・検索語を編集し、`sources` のIDで原典と確認日を関連付けます。質問のIDは既存のリンクで使うため維持します。`node tools/build-public.mjs` で `content/faq.md`、公開ページ、出典付きJSONを生成します。FAQの検索は掲載済みの質問・回答・検索語をブラウザー内で照合し、`?q=...&topic=...` で検索条件を共有できます。
+
+原典の改定が分かったら、`node tools/faq-source-impact.mjs nccoe asd-vendors` のように出典IDを指定すると、参照しているFAQを重複なく確認できます。原典を読み直して、必要な回答と出典の確認日を更新します。
+
+スタイルは `assets/news-edition.css`、表示の切り替えとURLへの条件保存は `assets/news-feed.mjs` にあります。`?view=stories&topic=pki` のようなURLで表示条件を共有できます。
+
+初期デザインで使用した `assets/network-fiber.webp` は組み込みImageGenで生成したイメージ画像です。
+
+> Use case: photorealistic-natural. A wide 3:2 photographic cover illustration for a Japanese technical newsroom about the transition to post-quantum cryptography. Macro editorial photograph of real optical fiber patch cables curving across a dark server rack, with a tiny number of warm amber status LEDs. The curving light-blue fibers should read at thumbnail size, with the main curve diagonal across center. Midnight petrol blue, cool steel, delicate cyan highlights with natural grain and restrained dramatic directional light. Credible network infrastructure photographed for a serious engineering publication. Clean composition, no humans, no padlocks, no shields, no logos, no words, no graphics overlaid, no watermark. The photo will be cropped as a wide 2.65:1 banner mostly through the vertical center.
+
+## 公開
+
+`https://pqc.sorane.dev/` は、soraneSitesで生成した `dist/` をCloudflare Workers Static Assetsから配信します。記事のMarkdownと `data/` が原稿です。FAQ、重要文書、情報源のMarkdownはビルド時に生成します。
+
+プルリクエストでビルドと配信パッケージを検証します。`main` へのプッシュでは、ビルドした成果物を既存のWorker `sorane-pqc-portal` に公開し、稼働中のバージョンと公開データを確認します。公開設定はリポジトリ変数 `CLOUDFLARE_ACCOUNT_ID` と、対象WorkerのEditor権限を持つリポジトリシークレット `CLOUDFLARE_API_TOKEN` を使います。
+
+## soraneSitesのCMSで試す
+
+CMS機能入りの管理Worker環境で、最初にこのサイトの基準コミットをビルドしてください。サイト管理画面の「ニュース・情報源」で起点日を保存し、`data/sources.json` で `feed` がある情報源を登録できます。「重要文書」のJSON取り込みに `data/documents.json` を入力できます。
+
+最初の取得で見える期間はフィードによって異なります。収集対象日にさかのぼる場合は、発行元のリリース一覧や公式のアーカイブでも確認します。日付のある原典は日本時間で起点日以降を候補にし、日付未確認のものは記事の編集時に公表日を確認します。
