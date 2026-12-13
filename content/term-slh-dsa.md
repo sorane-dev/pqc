@@ -4,6 +4,7 @@ title: SLH-DSA
 description: ハッシュ関数に基づくステートレスなデジタル署名方式。NISTがFIPS 205で標準化した。
 profile: sorane-okf/0.3
 term_id: slh-dsa
+tags: [signatures, standards, nist]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

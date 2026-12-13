@@ -4,6 +4,7 @@ title: 複合署名（Composite ML-DSA）
 description: ML-DSAと従来の署名方式を一つの証明書・署名値に組み合わせ、両方の検証を必須とする方式。RFC 10073で標準化された。
 profile: sorane-okf/0.3
 term_id: composite-ml-dsa
+tags: [signatures, pki]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

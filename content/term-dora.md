@@ -4,6 +4,7 @@ title: DORA
 description: EUの金融セクター向けデジタルオペレーショナルレジリエンス法（規則(EU) 2022/2554）。ICTリスク管理の枠組みでPQC移行も扱われる。
 profile: sorane-okf/0.3
 term_id: dora
+tags: [eu, finance, policy]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

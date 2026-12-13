@@ -4,6 +4,7 @@ title: CRQC
 description: 暗号学的に意味のある量子コンピューター。RSAや楕円曲線暗号を実用時間で破れる規模の機械を指す。
 profile: sorane-okf/0.3
 term_id: crqc
+tags: [quantum, fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

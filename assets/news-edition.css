@@ -237,7 +237,7 @@ a:hover { text-decoration-thickness: 2px; }
   #main { padding-bottom: 2.8rem; }
   .masthead-content { padding-block: 0.65rem; }
   .masthead-actions .masthead-feed { display: none; }
-  .masthead-actions { gap: 0; }
+  .masthead-actions { gap: .85rem; }
   .site-brand p { font-size: 0.65rem; }
   .site-nav { justify-content: space-between; gap: 0 0.32rem; }
   .site-nav a { font-size: 0.82rem; padding-inline: 0; }
@@ -262,3 +262,20 @@ a:hover { text-decoration-thickness: 2px; }
   body { background: #fff; }
   #main { width: 100%; padding: 0; }
 }
+
+.topic-page { max-width: 52rem; margin-inline: auto; }
+.topic-page h1 { margin: .5rem 0 1rem; font-size: 1.7rem; }
+.topic-page nav { display: flex; flex-wrap: wrap; gap: .6rem 1.15rem; }
+.topic-page section, .reference-entry { scroll-margin-top: 1rem; }
+.topic-page h2 { font-size: 1.18rem; margin: 1.6rem 0 .4rem; }
+.topic-page ul { list-style: none; padding: 0; margin: 0; }
+.topic-page li { border-bottom: 1px solid var(--border); }
+.topic-page li a { display: block; padding: .7rem .2rem; font-weight: 620; }
+.topic-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 1rem; }
+.reference-entry { padding-block: 1rem; border-top: 1px solid var(--border); }
+.reference-body .reference-entry h2 { margin: 0; font-size: 1.08rem; }
+.reference-entry p { margin-block: .4rem; }
+.reference-entry:target, .faq:target { outline: 2px solid var(--link); outline-offset: .25rem; }
+.glossary-topics { margin-bottom: 1rem; }
+.glossary-topics summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.glossary-topics .article-tags { margin-top: .75rem; }

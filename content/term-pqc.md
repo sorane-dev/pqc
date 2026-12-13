@@ -4,6 +4,7 @@ title: PQC（耐量子計算機暗号）
 description: 従来のコンピューターと量子コンピューターの両方を使った攻撃に耐えるよう設計された暗号の総称。
 profile: sorane-okf/0.3
 term_id: pqc
+tags: [fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

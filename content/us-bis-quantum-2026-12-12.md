@@ -6,7 +6,7 @@ timestamp: '2026-12-12'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: ["量子計算","輸出管理","米国"]
+tags: [quantum, export-control, us]
 sources:
   - resource: "https://public-inspection.federalregister.gov/2026-25447.pdf"
     title: "BISの暫定最終規則・事前閲覧版"

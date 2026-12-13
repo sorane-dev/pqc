@@ -4,6 +4,7 @@ title: ML-DSA
 description: 格子問題に基づくデジタル署名方式。NISTがFIPS 204で標準化した。
 profile: sorane-okf/0.3
 term_id: ml-dsa
+tags: [signatures, standards, nist]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

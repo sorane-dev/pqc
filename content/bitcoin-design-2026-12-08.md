@@ -6,7 +6,7 @@ timestamp: '2026-12-08'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: ["Bitcoin","署名","標準"]
+tags: [bitcoin, signatures, standards]
 sources:
   - resource: "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
     title: "Delving Bitcoinの設計提案と議論"

@@ -4,6 +4,7 @@ title: ハイブリッド鍵交換
 description: 従来の方式と耐量子方式を組み合わせ、ひとつの鍵交換で共有秘密を確立する方式。
 profile: sorane-okf/0.3
 term_id: hybrid-key-exchange
+tags: [key-exchange, tls, ssh]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

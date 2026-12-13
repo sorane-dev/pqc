@@ -6,7 +6,7 @@ timestamp: '2026-12-03'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [TLS, PKI, Cloudflare]
+tags: [tls, pki, cloudflare]
 sources:
   - resource: https://blog.cloudflare.com/project-quantum-leap/
     title: Cloudflareの2027年の計画

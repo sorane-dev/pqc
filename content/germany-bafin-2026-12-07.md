@@ -6,7 +6,7 @@ timestamp: '2026-12-07'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [方針, ドイツ, 金融]
+tags: [policy, germany, finance]
 sources:
   - resource: https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Meldung/2026/meldung_2026_12_07_am_quantencomputing.html
     title: BaFinの発表（12月7日）

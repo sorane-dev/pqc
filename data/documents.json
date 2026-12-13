@@ -2,6 +2,7 @@
   "documents": [
     {
       "id": "nist-fips-203",
+      "tags": ["key-exchange", "standards", "nist"],
       "title": "ML-KEM 鍵カプセル化方式",
       "publisher": "NIST",
       "url": "https://doi.org/10.6028/NIST.FIPS.203",
@@ -14,6 +15,7 @@
     },
     {
       "id": "nist-fips-204",
+      "tags": ["signatures", "standards", "nist"],
       "title": "ML-DSA デジタル署名",
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/pubs/fips/204/final",
@@ -26,6 +28,7 @@
     },
     {
       "id": "nist-fips-205",
+      "tags": ["signatures", "standards", "nist"],
       "title": "SLH-DSA デジタル署名",
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/pubs/fips/205/final",
@@ -38,6 +41,7 @@
     },
     {
       "id": "nist-sp-800-227",
+      "tags": ["key-exchange", "nist"],
       "title": "鍵カプセル化方式の推奨事項",
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/pubs/sp/800/227/final",
@@ -50,6 +54,7 @@
     },
     {
       "id": "rfc-9794",
+      "tags": ["standards", "fundamentals"],
       "title": "PQCと従来方式を組み合わせたハイブリッド方式の用語",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/rfc/rfc9794.html",
@@ -62,6 +67,7 @@
     },
     {
       "id": "rfc-9954",
+      "tags": ["tls", "key-exchange", "standards"],
       "title": "TLS 1.3におけるハイブリッド鍵交換",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/info/rfc9954/",
@@ -74,6 +80,7 @@
     },
     {
       "id": "rfc-10024",
+      "tags": ["tls", "key-exchange", "standards"],
       "title": "TLS 1.3のPQCハイブリッド鍵確立方式",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/info/rfc10024/",
@@ -86,6 +93,7 @@
     },
     {
       "id": "rfc-9941",
+      "tags": ["ssh", "key-exchange", "standards"],
       "title": "SSHのsntrup761とX25519によるハイブリッド鍵交換",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/info/rfc9941/",
@@ -98,6 +106,7 @@
     },
     {
       "id": "rfc-9881",
+      "tags": ["pki", "signatures", "standards"],
       "title": "X.509でのML-DSAアルゴリズム識別子",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/info/rfc9881/",
@@ -110,6 +119,7 @@
     },
     {
       "id": "openssh-pq",
+      "tags": ["ssh", "operations"],
       "title": "OpenSSHのPQC運用ガイド",
       "publisher": "OpenSSH",
       "url": "https://www.openssh.org/pq.html",
@@ -122,6 +132,7 @@
     },
     {
       "id": "nccoe-migration",
+      "tags": ["inventory", "migration", "nist"],
       "title": "暗号棚卸しとPQC相互運用性",
       "publisher": "NIST NCCoE",
       "url": "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc",
@@ -134,6 +145,7 @@
     },
     {
       "id": "ncsc-timelines",
+      "tags": ["migration", "uk"],
       "title": "PQC移行時期と作業段階",
       "publisher": "英国NCSC",
       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
@@ -146,6 +158,7 @@
     },
     {
       "id": "cryptrec-list",
+      "tags": ["japan", "procurement", "standards"],
       "title": "電子政府調達で参照するCRYPTREC暗号リスト",
       "publisher": "CRYPTREC",
       "url": "https://www.cryptrec.go.jp/list.html",
@@ -158,6 +171,7 @@
     },
     {
       "id": "cryptrec-pqc-guide",
+      "tags": ["japan", "migration"],
       "title": "CRYPTREC暗号技術ガイドライン（耐量子計算機暗号）",
       "publisher": "CRYPTREC",
       "url": "https://www.cryptrec.go.jp/tech_guidelines.html",
@@ -170,6 +184,7 @@
     },
     {
       "id": "jp-government-roadmap",
+      "tags": ["japan", "migration", "policy"],
       "title": "政府機関等のPQC移行に関する中間とりまとめ",
       "publisher": "国家サイバー統括室",
       "url": "https://www.cas.go.jp/jp/seisaku/pqc/index.html",
@@ -182,6 +197,7 @@
     },
     {
       "id": "fsa-pqc-guide",
+      "tags": ["japan", "finance", "migration"],
       "title": "預金取扱金融機関のPQC移行対応",
       "publisher": "金融庁",
       "url": "https://www.fsa.go.jp/news/r6/singi/20241126.html",
@@ -194,6 +210,7 @@
     },
     {
       "id": "eu-roadmap",
+      "tags": ["eu", "policy", "migration"],
       "title": "EUのPQC移行ロードマップ",
       "publisher": "欧州委員会",
       "url": "https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography",
@@ -206,6 +223,7 @@
     },
     {
       "id": "nist-ir-8547",
+      "tags": ["nist", "migration", "standards"],
       "title": "PQC標準への移行",
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/pubs/ir/8547/final",
@@ -218,6 +236,7 @@
     },
     {
       "id": "ncsc-tls",
+      "tags": ["tls", "operations", "uk"],
       "title": "PQCを含むTLS設定ガイドの改定",
       "publisher": "英国NCSC",
       "url": "https://www.ncsc.gov.uk/blogs/post-quantum-updates-to-our-tls-guidance",
@@ -230,6 +249,7 @@
     },
     {
       "id": "nccoe-pqc-faq",
+      "tags": ["migration", "nist"],
       "title": "PQC移行FAQ",
       "publisher": "NIST NCCoE",
       "url": "https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/FAQ/index.html",

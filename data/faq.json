@@ -337,6 +337,7 @@
   "entries": [
     {
       "id": "pqc-definition",
+      "tags": ["fundamentals"],
       "terms": [
         "pqc"
       ],
@@ -352,6 +353,7 @@
     },
     {
       "id": "harvest-now-decrypt-later",
+      "tags": ["migration", "fundamentals"],
       "terms": [
         "hndl"
       ],
@@ -368,6 +370,7 @@
     },
     {
       "id": "kem-vs-signature",
+      "tags": ["key-exchange", "signatures"],
       "terms": [
         "kem",
         "ml-kem",
@@ -386,6 +389,7 @@
     },
     {
       "id": "slh-dsa",
+      "tags": ["signatures", "standards"],
       "terms": [
         "slh-dsa"
       ],
@@ -402,6 +406,7 @@
     },
     {
       "id": "aes-pqc",
+      "tags": ["migration", "fundamentals"],
       "topic": "basics",
       "question": "PQC移行では、保存データのAESもすべて入れ替えますか？",
       "answer": "PQC移行の中心はRSAや楕円曲線などの公開鍵暗号です。AESで保存データを暗号化している場合も、データ鍵の保護や転送に公開鍵暗号が使われていれば、その境界を棚卸しします。対称鍵の強度は、適用する基準と情報の保護期間を踏まえて確認します。",
@@ -415,6 +420,7 @@
     },
     {
       "id": "ai-research-standard-impact",
+      "tags": ["ai", "crypto-research", "nist"],
       "topic": "basics",
       "question": "最近のAIによる暗号研究で、NISTのPQC標準は破られましたか？",
       "answer": "英国NCSCは12月1日、公開された格子暗号の研究を理論上の進展と評価し、標準化済みのML-KEMとML-DSAへの実用上の脅威には至っていないと説明しました。OpenAIとAnthropicが12月5日に発表した、既存暗号に関する別の知見も、両社によればNISTのPQC標準には影響しません。",
@@ -431,6 +437,7 @@
     },
     {
       "id": "cryptographic-inventory",
+      "tags": ["inventory", "migration"],
       "terms": [
         "cryptographic-inventory"
       ],
@@ -447,6 +454,7 @@
     },
     {
       "id": "inventory-audit-logs",
+      "tags": ["inventory", "operations"],
       "topic": "migration",
       "question": "暗号の棚卸しで、実際に使われている方式をどう確かめますか？",
       "answer": "設定ファイルや構成情報に加え、監査ログなどから、接続で選ばれたプロトコルや方式、実際に使われる鍵や証明書を確認します。予定の構成と運用中の構成を照合できるように、確認した経路と時点も記録します。",
@@ -462,6 +470,7 @@
     },
     {
       "id": "crypto-agility",
+      "tags": ["migration", "operations"],
       "terms": [
         "crypto-agility"
       ],
@@ -478,6 +487,7 @@
     },
     {
       "id": "pqc-migration-priority",
+      "tags": ["migration"],
       "terms": [
         "hndl",
         "cryptographic-inventory"
@@ -495,6 +505,7 @@
     },
     {
       "id": "vendor-questions",
+      "tags": ["procurement", "migration"],
       "topic": "migration",
       "question": "調達や契約更新で、ベンダーに何を聞けばよいですか？",
       "answer": "製品やバージョンごとの対象機能、採用方式と対応時期、既存製品を更新できる範囲、相互運用の実績や検証方法、サポート終了時期を確認します。ハイブリッド対応の有無や、従来方式へフォールバックする条件も確認項目です。",
@@ -510,6 +521,7 @@
     },
     {
       "id": "inventory-cbom",
+      "tags": ["inventory", "cbom"],
       "terms": [
         "cbom",
         "cryptographic-inventory"
@@ -527,6 +539,7 @@
     },
     {
       "id": "vendor-cbom-delivery",
+      "tags": ["procurement", "cbom"],
       "terms": [
         "cbom"
       ],
@@ -544,6 +557,7 @@
     },
     {
       "id": "vendor-pqc-acceptance",
+      "tags": ["procurement", "operations"],
       "topic": "migration",
       "question": "ベンダーの「PQC対応済み」を受入試験でどう確認しますか？",
       "answer": "対象版と有効化の条件を確かめ、自組織で使う構成と接続先で試験します。TLSなら鍵交換と認証を別々に判定し、どの接続区間が対象か、旧クライアントを許可する場合にどの方式が選ばれるかも確認します。試験に使った版、設定、対向製品、実測結果を残すと、次の更新でも比較できます。",
@@ -562,6 +576,7 @@
     },
     {
       "id": "sbom-openssl-next-steps",
+      "tags": ["sbom", "inventory"],
       "topic": "inventory",
       "question": "SBOMにOpenSSLが載っていたら、次に何を調べますか？",
       "answer": "対象の配布物とOpenSSLの版を確かめ、どの実行ファイルやサービスがどのライブラリを読み込むかを調べます。CBOMや構成を使って、TLS、署名、鍵管理などの用途を関連付けます。TLSを使うサービスなら、実際の接続で選ばれた鍵交換と認証方式まで確認し、対象の環境と観測日時を記録します。",
@@ -579,6 +594,7 @@
     },
     {
       "id": "cbom-discovery-coverage",
+      "tags": ["cbom", "inventory"],
       "topic": "inventory",
       "question": "ソースコードからCBOMを生成したら、何を追加で調べますか？",
       "answer": "ソース解析では呼び出す暗号APIやコードに現れる方式を拾います。CBOMkitではソース解析と、Theiaによるコンテナ・ディレクトリ解析を組み合わせられます。たとえば同じリリースについて、ソース側の暗号APIと配布イメージ中の証明書や暗号設定を比較します。使ったツールの版、入力のコミットやイメージのダイジェスト、別途確認した実行時設定を記録します。",
@@ -596,6 +612,7 @@
     },
     {
       "id": "bom-artifact-digest",
+      "tags": ["sbom", "cbom", "slsa"],
       "topic": "inventory",
       "question": "手元のSBOM・CBOMが配布物と同じビルドのものか、どう確かめますか？",
       "answer": "配布物の版やビルド構成に加え、BOMに記載された対象のダイジェストを配布物と照合します。同じ版でも、アーキテクチャやオプションが違えば別に照合します。署名付きのビルド来歴（provenance）も受け取った場合は、発行者と署名を確認し、そこに記載された成果物のダイジェストが手元のファイルやイメージと一致するか確認します。",
@@ -613,6 +630,7 @@
     },
     {
       "id": "cbom-unknown-coverage",
+      "tags": ["inventory", "cbom"],
       "topic": "inventory",
       "question": "暗号スキャンが0件だったとき、棚卸しにどう記録しますか？",
       "answer": "検出件数と確認範囲をセットで記録します。対象のビルド、ツールの版、調査した範囲を明記し、暗号を使うか判断できない部分は未確認として残します。例えば、コンテナに対するスキャンでは別サービスのKMS設定を調べていなければ、その範囲を明記します。CycloneDXでは、構成や関係の網羅性をcompositionsで表現できます。",
@@ -629,6 +647,7 @@
     },
     {
       "id": "inventory-managed-crypto",
+      "tags": ["inventory", "cloud"],
       "topic": "inventory",
       "question": "HSMやクラウドKMSの鍵IDは、暗号インベントリにどう記録しますか？",
       "answer": "サービスや装置から得た鍵の識別子、方式、用途、管理主体を台帳のアプリや機能と紐付けます。KMSでは管理APIの鍵属性と監査ログの呼び出し元を照合すると、署名や暗号化を実際に行っているサービスを追えます。台帳の共有時は、必要な識別情報と属性に範囲を絞ります。",
@@ -646,6 +665,7 @@
     },
     {
       "id": "cbom-refresh-ci",
+      "tags": ["inventory", "cbom", "sbom"],
       "topic": "inventory",
       "question": "SBOM・CBOMをCIに組み込む場合、いつ作り直して何を比較しますか？",
       "answer": "配布用のビルドごとにBOMを出力して配布物と一緒に保管し、直前版と暗号ライブラリ、方式、用途、検出範囲の差を確認します。ツールの更新でも検出結果は変わるので、ツールの版を残します。配布後のTLS終端やKMSの設定変更は、変更時の運用台帳と観測記録に反映します。",
@@ -663,6 +683,7 @@
     },
     {
       "id": "inventory-crypto-dependencies",
+      "tags": ["inventory", "migration"],
       "topic": "inventory",
       "question": "暗号方式を変更すると、どの機能や接続に影響するかをどう追いますか？",
       "answer": "暗号方式の一覧に加えて、その方式を使うライブラリやプロトコル、それらを必要とするシステムや接続先の関係を記録します。例えば署名方式を変える場合は、署名を作る機能から、検証する機器やクライアント、担当チームまで辿れるようにします。暗号資産とソフトウェア部品の関係はCycloneDXの依存関係でも表現できます。",
@@ -677,6 +698,7 @@
     },
     {
       "id": "tls-key-agreement-and-authentication",
+      "tags": ["tls", "key-exchange", "pki"],
       "terms": [
         "hybrid-key-exchange",
         "ml-kem"
@@ -694,6 +716,7 @@
     },
     {
       "id": "tls13-pqc",
+      "tags": ["tls", "key-exchange"],
       "topic": "tls",
       "question": "TLS 1.3を有効にすればハイブリッドのPQC鍵交換が使われますか？",
       "answer": "TLS 1.3への対応に加え、接続の両端が同じハイブリッド鍵確立グループを使えることが必要です。例えばX25519MLKEM768を許可し、実際の接続で選ばれたグループを確認します。既存クライアントへのフォールバック方針も把握しておきます。",
@@ -707,6 +730,7 @@
     },
     {
       "id": "tls-pqc-handshake-check",
+      "tags": ["tls", "key-exchange", "measurement"],
       "topic": "tls",
       "question": "TLS接続でML-KEMが使われたか、OpenSSLでどう確認しますか？",
       "answer": "OpenSSL 3.5で、対象のホストに `openssl s_client -connect example.com:443 -servername example.com -tls1_3 -brief` のように新規接続します。`Negotiated TLS1.3 group` に `X25519MLKEM768` などのハイブリッドグループが表示されたかを確認します。CDNとオリジンの間など別の接続区間も、そこを実際に通る接続やログで確認します。証明書・署名の方式は別に点検します。",
@@ -721,6 +745,7 @@
     },
     {
       "id": "tls-cdn-origin",
+      "tags": ["tls", "cloudflare", "operations"],
       "topic": "tls",
       "question": "CloudflareなどのCDNやロードバランサーでTLSを終端する場合、どこを確認しますか？",
       "answer": "利用者からTLS終端までと、終端からオリジンまでを別の接続として点検します。プロキシの手前でハイブリッド鍵交換が選ばれていても、背後の接続はオリジン側の対応や設定によって変わります。両区間で実際に選ばれた方式を確認します。",
@@ -734,6 +759,7 @@
     },
     {
       "id": "cloudflare-clienthello-size",
+      "tags": ["tls", "cloudflare"],
       "topic": "tls",
       "question": "ハイブリッドTLSを有効にすると、一部の接続が失敗するのはなぜですか？",
       "answer": "鍵共有のデータが大きくなるため、ClientHelloが複数のパケットに分割される場合があります。途中の装置やオリジンの実装によっては扱いに問題が出るため、代表的な経路とクライアントで相互運用性を試験し、原因のある区間を特定します。",
@@ -747,6 +773,7 @@
     },
     {
       "id": "openssl35-tls",
+      "tags": ["tls", "key-exchange"],
       "terms": [
         "hybrid-key-exchange",
         "x25519mlkem768"
@@ -764,6 +791,7 @@
     },
     {
       "id": "chrome-p256-ca",
+      "tags": ["pki", "tls"],
       "topic": "tls",
       "question": "ChromeのP-256 CAの信頼停止は、社内のプライベートCAにも適用されますか？",
       "answer": "Chromeの12月11日更新では、2027年3月15日に予定する変更を、Chrome Root Storeを起点とする証明書チェーンに限定しています。端末にローカルで信頼を設定したプライベートPKIは今回の対象外です。公開サイトでは発行CAを含むチェーンを確認してください。",
@@ -781,6 +809,7 @@
     },
     {
       "id": "openssh-pqc-warning",
+      "tags": ["ssh", "operations"],
       "topic": "ssh",
       "question": "OpenSSHのPQC警告は何を示しますか？",
       "answer": "OpenSSH 10.1以降では、接続が耐量子の鍵確立方式を使っていない場合にクライアントが警告します。サーバーとクライアントのバージョン、許可している鍵交換、実際に選ばれた方式を確認します。ソフトウェアの更新が難しい場合は、接続経路や扱うデータのリスクを評価します。",
@@ -797,6 +826,7 @@
     },
     {
       "id": "openssh-kex-versions",
+      "tags": ["ssh", "key-exchange"],
       "topic": "ssh",
       "question": "OpenSSHで耐量子のSSH鍵交換を使えるバージョンは？",
       "answer": "OpenSSHのFAQでは、9.0以降でsntrup761x25519-sha512、9.9以降でmlkem768x25519-sha256に対応したと説明しています。10.0から後者を既定で優先します。配布元の設定や対向サーバーにより実際に選ばれる方式は変わります。",
@@ -813,6 +843,7 @@
     },
     {
       "id": "ssh-keygen-vs-kex",
+      "tags": ["ssh", "signatures", "key-exchange"],
       "topic": "ssh",
       "question": "ssh-keygenで作る認証鍵と、SSHの耐量子鍵交換は同じ設定ですか？",
       "answer": "認証鍵は利用者やホストを識別するために使い、鍵交換は接続を保護するための鍵を共有する処理です。たとえば開発版でのssh-keygenの既定値変更は認証用の鍵生成に関するもので、接続時のハイブリッド鍵交換の対応は別途確認します。",
@@ -829,6 +860,7 @@
     },
     {
       "id": "x509-mldsa-identifiers",
+      "tags": ["pki", "signatures"],
       "topic": "signatures",
       "question": "ML-DSAをX.509証明書で使う仕様はありますか？",
       "answer": "RFC 9881が、X.509証明書や証明書失効リストでML-DSAを表すアルゴリズム識別子などを規定しています。実装や導入では、発行CA、検証ライブラリ、接続先のクライアントが対応しているかをそれぞれ確認します。",
@@ -841,6 +873,7 @@
     },
     {
       "id": "composite-mldsa",
+      "tags": ["signatures", "pki"],
       "topic": "signatures",
       "question": "複合署名（Composite ML-DSA）は何を組み合わせますか？",
       "answer": "RFC 10073は、ML-DSAと従来のRSA、ECDSA、EdDSAなどを特定の組み合わせで使用するX.509向けの複合署名を規定しています。採用する組み合わせと、発行側・検証側での相互運用を確認します。",
@@ -857,6 +890,7 @@
     },
     {
       "id": "android-pqc-apk",
+      "tags": ["android", "signatures"],
       "terms": [
         "ml-dsa"
       ],
@@ -872,6 +906,7 @@
     },
     {
       "id": "aws-kms-mldsa-large",
+      "tags": ["cloud", "signatures"],
       "topic": "signatures",
       "question": "AWS KMSで4 KBを超えるデータにML-DSA署名を付けるには？",
       "answer": "AWS KMSにRAWとして渡せるメッセージは4 KBまでです。それを超える場合は、FIPS 204で定義された64バイトのメッセージ表現μを外部で計算し、署名APIでEXTERNAL_MUとして渡します。任意のハッシュ値を渡す方式とは区別します。",
@@ -888,6 +923,7 @@
     },
     {
       "id": "aws-kms-purpose",
+      "tags": ["cloud", "signatures"],
       "topic": "cloud",
       "question": "AWS KMSの耐量子鍵は、署名用と鍵確立用をどう選びますか？",
       "answer": "署名の作成・検証にはML-DSA、鍵を共有する用途にはML-KEMを選びます。AWS KMSではそれぞれに対応する鍵仕様とAPIを用意しています。KMS APIへ接続するTLSの方式は、KMS内で使う鍵の方式とは別に確認します。",
@@ -904,6 +940,7 @@
     },
     {
       "id": "aws-sdk-pqtls",
+      "tags": ["cloud", "tls"],
       "topic": "cloud",
       "question": "AWSのAPI通信でハイブリッドのPQC TLSを使うには何を更新しますか？",
       "answer": "利用するサービスのエンドポイントに加え、SDKとそのTLS実装・実行環境の対応を確認します。AWSのガイドでは、SDKによって既定で対応する場合と設定が必要な場合を分けて案内しています。例えばGo版SDKはGoの標準TLS実装に依存します。",
@@ -916,6 +953,7 @@
     },
     {
       "id": "google-kms-purpose",
+      "tags": ["cloud", "signatures", "key-exchange"],
       "topic": "cloud",
       "question": "Google Cloud KMSの耐量子鍵は、どの表で対応を確認できますか？",
       "answer": "Cloud KMSのアルゴリズム一覧で鍵の用途と保護レベルを指定して確認します。鍵確立用のML-KEMやX-Wingと、デジタル署名用のアルゴリズムは用途が異なります。実際に使うリージョン、保護レベル、提供段階も、製品ドキュメントで確認します。",
@@ -931,6 +969,7 @@
     },
     {
       "id": "cloudflare-support",
+      "tags": ["cloud", "cloudflare", "tls"],
       "topic": "cloud",
       "question": "Cloudflareでブラウザーとの通信にPQCを使える条件は？",
       "answer": "Cloudflareでは、ブラウザーとの通信にTLS 1.3系のプロトコルを使い、クライアントが対応するハイブリッド鍵確立グループを提供すると、耐量子の鍵確立が使えます。Cloudflareの対応一覧ではHTTP/3も対象です。オリジンへの通信は別区間として確認します。",
@@ -944,6 +983,7 @@
     },
     {
       "id": "cryptrec-pqc-list",
+      "tags": ["japan", "standards", "procurement"],
       "topic": "policy",
       "question": "日本の政府調達で参照するPQCの暗号リストはどれですか？",
       "answer": "CRYPTRECの「電子政府における調達のために参照すべき暗号のリスト」を参照します。2026年3月30日改定版は、電子政府推奨暗号リストにPQCの表を設け、鍵共有としてML-KEMを掲載しました。個別の調達では、適用する版と仕様書を確認します。",
@@ -956,6 +996,7 @@
     },
     {
       "id": "cryptrec-public-comments",
+      "tags": ["japan", "standards"],
       "topic": "policy",
       "question": "CRYPTRECのPQCリスト改定案は、どう確認すればよいですか？",
       "answer": "CRYPTRECの意見募集ページで、改定案と募集の状態を確認できます。調達や実装で採用できる方式を判断するときは、改定案と別に、CRYPTRECの暗号リストに掲示されている確定版を確認します。",
@@ -972,6 +1013,7 @@
     },
     {
       "id": "japan-migration-deadline",
+      "tags": ["japan", "policy", "migration"],
       "topic": "policy",
       "question": "日本政府のPQC移行は2035年までですか？",
       "answer": "12月7日の内閣府の調査会資料案では、政府機関等は原則2035年までの移行を目指し、2026年度に工程表を策定するとしています。優先度の高いシステムには早い期限を定めることも検討対象です。個別の適用条件は工程表や調達文書で確認します。",
@@ -987,6 +1029,7 @@
     },
     {
       "id": "uk-migration-milestones",
+      "tags": ["uk", "migration"],
       "topic": "policy",
       "question": "英国NCSCが示す2028年・2031年・2035年の区切りは？",
       "answer": "英国NCSCの推奨は、2028年までに把握・評価と初期計画を進め、2031年までに優先度の高いシステムの移行を終え、2035年までに移行を完了するという三段階です。自組織に適用される規制や契約上の期日は別途確認します。",
@@ -1000,6 +1043,7 @@
     },
     {
       "id": "singapore-migration-cii",
+      "tags": ["singapore", "migration", "policy"],
       "topic": "policy",
       "question": "シンガポールの重要情報インフラのPQC移行期限は？",
       "answer": "シンガポールCSAの12月4日アドバイザリーは、重要情報インフラ（CII）の所有者に対し、その対象システムの移行を2031年末までに完了することを求めています。その他の対象組織には2035年までの移行を推奨しています。",
@@ -1012,6 +1056,7 @@
     },
     {
       "id": "eucc-crypto-guide",
+      "tags": ["eu", "certification"],
       "topic": "policy",
       "question": "EUCCの認証を見据えた暗号方式は、どの資料で確認しますか？",
       "answer": "ENISAのEUCC暗号ガイドには、適用版としてECCGのAgreed Cryptographic Mechanisms第3版と、非推奨になった方式の別表が掲載されています。対象製品の評価では、方式・パラメーターと評価条件を個別に照合します。",
@@ -1027,6 +1072,7 @@
     },
     {
       "id": "us-quantum-export-rule",
+      "tags": ["us", "export-control", "quantum"],
       "topic": "policy",
       "question": "米BISが事前公開した量子関連の輸出管理規則は、何が対象ですか？",
       "answer": "12月13日時点の事前閲覧版では、大型ヘリウム冷却装置、極低温回路設計用ソフト、超安定共振器、背面電源供給関連のソフト・技術などが挙げられています。正式掲載と発効は米国時間12月15日の予定です。適用範囲の判断には正式版の品目分類と条件を確認します。",
@@ -1042,6 +1088,7 @@
     },
     {
       "id": "bitcoin-bip360",
+      "tags": ["bitcoin", "digital-assets", "signatures"],
       "topic": "assets",
       "question": "BitcoinのBIP 360で耐量子署名は使えるようになりますか？",
       "answer": "BIP 360は、スクリプトのMerkleルートで支出条件を指定するP2MRの提案です。Taprootのような鍵だけで支出できる経路を設けず、鍵の長期露出を減らす設計ですが、耐量子署名方式の追加には別の仕様が必要です。BIP 360は草案です。",
@@ -1058,6 +1105,7 @@
     },
     {
       "id": "bitcoin-bip361",
+      "tags": ["bitcoin", "digital-assets"],
       "topic": "assets",
       "question": "BitcoinのBIP 361は、既存ウォレットに何を提案していますか？",
       "answer": "BIP 361は、耐量子方式への移行期間を設け、従来の署名による支出を段階的に制限する草案です。採用や有効化にはBitcoinの合意手続きが必要です。ウォレットの対応判断では、草案の段階とメインネットの有効なルールを区別します。",
@@ -1074,6 +1122,7 @@
     },
     {
       "id": "ethereum-accounts-validators",
+      "tags": ["digital-assets", "signatures"],
       "topic": "assets",
       "question": "EthereumではウォレットとバリデーターでPQC移行がどう違いますか？",
       "answer": "EthereumのFAQでは、外部所有アカウント（EOA）で使われるECDSAと、バリデーターが使うBLS署名を別の対象に挙げています。利用者の取引認証は実行層、バリデーターの署名は合意形成層の更新として、それぞれの仕様と展開状況を確認します。",
@@ -1090,6 +1139,7 @@
     },
     {
       "id": "ethereum-hegota",
+      "tags": ["digital-assets", "migration"],
       "topic": "assets",
       "question": "EthereumのHegotáの予定と、PQC対応済みかどうかはどこで確認できますか？",
       "answer": "Ethereum FoundationはHegotáを2027年1〜3月期にメインネットへ導入する目標を支持しています。ロードマップでは実行層・合意形成層の進捗を分けて読めます。開発ネットや提案の段階と、メインネット稼働後の利用可否を区別して確認します。",

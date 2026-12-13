@@ -4,6 +4,7 @@ title: Groverのアルゴリズム
 description: 探索を平方根分高速化する量子アルゴリズム。共通鍵暗号やハッシュには鍵長・出力長の拡大で対処できる。
 profile: sorane-okf/0.3
 term_id: grover-algorithm
+tags: [quantum, fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

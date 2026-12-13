@@ -4,6 +4,7 @@ title: KEM（鍵カプセル化メカニズム）
 description: 公開鍵を使って、通信する二者が同じ秘密の値を得るための仕組み。
 profile: sorane-okf/0.3
 term_id: kem
+tags: [key-exchange, fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

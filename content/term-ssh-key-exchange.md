@@ -4,6 +4,7 @@ title: SSHの耐量子鍵交換
 description: SSH接続の鍵交換を耐量子方式と従来方式のハイブリッドにする仕組み。OpenSSHではmlkem768x25519-sha256が既定。
 profile: sorane-okf/0.3
 term_id: ssh-key-exchange
+tags: [ssh, key-exchange]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

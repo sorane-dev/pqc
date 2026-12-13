@@ -6,7 +6,7 @@ timestamp: '2026-12-13'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: ["イベント", "暗号資産", "標準・方針"]
+tags: [events, digital-assets, standards-policy]
 sources:
   - resource: "https://ssresearch26.umbc.edu/call-for-papers/pqc-workshop/"
     title: "PQC Workshop（SSR 2026併設）公式ページ"

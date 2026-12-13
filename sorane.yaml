@@ -40,6 +40,51 @@ build:
       - assets/article-copy.mjs
   ai_disclosure:
     show_on_lists: true
+  topics:
+    tls: { group: 暗号技術, title: TLS }
+    ssh: { group: 暗号技術, title: SSH }
+    pki: { group: 暗号技術, title: PKI }
+    signatures: { group: 暗号技術, title: 署名, archive_tag: 署名 }
+    key-exchange: { group: 暗号技術, title: 鍵交換, archive_tag: 鍵交換 }
+    inventory: { group: 移行と運用, title: 暗号棚卸し, archive_tag: 暗号棚卸し }
+    migration: { group: 移行と運用, title: 移行計画 }
+    operations: { group: 移行と運用, title: 運用, archive_tag: 運用 }
+    implementation: { group: 移行と運用, title: 実装, archive_tag: 実装 }
+    procurement: { group: 移行と運用, title: 調達, archive_tag: 調達 }
+    measurement: { group: 移行と運用, title: 実測, archive_tag: 実測 }
+    standards: { group: 標準と制度, title: 標準, archive_tag: 標準 }
+    policy: { group: 標準と制度, title: 方針, archive_tag: 方針 }
+    certification: { group: 標準と制度, title: 認証, archive_tag: 認証 }
+    export-control: { group: 標準と制度, title: 輸出管理, archive_tag: 輸出管理 }
+    quantum: { group: 暗号技術, title: 量子計算, archive_tag: 量子計算 }
+    fundamentals: { group: 暗号技術, title: 暗号基礎 }
+    research: { group: 暗号技術, title: 研究, archive_tag: 研究 }
+    crypto-research: { group: 暗号技術, title: 暗号研究, archive_tag: 暗号研究 }
+    cloud: { group: 用途と産業, title: クラウド }
+    messaging: { group: 用途と産業, title: メッセージング, archive_tag: メッセージング }
+    digital-assets: { group: 用途と産業, title: 暗号資産, archive_tag: 暗号資産 }
+    bitcoin: { group: 用途と産業, title: Bitcoin }
+    finance: { group: 用途と産業, title: 金融, archive_tag: 金融 }
+    ai: { group: 用途と産業, title: AI }
+    sbom: { group: 移行と運用, title: SBOM }
+    cbom: { group: 移行と運用, title: CBOM }
+    slsa: { group: 移行と運用, title: SLSA }
+    android: { group: 組織と製品, title: Android }
+    cloudflare: { group: 組織と製品, title: Cloudflare }
+    nist: { group: 組織と製品, title: NIST }
+    japan: { group: 国・地域, title: 日本, archive_tag: 日本 }
+    us: { group: 国・地域, title: 米国, archive_tag: 米国 }
+    eu: { group: 国・地域, title: EU }
+    uk: { group: 国・地域, title: 英国, archive_tag: 英国 }
+    germany: { group: 国・地域, title: ドイツ, archive_tag: ドイツ }
+    france: { group: 国・地域, title: フランス, archive_tag: フランス }
+    netherlands: { group: 国・地域, title: オランダ, archive_tag: オランダ }
+    australia: { group: 国・地域, title: 豪州, archive_tag: 豪州 }
+    new-zealand: { group: 国・地域, title: ニュージーランド, archive_tag: ニュージーランド }
+    singapore: { group: 国・地域, title: シンガポール, archive_tag: シンガポール }
+    technical-guides: { group: 記事の種類, title: 技術解説, archive_tag: 技術解説 }
+    events: { group: 記事の種類, title: イベント, archive_tag: イベント }
+    standards-policy: { group: 標準と制度, title: 標準・方針, archive_tag: 標準・方針 }
   blog:
     archives: true
     tags: true

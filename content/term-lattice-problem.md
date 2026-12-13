@@ -4,6 +4,7 @@ title: 格子問題
 description: 格子上の短いベクトル探索などの計算問題。ML-KEMやML-DSAの安全性の土台。
 profile: sorane-okf/0.3
 term_id: lattice-problem
+tags: [fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

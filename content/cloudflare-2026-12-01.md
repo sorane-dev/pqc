@@ -6,7 +6,7 @@ timestamp: '2026-12-01'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [TLS, Cloudflare, 研究, 方針]
+tags: [tls, cloudflare, research, policy]
 sources:
   - resource: https://blog.cloudflare.com/pq-is-still-safe/
     title: Cloudflareの2026年12月1日の説明

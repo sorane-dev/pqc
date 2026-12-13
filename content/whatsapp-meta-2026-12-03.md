@@ -6,7 +6,7 @@ timestamp: '2026-12-03'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [運用, メッセージング]
+tags: [operations, messaging]
 sources:
   - resource: https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you
     title: EFF「今週の暗号ニュースが意味すること」（12月3日）

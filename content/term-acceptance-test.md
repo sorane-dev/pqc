@@ -4,6 +4,7 @@ title: 受入試験
 description: 納入された製品・サービスが仕様どおりかを発注側が確認する試験。PQC対応の主張を実接続で裏付ける場面で使う。
 profile: sorane-okf/0.3
 term_id: acceptance-test
+tags: [procurement, operations]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

@@ -56,6 +56,7 @@ export async function writeFaqContent(faq, terms) {
   const header = [
     "---",
     "type: faq",
+    `section_tags: ${JSON.stringify(Object.fromEntries(faq.data.entries.map(e => [e.id, e.tags])))}`,
     "title: 実装・運用FAQ",
     "profile: sorane-okf/0.3",
     "digitalSourceType: trainedAlgorithmicMedia",

@@ -6,7 +6,7 @@ timestamp: '2026-12-05'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: ["AI","方針","運用"]
+tags: [ai, policy, operations]
 sources:
   - resource: "https://openai.com/index/joint-statement-recent-advances-cryptography/"
     title: "OpenAI掲載の共同声明"

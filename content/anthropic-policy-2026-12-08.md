@@ -6,7 +6,7 @@ timestamp: '2026-12-08'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: ["AI","方針"]
+tags: [ai, policy]
 sources:
   - resource: "https://www.anthropic.com/legal/aup"
     title: "Anthropicの12月8日発効の利用ポリシー"

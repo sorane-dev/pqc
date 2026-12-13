@@ -4,6 +4,7 @@ title: X25519MLKEM768
 description: TLS 1.3でX25519とML-KEM-768を組み合わせるハイブリッド鍵交換グループ。現在の耐量子TLSで最も広く使われている。
 profile: sorane-okf/0.3
 term_id: x25519mlkem768
+tags: [tls, key-exchange]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

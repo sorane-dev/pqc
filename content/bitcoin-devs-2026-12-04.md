@@ -6,7 +6,7 @@ timestamp: '2026-12-04'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: ["Bitcoin","署名","方針"]
+tags: [bitcoin, signatures, policy]
 sources:
   - resource: "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166"
     title: "Bitcoin開発者9人の共同声明"

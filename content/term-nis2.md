@@ -4,6 +4,7 @@ title: NIS2指令
 description: EUの重要・重要性の高い事業者へサイバーセキュリティ対策を求める指令（指令(EU) 2022/2555）。各加盟国の国内法を通じて適用される。
 profile: sorane-okf/0.3
 term_id: nis2
+tags: [eu, policy]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

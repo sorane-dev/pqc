@@ -4,6 +4,7 @@ title: ルートCA
 description: 証明書の信頼の起点となる自己署名CA。ブラウザやOSの信頼ストアに登録される。
 profile: sorane-okf/0.3
 term_id: root-ca
+tags: [pki]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

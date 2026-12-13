@@ -138,7 +138,7 @@ function articleData(document, article, serializeOuter) {
     publisher: publisherFrom(sources[0]?.href ?? ""),
     sources,
     inlineSummary: inlineSummary(find(article, byClass("article-body")), sources, serializeOuter),
-    tags: [...elements(find(header, byClass("article-tags")), byTag("a"))].map(nodeText),
+    tags: [...elements(find(header, byClass("topic-links")), byTag("a"))].map(link => attr(link, "data-topic")),
   };
 }
 
@@ -174,6 +174,7 @@ function siteHeader(prefix, active, current) {
         <p>耐量子計算機暗号の実装・運用情報</p>
       </div>
       <div class="masthead-actions">
+        <a href="${prefix}topics/index.html">タグ</a>
         <a href="${prefix}search.html"${current === "search.html" ? ' aria-current="page"' : ""}>${searchIcon()}検索</a>
         <a class="masthead-feed" href="${prefix}feed.xml">Atom購読 <span aria-hidden="true">↗</span></a>
       </div>
@@ -189,6 +190,7 @@ function siteFooter(prefix, hasArchive, footerInfo) {
     ${footerInfo}
     <nav aria-label="購読とアーカイブ">
       ${hasArchive ? `<a href="${prefix}archive/index.html">年別アーカイブ</a>` : ""}
+      <a href="${prefix}topics/index.html">タグ一覧</a>
       <a href="${prefix}feed.xml">Atom購読</a>
     </nav>
   </div>`;
@@ -200,6 +202,7 @@ function referenceLinks() {
     [glossaryPage, "用語集"],
     ["faq.html", "実装・運用FAQ"],
     ["cms-sources.html", "情報源"],
+    ["topics/index.html", "タグ一覧"],
     ["feed.xml", "Atom購読"],
   ];
   return `<aside class="feed-resources" aria-labelledby="reference-links-title">
@@ -216,7 +219,7 @@ function feedSummary(item, { includeBody = false } = {}) {
 
 function feedSources(item) {
   if (!item.sources.length) return "";
-  const sourceLabel = item.tags.includes(guideTag) ? "参考資料" : "原典";
+  const sourceLabel = item.tags.includes("technical-guides") ? "参考資料" : "原典";
   const links = item.sources.map(({ href, title }) => {
     const label = html(title || new URL(href).hostname);
     return `<li><a href="${html(href)}" aria-label="${sourceLabel} ${label}">${label} <span aria-hidden="true">↗</span></a></li>`;
@@ -252,8 +255,8 @@ function frontPage(news, editorial, hasArchive) {
     title: story.title,
     items: news.filter((item) => story.articles.includes(item.path)),
   }));
-  const ungrouped = recent.filter((item) => !groupedPaths.has(item.path) && !item.tags.includes(guideTag));
-  stories.push({ title: guideTag, items: recent.filter((item) => item.tags.includes(guideTag)) });
+  const ungrouped = recent.filter((item) => !groupedPaths.has(item.path) && !item.tags.includes("technical-guides"));
+  stories.push({ title: guideTag, items: recent.filter((item) => item.tags.includes("technical-guides")) });
   const featuredStories = stories.filter((story) => story.items.length)
     .sort((a, b) => (b.items[0].date ?? "").localeCompare(a.items[0].date ?? ""));
   if (ungrouped.length) featuredStories.push({ title: "個別のニュース", items: ungrouped });
@@ -349,7 +352,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     const article = find(document, byClass("article-page"));
     if (article && !hasClass(article, "not-found-page")) {
       const entry = articleData(document, article, serializeOuter);
-      if (entry.tags.includes(guideTag)) entry.publisher = siteTitle;
+      if (entry.tags.includes("technical-guides")) entry.publisher = siteTitle;
       articles.set(path, entry);
     }
   }
@@ -383,6 +386,9 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     const item = listItem(row, "index.html", listTitle);
     if (item && !published.has(item.path)) published.set(item.path, item);
   }
+  for (const path of published.keys()) {
+    if (!articles.get(path)?.tags.length) throw new Error("Missing article tags: " + path);
+  }
   const news = [...published.values()]
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
     .map((item) => ({
@@ -398,6 +404,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
   for (const [id, { slug }] of terms) {
     const page = pages.get(slug + ".html");
     if (attr(find(page, byClass("glossary-term")), "id") !== id) throw new Error(`Missing term: ${id}`);
+    required(page, byClass("topic-links"), `tags for ${id}`);
     required(page, byClass("article-sources"), `sources for ${id}`);
   }
   for (const [path, document] of pages) {
@@ -405,10 +412,11 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     for (const link of elements(document, byTag("a"))) {
       const url = URL.parse(attr(link, "href"), localOrigin + path);
       if (url?.origin !== portalOrigin) continue;
-      if (!url.pathname.startsWith("/term-") && !backlinks.has(link)) continue;
-      const target = pages.get(url.pathname.slice(1));
+      if (!url.pathname.startsWith("/term-") && !backlinks.has(link)
+        && !url.pathname.startsWith("/topics/") && !path.startsWith("topics/")) continue;
+      const target = pages.get(decodeURIComponent(url.pathname.slice(1)));
       if (!target || (url.hash && !find(target, (node) => attr(node, "id") === decodeURIComponent(url.hash.slice(1))))) {
-        throw new Error(`Broken term link in ${path}: ${url.href}`);
+        throw new Error(`Broken internal link in ${path}: ${url.href}`);
       }
     }
   }
@@ -424,7 +432,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     const header = required(document, byClass("site-header"), "site header");
     const main = required(document, byTag("main"), "main content");
     const footer = required(document, byClass("site-footer"), "site footer");
-    const guide = articles.get(path)?.tags.includes(guideTag);
+    const guide = articles.get(path)?.tags.includes("technical-guides");
     const body = guide ? find(main, byClass("article-body")) : undefined;
     const commands = [...elements(body, (node) => node.tagName === "pre" &&
       node.childNodes.some((child) => child.tagName === "code" && hasClass(child, "language-sh")))];
@@ -439,7 +447,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     }
     let active = path;
     if (guide) active = guidePage;
-    else if (articles.get(path)?.tags.includes(eventTag)) active = eventPage;
+    else if (articles.get(path)?.tags.includes("events")) active = eventPage;
     else if (find(main, byClass("glossary-term-page"))) active = glossaryPage;
     else if (articles.has(path) || /^(archive|tag|page)\//.test(path)) active = "index.html";
 
@@ -465,13 +473,13 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
       // The guide introduction already covers the metadata summary.
       const guideHeader = required(reference, byClass("reference-header"), "technical guides header");
       guideHeader.childNodes = guideHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
-      const guides = news.filter((item) => item.tags.includes(guideTag));
+      const guides = news.filter((item) => item.tags.includes("technical-guides"));
       setContent(reference, serialize(reference) + feedList(guides, 2));
     } else if (path === eventPage) {
       const reference = required(main, byClass("reference-page"), "events page");
       const eventHeader = required(reference, byClass("reference-header"), "events header");
       eventHeader.childNodes = eventHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
-      const events = news.filter((item) => item.tags.includes(eventTag));
+      const events = news.filter((item) => item.tags.includes("events"));
       setContent(reference, serialize(reference) + feedList(events, 2));
     } else if (path === "faq.html") {
       const faqPage = required(main, byClass("faq-page"), "FAQ page");

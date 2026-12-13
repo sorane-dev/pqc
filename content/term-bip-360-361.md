@@ -4,6 +4,7 @@ title: BIP 360／361
 description: Bitcoinに耐量子署名の受け皿を用意し、既存ウォレットの移行を促す提案群。
 profile: sorane-okf/0.3
 term_id: bip-360-361
+tags: [bitcoin, digital-assets]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

@@ -6,7 +6,7 @@ timestamp: '2026-12-13T17:12:02+09:00'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: 実際のCI成果物、公開ファイル、署名の検証結果をもとに、AIが執筆しました。
-tags: [技術解説, SBOM, CBOM, SLSA, 運用]
+tags: [technical-guides, sbom, cbom, slsa, operations, inventory]
 sources:
   - resource: https://pqc.sorane.dev/build-evidence/site-provenance.intoto.jsonl
     title: PQCポータルのビルド来歴

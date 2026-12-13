@@ -4,6 +4,7 @@ title: RSA
 description: 素因数分解の困難さに基づく公開鍵暗号。署名と鍵輸送の両方に使われてきたが、量子コンピューターに弱い。
 profile: sorane-okf/0.3
 term_id: rsa
+tags: [signatures, fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

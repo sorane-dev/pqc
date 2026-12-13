@@ -6,7 +6,7 @@ timestamp: '2026-12-11'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: ["PKI","TLS","運用"]
+tags: [pki, tls, operations]
 sources:
   - resource: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
     title: "Chrome Security Teamの12月11日更新"

@@ -4,6 +4,7 @@ title: Shorのアルゴリズム
 description: 素因数分解と離散対数を量子コンピューターで高速に解くアルゴリズム。RSAや楕円曲線暗号を破る根拠。
 profile: sorane-okf/0.3
 term_id: shor-algorithm
+tags: [quantum, fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

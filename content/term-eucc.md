@@ -4,6 +4,7 @@ title: EUCC
 description: EUのCommon Criteriaベースのサイバーセキュリティ認証スキーム。製品認証で参照する暗号方式の確認先になる。
 profile: sorane-okf/0.3
 term_id: eucc
+tags: [eu, certification]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。
