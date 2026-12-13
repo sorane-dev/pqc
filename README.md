@@ -43,7 +43,7 @@ WebMCPに対応したブラウザーには、公開ページを検索する `sea
 
 CIは、配信ファイルのSBOM、ジェネレーターのロックファイルから作ったSBOM、CBOM、配信ファイルのSHA-256一覧と署名済みビルド来歴を `/build-evidence/` に出力します。デプロイはCIの `pqc-portal-dist` を受け取り、来歴の署名、作成したワークフローとコミット、一覧に記録されたファイルを照合してから公開します。CBOMのTLS項目には `data/tls-observations.json` の測定日時とクライアントを記載します。
 
-本番の来歴を署名すると、非公開リポジトリの名前がSigstoreの公開透明性ログに記録されます。署名の対象は `site-manifest.json` です。
+本番の来歴を署名すると、非公開リポジトリの名前がSigstoreの公開透明性ログに記録されます。来歴の対象は `site-manifest.json` を含む `pqc-portal-dist` 内の各ファイルです。
 
 ## soraneSitesのCMSで試す
 

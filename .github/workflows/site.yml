@@ -23,8 +23,6 @@ jobs:
     name: Build and validate
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    outputs:
-      subjects: ${{ steps.evidence.outputs.subjects }}
     steps:
       - name: Check out the portal
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,7 +53,6 @@ jobs:
           test -s dist/assets/webmcp-content.json
 
       - name: Generate SBOM, CBOM and deploy manifest
-        id: evidence
         run: |
           npm --prefix "$SORANE_SITES_REPO" sbom --package-lock-only --sbom-format=cyclonedx > "$RUNNER_TEMP/build-sbom.json"
           node "$SORANE_SITES_REPO/scripts/site-build-evidence.mjs" prepare \
@@ -64,8 +61,6 @@ jobs:
             --hash-usage "PWA offline cache version (soraneSites packages/core/src/pwa.ts)" \
             --build-sbom "$RUNNER_TEMP/build-sbom.json" \
             --tls-observations data/tls-observations.json
-          subjects="$(cd dist/build-evidence && sha256sum site-manifest.json | base64 -w0)"
-          printf 'subjects=%s\n' "$subjects" >> "$GITHUB_OUTPUT"
 
       - name: Dry-run the Workers upload
         run: |
@@ -80,19 +75,20 @@ jobs:
           include-hidden-files: true
 
   provenance:
-    name: Sign the site manifest
+    name: Sign the site build
     needs: [build]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       actions: read
-      contents: write # The generator declares this for its optional release job.
+      contents: read
       id-token: write
-    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    uses: slsa-framework/actions/.github/workflows/attest_actions.yml@319b4deaa17afa912337a6f797b78fbe611eaf0a # v0.2.3
+    # The repository owner approved recording its identity in public Rekor.
     with:
-      base64-subjects: ${{ needs.build.outputs.subjects }}
-      provenance-name: site-provenance.intoto.jsonl
-      # The repository owner approved recording its identity in public Rekor.
-      private-repository: true
+      watch-jobs: Build and validate
+      artifacts-filter: pqc-portal-dist
+      build-from-source: false
+      version: v0.1.2
 
   deploy:
     name: Deploy the verified build
@@ -133,27 +129,29 @@ jobs:
       - name: Download signed provenance
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: ${{ needs.provenance.outputs.provenance-name }}
-          path: dist/build-evidence
+          name: slsa-attestations
+          path: ${{ runner.temp }}/slsa-attestations
 
-      - name: Verify provenance and every file selected for deployment
+      - name: Verify the signed SLSA Build Level 3 provenance
+        uses: slsa-framework/actions/verify/build@319b4deaa17afa912337a6f797b78fbe611eaf0a # v0.2.3
+        with:
+          version: v0.1.2
+          attestation: ${{ runner.temp }}/slsa-attestations/provenance.intoto.json
+          artifacts: dist/build-evidence/site-manifest.json
+          expected-source: github.com/sorane-dev/pqc
+          expected-branch: main
+          trusted-builders: https://github.com/sorane-dev/pqc/.github/workflows/site.yml@refs/heads/main
+          signer: sigstore::https://token.actions.githubusercontent.com::https://github.com/slsa-framework/actions/.github/workflows/attest_actions.yml@319b4deaa17afa912337a6f797b78fbe611eaf0a
+          level: "3"
+
+      - name: Check the signed commit and every file selected for deployment
         run: |
-          verifier="$RUNNER_TEMP/slsa-verifier"
-          curl --fail --silent --show-error --location \
-            https://github.com/slsa-framework/slsa-verifier/releases/download/v2.7.1/slsa-verifier-linux-amd64 \
-            --output "$verifier"
-          echo "946dbec729094195e88ef78e1734324a27869f03e2c6bd2f61cbc06bd5350339  $verifier" | sha256sum --check
-          chmod +x "$verifier"
-          evidence=dist/build-evidence
-          "$verifier" verify-artifact "$evidence/site-manifest.json" \
-            --provenance-path "$evidence/site-provenance.intoto.jsonl" \
-            --source-uri github.com/sorane-dev/pqc --source-branch main \
-            --builder-id https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml \
-            --print-provenance |
-            jq -e --arg commit "$GITHUB_SHA" \
-              '.predicate.invocation.configSource | .digest.sha1 == $commit and .entryPoint == ".github/workflows/site.yml"'
+          attestation="$RUNNER_TEMP/slsa-attestations/provenance.intoto.json"
+          jq -er '.dsseEnvelope.payload | @base64d' "$attestation" |
+            jq -e --arg commit "$GITHUB_SHA" '.predicate.buildDefinition.resolvedDependencies[0].digest.gitCommit == $commit'
           node "$SORANE_SITES_REPO/scripts/site-build-evidence.mjs" verify \
             --dist dist --source "github.com/sorane-dev/sites@$SORANE_SITES_COMMIT"
+          cp "$attestation" dist/build-evidence/site-provenance.intoto.jsonl
 
       - name: Deploy to pqc.sorane.dev
         env:
