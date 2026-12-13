@@ -337,6 +337,7 @@
   "entries": [
     {
       "id": "pqc-definition",
+      "terms": ["pqc"],
       "topic": "basics",
       "question": "PQCとは何ですか？導入に量子コンピューターは必要ですか？",
       "answer": "耐量子計算機暗号（PQC）は、量子計算機を使う攻撃にも耐えるよう設計された暗号です。既存のサーバーや端末で動かせます。導入では利用するプロトコル、ソフトウェア、ハードウェアの対応を確認します。",
@@ -349,6 +350,7 @@
     },
     {
       "id": "harvest-now-decrypt-later",
+      "terms": ["hndl"],
       "topic": "basics",
       "question": "いま盗聴された通信が、将来解読されるとはどういうことですか？",
       "answer": "攻撃者が暗号化された通信を保存し、将来利用できる計算能力で解読を試みるリスクです。HNDLと呼ばれます。機密性を長期間保つ必要があるデータの通信経路は、移行の優先候補になります。",
@@ -362,6 +364,7 @@
     },
     {
       "id": "kem-vs-signature",
+      "terms": ["kem", "ml-kem", "ml-dsa"],
       "topic": "basics",
       "question": "ML-KEMとML-DSAは何に使いますか？",
       "answer": "ML-KEM（FIPS 203）は相手と共有する鍵を確立する仕組みです。ML-DSA（FIPS 204）はデジタル署名を作成・検証する方式です。TLSでの鍵確立と、証明書やソフトウェアが真正であることを確かめる署名を、用途ごとに管理します。",
@@ -375,6 +378,7 @@
     },
     {
       "id": "slh-dsa",
+      "terms": ["slh-dsa"],
       "topic": "basics",
       "question": "SLH-DSAとは何ですか？",
       "answer": "SLH-DSAはFIPS 205で規定された、ハッシュ関数に安全性の根拠を置くステートレスなデジタル署名方式です。署名方式を選ぶときは、適用プロトコルの仕様に加え、署名サイズや性能、使う実装の対応を確認します。",
@@ -414,6 +418,7 @@
     },
     {
       "id": "cryptographic-inventory",
+      "terms": ["cryptographic-inventory"],
       "topic": "migration",
       "question": "移行計画のために何を棚卸ししますか？",
       "answer": "システムや通信経路ごとに、使われている暗号方式、用途、鍵長や設定、ライブラリとバージョン、製品・供給事業者、担当チームを記録します。通信の鍵確立、証明書、コード署名、保存データの鍵保護は、切り替え手順が異なるため用途別に管理します。",
@@ -439,6 +444,7 @@
     },
     {
       "id": "crypto-agility",
+      "terms": ["crypto-agility"],
       "topic": "migration",
       "question": "暗号アジリティとは何ですか？",
       "answer": "暗号方式、鍵長、ライブラリなどを、システム全体の作り直しに頼らず変更できる運用・設計上の能力です。方式の設定を管理し、鍵・証明書を差し替え、対向システムとの相互運用や切り戻しを試験できると、移行後の変更にも対応しやすくなります。",
@@ -452,6 +458,7 @@
     },
     {
       "id": "pqc-migration-priority",
+      "terms": ["hndl", "cryptographic-inventory"],
       "topic": "migration",
       "question": "最初にどのシステムをPQCへ移行すべきですか？",
       "answer": "長く機密性を保ちたいデータの通信経路、重要サービス、更新に長い時間がかかる設備などから、影響と切り替えに必要な時間を見積もります。依存するサービスや供給事業者の対応予定も、優先順位に反映します。",
@@ -477,6 +484,7 @@
     },
     {
       "id": "inventory-cbom",
+      "terms": ["cbom", "cryptographic-inventory"],
       "topic": "migration",
       "question": "CBOMは暗号インベントリ（棚卸し）にどう使えますか？",
       "answer": "CBOMは製品などに含まれる暗号の構成情報を追う資料です。ライブラリやアルゴリズムの把握に使い、運用環境で実際に使う設定や鍵、外部サービスなどの情報と突き合わせます。供給事業者に依頼するときは、対象バージョンも確認します。",
@@ -490,6 +498,7 @@
     },
     {
       "id": "vendor-cbom-delivery",
+      "terms": ["cbom"],
       "topic": "migration",
       "question": "調達でCBOMの提出を求めるとき、何を指定しますか？",
       "answer": "対象製品の版、提供形態、対象機能、同梱・外部依存の範囲を示し、希望する機械可読形式とその版を指定します。例えばCycloneDX 1.6で、方式、用途、関連するライブラリやプロトコル、不明・対象外の範囲を依頼します。提供できない項目の代替資料と、版更新時の再提供、問い合わせの担当窓口も契約時に決めます。",
@@ -612,6 +621,7 @@
     },
     {
       "id": "tls-key-agreement-and-authentication",
+      "terms": ["hybrid-key-exchange", "ml-kem"],
       "topic": "tls",
       "question": "TLSのハイブリッド鍵交換を有効にしたら、証明書も移行済みですか？",
       "answer": "TLSの鍵確立と証明書による認証は別々に確認します。ハイブリッド鍵確立が使われていても、証明書チェーンでは従来の署名方式を使うことがあります。接続ごとの鍵確立グループと、証明書チェーンの署名方式をそれぞれ記録します。",
@@ -678,6 +688,7 @@
     },
     {
       "id": "openssl35-tls",
+      "terms": ["hybrid-key-exchange"],
       "topic": "tls",
       "question": "OpenSSL 3.5で利用できるPQCのTLSグループは何ですか？",
       "answer": "OpenSSL 3.5には、X25519MLKEM768、SecP256r1MLKEM768、SecP384r1MLKEM1024のハイブリッドグループがあります。アプリケーションが実際にリンクするライブラリと設定、対向機器との交渉結果を確認します。",
@@ -766,6 +777,7 @@
     },
     {
       "id": "android-pqc-apk",
+      "terms": ["ml-dsa"],
       "topic": "signatures",
       "question": "Android 17ではAPKに耐量子署名を付けられますか？",
       "answer": "Android 17は、RSAや楕円曲線の従来鍵とML-DSAを組み合わせるAPK署名方式に対応しています。配布経路や署名ツール、対象OSごとに使える設定を確認し、既存アプリの更新が継続できるかを試験します。",

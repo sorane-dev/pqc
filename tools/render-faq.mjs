@@ -39,7 +39,17 @@ export async function loadFaq() {
 const markdownLink = ({ url, title, publisher }) =>
   `- [${`${publisher} · ${title}`.replace(/[\\\[\]]/g, "\\$&")}](<${url}>)`;
 
-export async function writeFaqContent(faq) {
+function termLinks(entry, terms) {
+  if (!entry.terms) return [];
+  const links = entry.terms.map((id) => {
+    const term = terms.get(id);
+    if (!term) throw new Error(`Unknown glossary term in FAQ ${entry.id}: ${id}`);
+    return `[${term.concept.title.replace(/[\\\[\]]/g, "\\$&")}](${term.slug}.md)`;
+  });
+  return links.length ? [`関連用語　${links.join("、")}`] : [];
+}
+
+export async function writeFaqContent(faq, terms) {
   const lastChecked = [...faq.sources.values()].map((source) => source.checked_on).sort().at(-1);
   const header = [
     "---",
@@ -54,6 +64,7 @@ export async function writeFaqContent(faq) {
   const body = faq.data.entries.map((entry) => [
     `## ${entry.question} {#${entry.id}}`,
     entry.answer,
+    ...termLinks(entry, terms),
     entry.sources.map((id) => markdownLink(faq.sources.get(id))).join("\n"),
   ].join("\n\n")).join("\n\n");
   await writeFile(new URL("../content/faq.md", import.meta.url), `${header}\n\n${body}\n`);
