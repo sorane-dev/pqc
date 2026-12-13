@@ -36,6 +36,16 @@
     },
     {
       "category": "技術実装・運用",
+      "title": "Apple Root Program Policy",
+      "homepage": "https://github.com/apple/apple-root-program/blob/main/policy.md"
+    },
+    {
+      "category": "技術実装・運用",
+      "title": "Microsoft Trusted Root Certificate Program",
+      "homepage": "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"
+    },
+    {
+      "category": "技術実装・運用",
       "title": "IBM Newsroom",
       "homepage": "https://newsroom.ibm.com/"
     },

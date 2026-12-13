@@ -14,7 +14,7 @@
   "stories": [
     {
       "title": "公開WebのTLS・証明書移行",
-      "articles": ["chrome-pki-2026-12-11.html", "cloudflare-2026-12-11.html", "edge-pki-2026-12-04.html", "google-cloud-2026-12-04.html", "mozilla-2026-12-03.html", "cloudflare-2026-12-03.html"]
+      "articles": ["chrome-pki-2026-12-11.html", "cloudflare-2026-12-11.html", "apple-pki-2026-12-10.html", "mozilla-pki-2026-12-10.html", "edge-pki-2026-12-04.html", "google-cloud-2026-12-04.html", "mozilla-2026-12-03.html", "cloudflare-2026-12-03.html"]
     },
     {
       "title": "暗号研究を受けた移行方針",
