@@ -15,7 +15,7 @@ concurrency:
 
 env:
   SORANE_SITES_REPO: .deps/sites
-  SORANE_SITES_COMMIT: 7b10000572eaf27d37554e543f56e6ef6d600379
+  SORANE_SITES_COMMIT: 7e2bbb9668330eb3ee7348fffda1f9e30eed54a5
   SORANE_MARK_REPO: .deps/mark
   SORANE_MARK_COMMIT: 3a90fbb76f4e518648a915894ec478c1f0c9c0d2
   WRANGLER_SEND_METRICS: "false"
@@ -69,6 +69,9 @@ jobs:
         run: |
           npm ci --prefix "$SORANE_SITES_REPO"
           node tools/build-public.mjs
+          for page in index.html portal-tls.html faq.html archive/index.html; do
+            grep -Fq 'https://www.googletagmanager.com/gtag/js?id=G-9NGPSGN9HD' "dist/$page"
+          done
           test -s dist/manifest.webmanifest
           test -s dist/sw.js
           test -s dist/assets/webmcp-content.json
@@ -211,7 +214,7 @@ jobs:
             echo "Public asset does not match the build: $path" >&2
             return 1
           }
-          for path in data/pqc-faq.json manifest.webmanifest sw.js assets/webmcp-content.json; do
+          for path in index.html data/pqc-faq.json manifest.webmanifest sw.js assets/webmcp-content.json; do
             check_asset "$path"
           done
           for file in site-manifest.json site-provenance.intoto.jsonl sbom.json build-sbom.json cbom.json; do

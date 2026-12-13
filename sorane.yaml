@@ -3,6 +3,7 @@ site:
   title: PQC移行ポータル
   description: 実装・運用担当者のための耐量子計算機暗号の更新情報と原典
   base_url: https://pqc.sorane.dev
+  google_analytics_id: G-9NGPSGN9HD
   lang: ja
   favicon: assets/pqc-icon-192.png
 build:
