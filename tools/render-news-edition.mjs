@@ -393,6 +393,18 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
     const main = required(document, byTag("main"), "main content");
     const footer = required(document, byClass("site-footer"), "site footer");
     const guide = articles.get(path)?.tags.includes(guideTag);
+    const body = guide ? find(main, byClass("article-body")) : undefined;
+    const commands = [...elements(body, (node) => node.tagName === "pre" &&
+      node.childNodes.some((child) => child.tagName === "code" && hasClass(child, "language-sh")))];
+    for (const command of commands) {
+      const parent = command.parentNode;
+      command.attrs.push({ name: "tabindex", value: "0" });
+      const [panel] = parseFragment(parent,
+        `<figure class="command-block"><figcaption>シェルコマンド</figcaption>${serializeOuter(command)}</figure>`,
+      ).childNodes;
+      panel.parentNode = parent;
+      parent.childNodes[parent.childNodes.indexOf(command)] = panel;
+    }
     let active = path;
     if (guide) active = guidePage;
     else if (articles.has(path) || /^(archive|tag|page)\//.test(path)) active = "index.html";
@@ -400,7 +412,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
     let script = "";
     if (path === "faq.html") script = "faq-search.mjs";
     else if (path === "index.html" && news.length) script = "news-feed.mjs";
-    else if (guide && find(main, byClass("prompt-preview"))) script = "prompt-copy.mjs";
+    else if (commands.length || find(body, byClass("prompt-preview"))) script = "article-copy.mjs";
     const markStyles = guide ? `<link rel="stylesheet" href="${prefix}assets/sorane-mark.css">` : "";
     setContent(head, serialize(head) + `${markStyles}<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
     setContent(header, siteHeader(prefix, active, path));

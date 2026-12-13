@@ -157,10 +157,15 @@ a:hover { text-decoration-thickness: 2px; }
 .article-body .prompt-preview { border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem; background: var(--surface); }
 .article-body .prompt-preview pre { margin: 0.5rem 0; padding: 0; background: transparent; font: inherit; line-height: 1.65; }
 .article-body .prompt-preview pre code { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
-.prompt-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.75rem; font-size: 0.85rem; }
-.prompt-controls button { font: inherit; color: var(--link); background: var(--paper); border: 1px solid var(--border); border-radius: 4px; padding: 0.25rem 0.65rem; cursor: pointer; }
-.prompt-controls button:hover { border-color: var(--link); }
-.prompt-controls [role="status"] { color: var(--muted); }
+.block-copy-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.75rem; font-size: 0.85rem; }
+.block-copy-controls button { font: inherit; color: var(--link); background: var(--paper); border: 1px solid var(--border); border-radius: 4px; padding: 0.25rem 0.65rem; cursor: pointer; }
+.block-copy-controls button:hover { border-color: var(--link); }
+.block-copy-controls [role="status"] { color: var(--muted); }
+.command-block { margin: 1rem 0 1.3rem; border: 1px solid var(--border); border-radius: 6px; background: var(--wash); }
+.command-block > figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.45rem 0.85rem; padding: 0.55rem 0.8rem; font-size: 0.85rem; font-weight: 650; }
+.command-block > pre { margin: 0; padding: 0.9rem; overflow-x: auto; border-radius: 0 0 5px 5px; background: #172b25; color: #ecf6f0; font: 0.875rem/1.65 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: normal; white-space: pre; }
+.command-block > pre:focus-visible { outline-color: #a4e2c2; outline-offset: -3px; }
+.command-block > pre > code { padding: 0; background: transparent; color: inherit; font: inherit; }
 .article-body .sorane-spec { overflow-wrap: anywhere; }
 .article-sources { margin-top: 2rem; padding: 0.8rem 1rem; border: 1px solid var(--border); background: var(--surface); }
 .article-sources h2 { margin: 0; font-size: 1rem; }
