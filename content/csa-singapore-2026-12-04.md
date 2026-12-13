@@ -6,7 +6,7 @@ timestamp: '2026-12-04'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [policy, operations, singapore]
+tags: [policy, operations, singapore, migration]
 sources:
   - resource: "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/"
     title: "シンガポールCSAのアドバイザリー"

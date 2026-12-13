@@ -6,7 +6,7 @@ timestamp: '2026-12-10'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [operations, measurement]
+tags: [operations, measurement, key-exchange, tls]
 sources:
   - resource: https://www.postquantumsecurity.org/publications/government-pqc-status.html
     title: 政府サイトの量子安全性調査（PostQuantumSecurity.org）

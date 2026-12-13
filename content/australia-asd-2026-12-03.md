@@ -6,7 +6,7 @@ timestamp: '2026-12-03'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [policy, operations, australia]
+tags: [policy, operations, australia, migration, procurement]
 sources:
   - resource: https://www.cyber.gov.au/blog/acting-now-on-post-quantum-cryptography
     title: 豪州ASDの12月3日声明

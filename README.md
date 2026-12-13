@@ -29,6 +29,17 @@ FAQの原稿は `data/faq.json` に保存します。`entries` で質問・回�
 
 スタイルは `assets/news-edition.css`、表示の切り替えとURLへの条件保存は `assets/news-feed.mjs` にあります。`?view=stories&topic=pki` のようなURLで表示条件を共有できます。
 
+## 共通タグ
+
+記事、技術解説、用語はMarkdownの `tags`、FAQは `data/faq.json` の各質問、関連文書は `data/documents.json` の各文書の `tags` に、`sorane.yaml` の `build.topics` で定義したIDを配列で指定します。例えばTLSの鍵交換を扱う項目には `["tls", "key-exchange"]` を付けます。本文で言及しただけの用語は通常のリンクに留めます。
+
+- 表示名は `title`、タグ一覧の分類は `group` で調整します。公開後のIDと旧記事アーカイブの名前 `archive_tag` は維持します。
+- 新しいタグは既存のタグや複数タグの組み合わせで表現できるか確認してから登録します。国・地域や製品のタグは、その国の制度や製品自体が主題の場合に付けます。
+- ニュースの `topics` は共通タグを組み合わせた一覧用フィルターです。FAQの `topic` は従来の分野別メニューを維持するための値です。既存のフィルターURLは残ります。
+- `topics/tls.html` から `faq.html#tls13-pqc` や `cms-documents.html#rfc-10024` に直接移動できます。質問・文書の改題時はIDを維持します。タグと用語のIDは別々に管理します。
+
+公開用ビルドでタグの登録、項目のリンク先、検索索引とWebMCPのタグを照合します。生成された `content/faq.md` と `content/cms-documents.md` の `section_tags` は直接編集しません。
+
 ## 用語集
 
 `content/term-<id>.md` に1語ずつ `type: glossary-term` で定義します。`term_id` とファイル名の `<id>` は一致させ、公開後は固定します。表記を改めるときは `title` を変更します。定義の要約は `description`、原典のURLと表題は `sources` に記載します。用例は [ML-KEM](content/term-ml-kem.md) にあります。

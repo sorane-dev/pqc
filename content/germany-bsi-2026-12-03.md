@@ -6,7 +6,7 @@ timestamp: '2026-12-03'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [policy, germany]
+tags: [policy, germany, migration]
 sources:
   - resource: https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html
     title: BSIのプレスリリース（12月3日）

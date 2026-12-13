@@ -6,7 +6,7 @@ timestamp: '2026-12-04'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [tls, pki, operations]
+tags: [tls, pki, operations, cloud, key-exchange]
 sources:
   - resource: "https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now"
     title: "Google Cloudの移行ガイド"
