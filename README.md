@@ -21,7 +21,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 公開用ビルドは、soraneSitesが生成した記事と月別アーカイブをもとに、トップの新着30件を組み立てます。話題別では、`data/news-feed.json` の `stories` に記事の公開パスを指定して、複数の発表を一つの話題として掲載できます。まだ話題に登録していない新着記事は「個別のニュース」に並びます。同ファイルの `topics` は、記事の `tags` とトップで絞り込むトピックとの対応です。
 
-各ニュースの `description` には、何が起きたかを短く伝えるリードを書きます。トップの新着順・話題別ではリードと原典リンクを表示し、記事ページではリードの下に本文を掲載します。月別アーカイブとタグ一覧では、短い記事の本文も読めます。
+各ニュースの `description` には、何が起きたかを短く伝えるリードを書きます。トップの新着順・話題別ではリードと原典リンクを表示し、記事ページではリードの下に本文を掲載します。月別アーカイブと記事専用タグアーカイブでは、短い記事の本文も読めます。
 
 FAQの原稿は `data/faq.json` に保存します。`entries` で質問・回答・検索語を編集し、`sources` のIDで原典と確認日を関連付けます。質問のIDは既存のリンクで使うため維持します。`node tools/build-public.mjs` で `content/faq.md`、公開ページ、出典付きJSONを生成します。FAQの検索は掲載済みの質問・回答・検索語をブラウザー内で照合し、`?q=...&topic=...` で検索条件を共有できます。
 
@@ -30,6 +30,8 @@ FAQの原稿は `data/faq.json` に保存します。`entries` で質問・回�
 スタイルは `assets/news-edition.css`、表示の切り替えとURLへの条件保存は `assets/news-feed.mjs` にあります。`?view=stories&topic=pki` のようなURLで表示条件を共有できます。
 
 ## 共通タグ
+
+[共通タグの運用ガイド](docs/shared-topics.md) に、TLSを例にした編集手順、改名時のURL維持、生成と検証、エラーの調べ方をまとめています。
 
 記事、技術解説、用語はMarkdownの `tags`、FAQは `data/faq.json` の各質問、関連文書は `data/documents.json` の各文書の `tags` に、`sorane.yaml` の `build.topics` で定義したIDを配列で指定します。例えばTLSの鍵交換を扱う項目には `["tls", "key-exchange"]` を付けます。本文で言及しただけの用語は通常のリンクに留めます。
 

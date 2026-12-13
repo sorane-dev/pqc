@@ -17,7 +17,7 @@ concurrency:
 
 env:
   SORANE_SITES_REPO: .deps/sites
-  SORANE_SITES_COMMIT: 76ff272bf1819f00ebe43779c0116e030a3022f2
+  SORANE_SITES_COMMIT: 9692564b3cf247315b13edf7b15ef9ac54f10204
   SORANE_MARK_REPO: .deps/mark
   SORANE_MARK_COMMIT: 3a90fbb76f4e518648a915894ec478c1f0c9c0d2
   WRANGLER_SEND_METRICS: "false"
@@ -74,6 +74,10 @@ jobs:
           for page in index.html portal-tls.html faq.html archive/index.html; do
             grep -Fq 'https://www.googletagmanager.com/gtag/js?id=G-9NGPSGN9HD' "dist/$page"
           done
+          test -s dist/topics/index.html
+          test -s dist/topics/tls.html
+          grep -Fq 'topics/index.html' dist/index.html
+          grep -Fq 'class="glossary-topics"' dist/glossary/terms/index.html
           test -s dist/manifest.webmanifest
           test -s dist/sw.js
           test -s dist/assets/webmcp-content.json
