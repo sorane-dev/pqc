@@ -23,8 +23,6 @@ jobs:
     name: Build and validate
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    outputs:
-      manifest_sha256: ${{ steps.evidence.outputs.manifest_sha256 }}
     steps:
       - name: Check out the portal
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,7 +53,6 @@ jobs:
           test -s dist/assets/webmcp-content.json
 
       - name: Generate SBOM, CBOM and deploy manifest
-        id: evidence
         run: |
           npm --prefix "$SORANE_SITES_REPO" sbom --package-lock-only --sbom-format=cyclonedx > "$RUNNER_TEMP/build-sbom.json"
           node "$SORANE_SITES_REPO/scripts/site-build-evidence.mjs" prepare \
@@ -64,8 +61,6 @@ jobs:
             --hash-usage "PWA offline cache version (soraneSites packages/core/src/pwa.ts)" \
             --build-sbom "$RUNNER_TEMP/build-sbom.json" \
             --tls-observations data/tls-observations.json
-          digest="$(sha256sum dist/build-evidence/site-manifest.json | cut -d ' ' -f 1)"
-          echo "manifest_sha256=$digest" >> "$GITHUB_OUTPUT"
 
       - name: Dry-run the Workers upload
         run: |
@@ -79,9 +74,25 @@ jobs:
           if-no-files-found: error
           include-hidden-files: true
 
+  provenance:
+    name: Sign the site build
+    needs: [build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: slsa-framework/actions/.github/workflows/attest_actions.yml@319b4deaa17afa912337a6f797b78fbe611eaf0a # v0.2.3
+    # The repository owner approved recording its identity in public Rekor.
+    with:
+      watch-jobs: Build and validate
+      artifacts-filter: pqc-portal-dist
+      build-from-source: false
+      version: v0.1.2
+
   deploy:
     name: Deploy the verified build
-    needs: [build]
+    needs: [build, provenance]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -115,13 +126,32 @@ jobs:
           name: pqc-portal-dist
           path: dist
 
-      - name: Verify the manifest and every file selected for deployment
-        env:
-          MANIFEST_SHA256: ${{ needs.build.outputs.manifest_sha256 }}
+      - name: Download signed provenance
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: slsa-attestations
+          path: ${{ runner.temp }}/slsa-attestations
+
+      - name: Verify the signed SLSA Build Level 3 provenance
+        uses: slsa-framework/actions/verify/build@319b4deaa17afa912337a6f797b78fbe611eaf0a # v0.2.3
+        with:
+          version: v0.1.2
+          attestation: ${{ runner.temp }}/slsa-attestations/provenance.intoto.json
+          artifacts: dist/build-evidence/site-manifest.json
+          expected-source: github.com/sorane-dev/pqc
+          expected-branch: main
+          trusted-builders: https://github.com/sorane-dev/pqc/.github/workflows/site.yml@refs/heads/main
+          signer: sigstore::https://token.actions.githubusercontent.com::https://github.com/slsa-framework/actions/.github/workflows/attest_actions.yml@319b4deaa17afa912337a6f797b78fbe611eaf0a
+          level: "3"
+
+      - name: Check the signed commit and every file selected for deployment
         run: |
-          echo "$MANIFEST_SHA256  dist/build-evidence/site-manifest.json" | sha256sum --check
+          attestation="$RUNNER_TEMP/slsa-attestations/provenance.intoto.json"
+          jq -er '.dsseEnvelope.payload | @base64d' "$attestation" |
+            jq -e --arg commit "$GITHUB_SHA" '.predicate.buildDefinition.resolvedDependencies[0].digest.gitCommit == $commit'
           node "$SORANE_SITES_REPO/scripts/site-build-evidence.mjs" verify \
             --dist dist --source "github.com/sorane-dev/sites@$SORANE_SITES_COMMIT"
+          cp "$attestation" dist/build-evidence/site-provenance.intoto.jsonl
 
       - name: Deploy to pqc.sorane.dev
         env:
@@ -155,6 +185,6 @@ jobs:
           for path in data/pqc-faq.json manifest.webmanifest sw.js assets/webmcp-content.json; do
             check_asset "$path"
           done
-          for file in site-manifest.json sbom.json build-sbom.json cbom.json; do
+          for file in site-manifest.json site-provenance.intoto.jsonl sbom.json build-sbom.json cbom.json; do
             check_asset "build-evidence/$file"
           done
