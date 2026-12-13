@@ -186,7 +186,7 @@ function siteHeader(prefix, active, current, site) {
 function siteFooter(prefix, hasArchive, footerInfo, siteTitle) {
   return `<div class="site-width footer-content">
     <div><a class="footer-title" href="${prefix}index.html">${html(siteTitle)}</a>
-      <p>ニュース収録開始 <time datetime="2026-12-01">2026年12月1日</time>（日本時間）</p></div>
+      <p>サイト公開 <time datetime="2026-12-13">2026年12月13日</time></p></div>
     ${footerInfo}
     <nav aria-label="購読とアーカイブ">
       ${hasArchive ? `<a href="${prefix}archive/index.html">年別アーカイブ</a>` : ""}
