@@ -1,10 +1,10 @@
-# PQCポータルの共通タグを運用する
+# PQC移行メモの共通タグを運用する
 
 [タグ一覧](https://pqc.sorane.dev/topics/index.html) は、ある主題のニュースから実装上の疑問、原典、用語の定義へ行き来するための入口です。たとえば [TLS](https://pqc.sorane.dev/topics/tls.html) を開くと、次の4種類の項目が並びます。
 
 | 種類 | 編集する場所 | 公開例 |
 | --- | --- | --- |
-| 記事・技術解説 | [記事のMarkdown](../content/portal-tls.md) の `tags` | [ポータルのTLS実測](https://pqc.sorane.dev/portal-tls.html) |
+| 記事・技術解説 | [記事のMarkdown](../content/portal-tls.md) の `tags` | [このサイトのTLS実測](https://pqc.sorane.dev/portal-tls.html) |
 | FAQ | [faq.json](../data/faq.json) の `entries[]` の `tags` | [TLS 1.3とハイブリッド鍵交換](https://pqc.sorane.dev/faq.html#tls13-pqc) |
 | 関連文書 | [documents.json](../data/documents.json) の `documents[]` の `tags` | [RFC 10024の書誌情報](https://pqc.sorane.dev/cms-documents.html#rfc-10024) |
 | 用語 | [用語のMarkdown](../content/term-x25519mlkem768.md) の `tags` | [X25519MLKEM768](https://pqc.sorane.dev/term-x25519mlkem768.html) |
@@ -42,7 +42,7 @@ build:
 
 1. [関連文書の生成](../tools/render-catalog.mjs) と [FAQの生成](../tools/render-faq.mjs) がJSONから各見出しの `{#id}` と `section_tags` を組み立てます。生成物の `content/cms-documents.md`、`content/faq.md`、`dist/` は直接編集しません。
 2. [soraneSitesの共通タグ機能](https://github.com/sorane-dev/sites/blob/9692564b3cf247315b13edf7b15ef9ac54f10204/docs/shared-topics.md) が公開項目を集計し、タグページと個別項目へのリンクを生成します。件数は記事・質問・文書・用語の単位で数えます。全文検索の分割数には左右されません。
-3. [タグの検査](../tools/verify-topics.mjs) が辞書、検索索引、WebMCPのIDを照合します。[ポータルの整形処理](../tools/render-news-edition.mjs) がリンク先を検査し、最終的にタグページもPWAのキャッシュに加えます。過去の全記事がオフラインで読めるとは限りません。
+3. [タグの検査](../tools/verify-topics.mjs) が辞書、検索索引、WebMCPのIDを照合します。[サイトの整形処理](../tools/render-news-edition.mjs) がリンク先を検査し、最終的にタグページもPWAのキャッシュに加えます。過去の全記事がオフラインで読めるとは限りません。
 
 [ローカルプレビューの準備](../README.md#ローカルプレビュー) を済ませ、[公開ワークフロー](../.github/workflows/site.yml) の `SORANE_SITES_COMMIT` と `SORANE_MARK_COMMIT` に対応するチェックアウトを指定します。次は両リポジトリが隣にある場合の例です。
 
@@ -60,4 +60,4 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 | `section_tags anchor` | 質問や文書のIDの重複、タグの欠落、見出しのIDとの不一致 |
 | `Inconsistent topic IDs` | 該当URLと見出しIDに対する `dist/assets/search-index.json` の `chunks` と `dist/assets/webmcp-content.json` の `pages`・`sections` |
 
-通常の編集はポータルのPRにまとめます。生成側の機能変更が必要な場合は先にsoraneSitesでマージし、そのコミットをポータルのワークフローに固定します。ポータルのmainへのマージ後は署名・配信ジョブの完了を確認し、冒頭の公開リンクで再確認します。
+通常の編集はPQC移行メモのPRにまとめます。生成側の機能変更が必要な場合は先にsoraneSitesでマージし、そのコミットをPQC移行メモのワークフローに固定します。PQC移行メモのmainへのマージ後は署名・配信ジョブの完了を確認し、冒頭の公開リンクで再確認します。

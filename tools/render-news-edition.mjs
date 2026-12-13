@@ -6,7 +6,6 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { glossaryPage } from "./glossary.mjs";
 
-const siteTitle = "PQC移行ポータル";
 const latestTitle = "最新情報";
 const guideTag = "技術解説";
 const guidePage = "technical-guides.html";
@@ -161,7 +160,8 @@ function searchIcon() {
   return '<span class="search-mark" aria-hidden="true"></span>';
 }
 
-function siteHeader(prefix, active, current) {
+function siteHeader(prefix, active, current, site) {
+  const brand = html(site.title).replace(/^PQC/, '<span class="brand-acronym">PQC</span>');
   const nav = sections.map(([path, label]) => {
     const marker = active === path ? ' class="is-active"' : "";
     const page = current === path ? ' aria-current="page"' : "";
@@ -170,8 +170,8 @@ function siteHeader(prefix, active, current) {
   return `<div class="masthead">
     <div class="site-width masthead-content">
       <div class="site-brand">
-        <a class="site-title" href="${prefix}index.html"><span class="brand-acronym">PQC</span>移行ポータル</a>
-        <p>耐量子計算機暗号の実装・運用情報</p>
+        <a class="site-title" href="${prefix}index.html">${brand}</a>
+        <p>${html(site.description)}</p>
       </div>
       <div class="masthead-actions">
         <a href="${prefix}topics/index.html">タグ</a>
@@ -183,9 +183,9 @@ function siteHeader(prefix, active, current) {
   <nav class="site-width site-nav" aria-label="主要メニュー">${nav}</nav>`;
 }
 
-function siteFooter(prefix, hasArchive, footerInfo) {
+function siteFooter(prefix, hasArchive, footerInfo, siteTitle) {
   return `<div class="site-width footer-content">
-    <div><a class="footer-title" href="${prefix}index.html">${siteTitle}</a>
+    <div><a class="footer-title" href="${prefix}index.html">${html(siteTitle)}</a>
       <p>ニュース収録開始 <time datetime="2026-12-01">2026年12月1日</time>（日本時間）</p></div>
     ${footerInfo}
     <nav aria-label="購読とアーカイブ">
@@ -355,7 +355,7 @@ function faqSourceDirectory(faq) {
   </details>`;
 }
 
-export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
+export async function renderNewsEdition(outDir, engine, site, editorial, faq, terms) {
   // Use the same HTML parser installed by the soraneSites build.
   const resolveModule = createRequire(join(engine, "package.json"));
   const { parse, parseFragment, serialize, serializeOuter } = await import(pathToFileURL(resolveModule.resolve("parse5")));
@@ -370,7 +370,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     const article = find(document, byClass("article-page"));
     if (article && !hasClass(article, "not-found-page")) {
       const entry = articleData(document, article, serializeOuter);
-      if (entry.tags.includes("technical-guides")) entry.publisher = siteTitle;
+      if (entry.tags.includes("technical-guides")) entry.publisher = site.title;
       articles.set(path, entry);
     }
   }
@@ -476,13 +476,14 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     else if (commands.length || find(body, byClass("prompt-preview"))) script = "article-copy.mjs";
     const markStyles = guide ? `<link rel="stylesheet" href="${prefix}assets/sorane-mark.css">` : "";
     setContent(head, serialize(head) + `${markStyles}<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
-    setContent(header, siteHeader(prefix, active, path));
+    setContent(header, siteHeader(prefix, active, path, site));
     const footerMetadata = find(footer, byClass("site-footer-meta"));
     const footerInfo = find(footer, byClass("site-footer-info"));
     setContent(footer, siteFooter(
       prefix,
       pages.has("archive/index.html"),
       footerInfo ? serializeOuter(footerInfo) : "",
+      site.title,
     ) + (footerMetadata ? serializeOuter(footerMetadata) : ""));
 
     if (path === "index.html") {

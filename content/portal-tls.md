@@ -1,7 +1,7 @@
 ---
 type: article
 title: pqc.sorane.devのTLSは今どこまで耐量子化できているか
-description: 公開中のポータルで耐量子ハイブリッド鍵交換とX25519の両方を実測した。証明書はECDSAのまま。公開サイトとして互換性をどう確かめ、どの条件で認証の移行に進むかを整理する。
+description: このサイトで耐量子ハイブリッド鍵交換とX25519の両方を実測した。証明書はECDSAのまま。公開サイトとして互換性をどう確かめ、どの条件で認証の移行に進むかを整理する。
 timestamp: '2026-12-13'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
@@ -20,7 +20,7 @@ sources:
 
 ## 配信経路
 
-このポータルはGitHub Actionsで静的ファイルを生成し、Cloudflare Workersの静的アセットとして配信している。公開ホストに外部オリジンは設定していない。今回確かめたのは、訪問者が `pqc.sorane.dev` にアクセスしたときにCloudflareのエッジと確立するTLS接続だ。
+このサイトはGitHub Actionsで静的ファイルを生成し、Cloudflare Workersの静的アセットとして配信している。公開ホストに外部オリジンは設定していない。今回確かめたのは、訪問者が `pqc.sorane.dev` にアクセスしたときにCloudflareのエッジと確立するTLS接続だ。
 
 ## 鍵交換とサーバー認証の実測
 
