@@ -1,17 +1,19 @@
 if (navigator.clipboard?.writeText) {
-  for (const prompt of document.querySelectorAll(".article-body .prompt-preview")) {
-    const code = prompt.querySelector("pre code");
+  for (const block of document.querySelectorAll(".article-body :is(.prompt-preview, .command-block)")) {
+    const code = block.querySelector("pre code");
     if (!code) continue;
 
+    const command = block.classList.contains("command-block");
     const controls = document.createElement("div");
-    controls.className = "prompt-controls";
+    controls.className = "block-copy-controls";
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = "プロンプトをコピー";
+    button.textContent = command ? "コマンドをコピー" : "プロンプトをコピー";
     const status = document.createElement("span");
     status.setAttribute("role", "status");
     controls.append(button, status);
-    prompt.append(controls);
+    const target = command ? (block.querySelector("figcaption") ?? block) : block;
+    target.append(controls);
 
     button.addEventListener("click", async () => {
       status.textContent = "";
