@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+
 :root {
   --paper: #f6f8f7;
   --surface: #fff;
@@ -141,6 +143,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .article-page, .reference-page, .faq-page, .blog-index, .page-heading, .search { max-width: 52rem; margin-inline: auto; }
 .article-page, .glossary-term-page { max-width: 48rem; margin-inline: auto; }
+.article-license { margin-block-start: 1.5rem; padding-block-start: 0.75rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
 .glossary-term-header { display: flex; flex-direction: column; }
 .glossary-term-parent { order: -1; margin: 0; font-size: 0.88rem; }
 .glossary-term-title { margin-block: 0.35rem 0; font-size: clamp(1.65rem, 4.1vw, 2.55rem); }

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 import { readFile, writeFile } from "node:fs/promises";
 
 const idPattern = /^[a-z][a-z0-9-]*$/;

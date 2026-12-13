@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -493,7 +495,8 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
       setContent(main, `<header class="page-heading"><h1>サイト内検索</h1>${intro ? serializeOuter(intro) : ""}</header>${serializeOuter(search)}`);
     } else if (articles.has(path)) {
       const article = articles.get(path);
-      const articleHead = find(find(main, byClass("article-page")), byTag("header"));
+      const articlePage = find(main, byClass("article-page"));
+      const articleHead = find(articlePage, byTag("header"));
       const meta = find(articleHead, byClass("article-meta"));
       const time = find(meta, byTag("time"));
       const formattedDate = dateLabel(attr(time, "datetime"));
@@ -507,6 +510,12 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
         lead.parentNode = articleHead;
         articleHead.childNodes.splice(titleIndex + 1, 0, lead);
       }
+      const [license] = parseFragment(articlePage,
+        '<p class="article-license">この記事のオリジナル部分は <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> で再利用できます。' +
+        ` <a href="${prefix}license.html">適用範囲と出典表示</a></p>`,
+      ).childNodes;
+      license.parentNode = articlePage;
+      articlePage.childNodes.push(license);
     } else {
       for (const row of elements(main, byClass("blog-list-item"))) {
         const item = listItem(row, path, byClass("blog-list-title"));

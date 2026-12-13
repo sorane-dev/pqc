@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 import { buildRelatedIndex, rankRelated, relatedTerms } from "./faq-related-search.mjs";
 
 const broadWords = new Set("これ それ どれ 教え 説明 比較 自分 気 どう すべき する 質問 意味 最新 一番 知り たい わかり やり方 方法 情報 今回 資料 でき ます です なる 知 使い 使う 発行 再 何 番".split(" "));
