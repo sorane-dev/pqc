@@ -6,7 +6,7 @@ timestamp: '2026-12-13'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約と論評です。
-tags: ["AIと暗号", "標準・方針"]
+tags: [ai, policy]
 sources:
   - resource: "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
     title: "Microsoft公式ブログ・AI safety can't wait"
