@@ -1,4 +1,13 @@
 {
+  "feature": {
+    "article": "portal-tls.html",
+    "title": "TLSの耐量子化は、どこまで進んだか",
+    "lead": "公開サイトのTLSを実測。耐量子ハイブリッド鍵交換と、証明書による認証の現在地を整理します。",
+    "artwork": {
+      "src": "assets/hybrid-key-exchange.svg",
+      "alt": "X25519とML-KEM-768を組み合わせるTLS 1.3のハイブリッド鍵交換の模式図"
+    }
+  },
   "topics": [
     {
       "id": "technical-guides",

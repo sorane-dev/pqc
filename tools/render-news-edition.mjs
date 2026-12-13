@@ -248,7 +248,25 @@ function feedList(items, headingLevel) {
   }).join("")}</ul>`;
 }
 
-function frontPage(news, editorial, hasArchive) {
+function featuredStory(feature, article) {
+  if (!article) return "";
+  const { artwork } = feature;
+  const lead = feature.lead || article.lead;
+  return `<section class="lead-story" aria-labelledby="lead-story-title">
+    <a class="lead-story-copy" href="${html(article.href)}" aria-labelledby="lead-story-title">
+      <div class="lead-story-meta">
+        <span>${html(article.topics[0]?.title ?? latestTitle)}</span>
+        ${article.aiLabel ? `<span class="news-ai-label">${html(article.aiLabel)}</span>` : ""}
+      </div>
+      <h2 id="lead-story-title">${html(feature.title || article.title)}</h2>
+      ${lead ? `<p class="lead-story-summary">${html(lead)}</p>` : ""}
+      <span class="lead-story-read">記事を読む <span aria-hidden="true">→</span></span>
+    </a>
+    ${artwork?.src ? `<img class="lead-story-art" src="${html(artwork.src)}" alt="${html(artwork.alt)}" width="600" height="264">` : ""}
+  </section>`;
+}
+
+function frontPage(news, editorial, hasArchive, featureArticle) {
   const recent = news.slice(0, recentLimit);
   const groupedPaths = new Set(editorial.stories.flatMap((story) => story.articles));
   const stories = editorial.stories.map((story) => ({
@@ -264,6 +282,7 @@ function frontPage(news, editorial, hasArchive) {
   const availableTopics = editorial.topics.filter((topic) => available.has(topic));
   return `<div class="front-page" data-news-feed>
     <h1>${latestTitle}</h1>
+    ${featuredStory(editorial.feature, featureArticle)}
     <div class="feed-layout">
       ${recent.length ? `<section class="feed-panel" aria-label="最新情報">
         <div class="feed-controls">
@@ -396,6 +415,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
       href: item.path.split("/").map(encodeURIComponent).join("/"),
       topics: editorial.topics.filter((topic) => topic.tags.some((tag) => item.tags.includes(tag))),
     }));
+  const featureArticle = news.find((item) => item.path === editorial.feature?.article);
 
   const glossaryIndex = required(pages.get(glossaryPage), byClass("glossary-term-index"), "glossary index");
   if ([...elements(glossaryIndex, byClass("glossary-term-index-item"))].length !== terms.size) {
@@ -467,7 +487,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
     ) + (footerMetadata ? serializeOuter(footerMetadata) : ""));
 
     if (path === "index.html") {
-      setContent(main, frontPage(news, editorial, pages.has("archive/index.html")));
+      setContent(main, frontPage(news, editorial, pages.has("archive/index.html"), featureArticle));
     } else if (path === guidePage) {
       const reference = required(main, byClass("reference-page"), "technical guides page");
       // The guide introduction already covers the metadata summary.
@@ -553,5 +573,7 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
 
     await writeFile(join(outDir, path), serialize(document));
   }
-  return news.slice(0, recentLimit).map((item) => item.path);
+  const offlineArticles = new Set(news.slice(0, recentLimit).map((item) => item.path));
+  if (featureArticle) offlineArticles.add(featureArticle.path);
+  return [...offlineArticles];
 }
