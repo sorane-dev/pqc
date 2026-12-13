@@ -251,19 +251,18 @@ function feedList(items, headingLevel) {
 function featuredStory(feature, article) {
   if (!article) return "";
   const { artwork } = feature;
-  const lead = feature.lead || article.lead;
-  return `<section class="lead-story" aria-labelledby="lead-story-title">
-    <a class="lead-story-copy" href="${html(article.href)}" aria-labelledby="lead-story-title">
-      <div class="lead-story-meta">
-        <span>${html(article.topics[0]?.title ?? latestTitle)}</span>
-        ${article.aiLabel ? `<span class="news-ai-label">${html(article.aiLabel)}</span>` : ""}
+  return `<aside class="feed-feature" aria-labelledby="feed-feature-title">
+    <a class="feed-feature-link" href="${html(article.href)}" aria-labelledby="feed-feature-title">
+      ${artwork?.src ? `<img class="feed-feature-art" src="${html(artwork.src)}" alt="${html(artwork.alt)}" width="600" height="264">` : ""}
+      <div class="feed-feature-copy">
+        <div class="feed-feature-meta">
+          <span>${html(article.topics[0]?.title ?? latestTitle)}</span>
+          ${article.aiLabel ? `<span class="news-ai-label">${html(article.aiLabel)}</span>` : ""}
+        </div>
+        <h2 id="feed-feature-title">${html(feature.title || article.title)} <span aria-hidden="true">→</span></h2>
       </div>
-      <h2 id="lead-story-title">${html(feature.title || article.title)}</h2>
-      ${lead ? `<p class="lead-story-summary">${html(lead)}</p>` : ""}
-      <span class="lead-story-read">記事を読む <span aria-hidden="true">→</span></span>
     </a>
-    ${artwork?.src ? `<img class="lead-story-art" src="${html(artwork.src)}" alt="${html(artwork.alt)}" width="600" height="264">` : ""}
-  </section>`;
+  </aside>`;
 }
 
 function frontPage(news, editorial, hasArchive, featureArticle) {
@@ -282,8 +281,8 @@ function frontPage(news, editorial, hasArchive, featureArticle) {
   const availableTopics = editorial.topics.filter((topic) => available.has(topic));
   return `<div class="front-page" data-news-feed>
     <h1>${latestTitle}</h1>
-    ${featuredStory(editorial.feature, featureArticle)}
     <div class="feed-layout">
+      ${featuredStory(editorial.feature, featureArticle)}
       ${recent.length ? `<section class="feed-panel" aria-label="最新情報">
         <div class="feed-controls">
           <nav class="feed-views" aria-label="表示方法">
