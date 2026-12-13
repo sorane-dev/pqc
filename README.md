@@ -6,6 +6,8 @@
 
 soraneSitesのチェックアウトとNode.jsが必要です。CIは `.node-version` と `.github/workflows/site.yml` に記載したsoraneSitesのコミットを使います。ローカルで別のsoraneSitesチェックアウトを使う場合は、依存関係をインストールし、そのディレクトリを `SORANE_SITES_REPO` で指定します。
 
+技術解説のフェンスはsoraneMarkで描画します。既定のチェックアウトは `../mark` です。別の場所にある場合は `SORANE_MARK_REPO` を指定します。確認する版はCIの `SORANE_MARK_COMMIT` に記録しています。チェックアウト先で `cargo build --locked --no-default-features --features diagrams,specifications --bin sorane-render` を実行してください。ビルド済みのバイナリは `SORANE_MARKUP_BIN` で指定できます。
+
 ```sh
 node tools/build-public.mjs
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist

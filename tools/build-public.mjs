@@ -7,9 +7,11 @@ import { loadFaq, writeFaqContent } from "./render-faq.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const engine = resolve(root, process.env.SORANE_SITES_REPO || "../sites-pqc-cms");
+const mark = resolve(root, process.env.SORANE_MARK_REPO || "../mark");
 const cli = join(engine, "packages/cli/src/main.ts");
 const engineModule = (path) => import(pathToFileURL(join(engine, path)).href);
-const run = (...args) => execFileSync(process.execPath, args, { cwd: root, stdio: "inherit" });
+const env = { ...process.env, SORANE_MARKUP_BIN: process.env.SORANE_MARKUP_BIN || join(mark, "target/debug/sorane-render") };
+const run = (...args) => execFileSync(process.execPath, args, { cwd: root, stdio: "inherit", env });
 
 run("tools/render-catalog.mjs");
 const faq = await loadFaq();
@@ -22,6 +24,7 @@ const outDir = join(root, "dist");
 const recentArticles = await renderNewsEdition(outDir, engine, feed, faq);
 
 await cp(join(engine, "faq/static/related-search.mjs"), join(root, "dist/assets/faq-related-search.mjs"));
+await cp(join(mark, "assets/sorane-mark.css"), join(root, "dist/assets/sorane-mark.css"));
 await writeFile(new URL("../dist/data/pqc-faq.json", import.meta.url), JSON.stringify(faq.data, null, 2) + "\n");
 
 // The engine's default template lives in the separate soraneSites checkout.
@@ -50,6 +53,7 @@ const [{ loadSoraneConfig }, { emitPwaAssets }] = await Promise.all([
 emitPwaAssets(outDir, loadSoraneConfig(root), [
   "search.html",
   "assets/faq-related-search.mjs",
+  "assets/sorane-mark.css",
   "assets/ai-labels/fully-generated.svg",
   "assets/ai-labels/partially-modified.svg",
   "assets/ai-labels/basic.svg",

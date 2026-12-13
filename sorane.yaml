@@ -8,6 +8,9 @@ site:
 build:
   content_dir: content
   static_dir: assets
+  diagrams:
+    enabled: true
+    native: true
   pwa:
     short_name: PQCポータル
     theme_color: "#14583f"
@@ -22,6 +25,7 @@ build:
       - assets/news-edition.css
       - assets/news-feed.mjs
       - assets/faq-search.mjs
+      - assets/prompt-copy.mjs
   ai_disclosure:
     show_on_lists: true
   blog:

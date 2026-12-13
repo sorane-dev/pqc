@@ -15,7 +15,9 @@ concurrency:
 
 env:
   SORANE_SITES_REPO: .deps/sites
-  SORANE_SITES_COMMIT: 493d44c3fe84639754586734a87765dd2af256fc
+  SORANE_SITES_COMMIT: d4969c637d52c905f1fc26ed805dbc595d5ad2f6
+  SORANE_MARK_REPO: .deps/mark
+  SORANE_MARK_COMMIT: 3a90fbb76f4e518648a915894ec478c1f0c9c0d2
   WRANGLER_SEND_METRICS: "false"
 
 jobs:
@@ -44,6 +46,25 @@ jobs:
           cache: npm
           cache-dependency-path: .deps/sites/package-lock.json
 
+      - name: Check out soraneMark
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sorane-dev/mark
+          ref: ${{ env.SORANE_MARK_COMMIT }}
+          path: .deps/mark
+          persist-credentials: false
+
+      - name: Build the pinned soraneMark renderer
+        env:
+          CARGO_PROFILE_DEV_DEBUG: "0"
+          CARGO_INCREMENTAL: "0"
+          CARGO_TARGET_DIR: ${{ runner.temp }}/mark-target
+        run: |
+          rustup toolchain install 1.96.0 --profile minimal
+          cargo +1.96.0 build --locked --manifest-path "$SORANE_MARK_REPO/Cargo.toml" \
+            --no-default-features --features diagrams,specifications --bin sorane-render
+          echo "SORANE_MARKUP_BIN=$CARGO_TARGET_DIR/debug/sorane-render" >> "$GITHUB_ENV"
+
       - name: Build and validate the site
         run: |
           npm ci --prefix "$SORANE_SITES_REPO"
@@ -51,6 +72,10 @@ jobs:
           test -s dist/manifest.webmanifest
           test -s dist/sw.js
           test -s dist/assets/webmcp-content.json
+          grep -Fq 'class="prompt-preview"' dist/portal-tls.html
+          grep -Fq 'class="diagram diagram--ascii-art"' dist/portal-tls.html
+          grep -Fq 'class="prompt-preview"' dist/portal-supply-chain.html
+          grep -Fq 'Cryptographic assets' dist/portal-supply-chain.html
 
       - name: Generate SBOM, CBOM and deploy manifest
         run: |
@@ -58,6 +83,7 @@ jobs:
           node "$SORANE_SITES_REPO/scripts/site-build-evidence.mjs" prepare \
             --dist dist --name "PQC移行ポータル" \
             --source "github.com/sorane-dev/sites@$SORANE_SITES_COMMIT" \
+            --source "github.com/sorane-dev/mark@$SORANE_MARK_COMMIT" \
             --hash-usage "PWA offline cache version (soraneSites packages/core/src/pwa.ts)" \
             --build-sbom "$RUNNER_TEMP/build-sbom.json" \
             --tls-observations data/tls-observations.json
@@ -150,7 +176,8 @@ jobs:
           jq -er '.dsseEnvelope.payload | @base64d' "$attestation" |
             jq -e --arg commit "$GITHUB_SHA" '.predicate.buildDefinition.resolvedDependencies[0].digest.gitCommit == $commit'
           node "$SORANE_SITES_REPO/scripts/site-build-evidence.mjs" verify \
-            --dist dist --source "github.com/sorane-dev/sites@$SORANE_SITES_COMMIT"
+            --dist dist --source "github.com/sorane-dev/sites@$SORANE_SITES_COMMIT" \
+            --source "github.com/sorane-dev/mark@$SORANE_MARK_COMMIT"
           cp "$attestation" dist/build-evidence/site-provenance.intoto.jsonl
 
       - name: Deploy to pqc.sorane.dev

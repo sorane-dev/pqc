@@ -392,12 +392,17 @@ export async function renderNewsEdition(outDir, engine, editorial, faq) {
     const header = required(document, byClass("site-header"), "site header");
     const main = required(document, byTag("main"), "main content");
     const footer = required(document, byClass("site-footer"), "site footer");
+    const guide = articles.get(path)?.tags.includes(guideTag);
     let active = path;
-    if (articles.get(path)?.tags.includes(guideTag)) active = guidePage;
+    if (guide) active = guidePage;
     else if (articles.has(path) || /^(archive|tag|page)\//.test(path)) active = "index.html";
 
-    const script = path === "faq.html" ? "faq-search.mjs" : path === "index.html" && news.length ? "news-feed.mjs" : "";
-    setContent(head, serialize(head) + `<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
+    let script = "";
+    if (path === "faq.html") script = "faq-search.mjs";
+    else if (path === "index.html" && news.length) script = "news-feed.mjs";
+    else if (guide && find(main, byClass("prompt-preview"))) script = "prompt-copy.mjs";
+    const markStyles = guide ? `<link rel="stylesheet" href="${prefix}assets/sorane-mark.css">` : "";
+    setContent(head, serialize(head) + `${markStyles}<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
     setContent(header, siteHeader(prefix, active, path));
     const footerMetadata = find(footer, byClass("site-footer-meta"));
     setContent(footer, siteFooter(prefix, pages.has("archive/index.html")) + (footerMetadata ? serializeOuter(footerMetadata) : ""));
