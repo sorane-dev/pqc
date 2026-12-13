@@ -32,7 +32,7 @@ await Promise.all([
       ].join("  \n")),
     ].join("\n\n")),
   ].join("\n\n")),
-  writePage("cms-sources", "監視対象の情報源", [
+  writePage("cms-sources", "情報源", [
     ...sourceCategories.map(category => [
       `## ${category}`,
       sources.filter(source => (source.category || "その他") === category).map(source =>

@@ -12,8 +12,8 @@ const sections = [
   ["index.html", latestTitle],
   [guidePage, guideTag],
   ["cms-documents.html", "関連文書"],
-  ["faq.html", "FAQ"],
   [glossaryPage, "用語集"],
+  ["faq.html", "FAQ"],
   ["cms-sources.html", "情報源"],
 ];
 const recentLimit = 30;
@@ -191,9 +191,9 @@ function siteFooter(prefix, hasArchive) {
 function referenceLinks() {
   const resources = [
     ["cms-documents.html", "関連文書"],
-    ["faq.html", "実装・運用FAQ"],
     [glossaryPage, "用語集"],
-    ["cms-sources.html", "情報源ディレクトリ"],
+    ["faq.html", "実装・運用FAQ"],
+    ["cms-sources.html", "情報源"],
     ["feed.xml", "Atom購読"],
   ];
   return `<aside class="feed-resources" aria-labelledby="reference-links-title">
@@ -254,7 +254,7 @@ function frontPage(news, editorial, hasArchive) {
   const available = new Set([...recent, ...featuredStories.flatMap((story) => story.items)].flatMap((item) => item.topics));
   const availableTopics = editorial.topics.filter((topic) => available.has(topic));
   return `<div class="front-page" data-news-feed>
-    <h1 class="visually-hidden">${latestTitle}</h1>
+    <h1>${latestTitle}</h1>
     <div class="feed-layout">
       ${recent.length ? `<section class="feed-panel" aria-label="最新情報">
         <div class="feed-controls">
@@ -438,6 +438,9 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
       setContent(main, frontPage(news, editorial, pages.has("archive/index.html")));
     } else if (path === guidePage) {
       const reference = required(main, byClass("reference-page"), "technical guides page");
+      // The guide introduction already covers the metadata summary.
+      const guideHeader = required(reference, byClass("reference-header"), "technical guides header");
+      guideHeader.childNodes = guideHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
       const guides = news.filter((item) => item.tags.includes(guideTag));
       setContent(reference, serialize(reference) + feedList(guides, 2));
     } else if (path === "faq.html") {
@@ -485,6 +488,14 @@ export async function renderNewsEdition(outDir, engine, editorial, faq, terms) {
           ${feedSummary(item, { includeBody: true })}
           ${feedSources(item)}`);
       }
+    }
+
+    // The selected tab already identifies the section visually. Keep the heading for screen readers.
+    if (sections.some(([href]) => href === path)) {
+      const heading = required(main, byTag("h1"), `section heading in ${path}`);
+      const classes = heading.attrs.find((entry) => entry.name === "class");
+      if (classes) classes.value += " visually-hidden";
+      else heading.attrs.push({ name: "class", value: "visually-hidden" });
     }
 
     if (path === "404.html") {
