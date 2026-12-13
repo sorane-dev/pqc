@@ -424,6 +424,9 @@
       "sources": [
         "ncsc-research",
         "labs-statement"
+      ],
+      "terms": [
+        "lattice-problem"
       ]
     },
     {
@@ -452,6 +455,9 @@
       ],
       "sources": [
         "nccoe"
+      ],
+      "terms": [
+        "crypto-scan"
       ]
     },
     {
@@ -497,6 +503,9 @@
       ],
       "sources": [
         "asd-vendors"
+      ],
+      "terms": [
+        "pqc-ready"
       ]
     },
     {
@@ -545,6 +554,10 @@
         "asd-vendors",
         "nccoe",
         "tls-rfc"
+      ],
+      "terms": [
+        "acceptance-test",
+        "pqc-ready"
       ]
     },
     {
@@ -558,6 +571,10 @@
       "sources": [
         "cyclonedx-cbom",
         "nccoe"
+      ],
+      "terms": [
+        "crypto-scan",
+        "sbom"
       ]
     },
     {
@@ -572,6 +589,9 @@
         "cbomkit",
         "cbomkit-theia",
         "nccoe"
+      ],
+      "terms": [
+        "crypto-scan"
       ]
     },
     {
@@ -585,6 +605,10 @@
       "sources": [
         "slsa-verifying-artifacts",
         "cyclonedx-json-16"
+      ],
+      "terms": [
+        "sbom",
+        "slsa"
       ]
     },
     {
@@ -598,6 +622,9 @@
       "sources": [
         "cyclonedx-json-16",
         "nccoe"
+      ],
+      "terms": [
+        "crypto-scan"
       ]
     },
     {
@@ -611,6 +638,10 @@
       "sources": [
         "nccoe",
         "aws-kms"
+      ],
+      "terms": [
+        "hsm",
+        "kms"
       ]
     },
     {
@@ -625,6 +656,9 @@
         "ipa-sbom-guide",
         "cyclonedx-cbom",
         "nccoe"
+      ],
+      "terms": [
+        "sbom"
       ]
     },
     {
@@ -738,6 +772,11 @@
       ],
       "sources": [
         "chrome"
+      ],
+      "terms": [
+        "ecdsa",
+        "intermediate-ca",
+        "root-ca"
       ]
     },
     {
@@ -751,6 +790,9 @@
       "sources": [
         "openssh-faq",
         "openssh-release"
+      ],
+      "terms": [
+        "ssh-key-exchange"
       ]
     },
     {
@@ -764,6 +806,9 @@
       "sources": [
         "openssh-faq",
         "openssh-release"
+      ],
+      "terms": [
+        "ssh-key-exchange"
       ]
     },
     {
@@ -777,6 +822,9 @@
       "sources": [
         "openssh-faq",
         "openssh-keygen"
+      ],
+      "terms": [
+        "ssh-key-exchange"
       ]
     },
     {
@@ -833,6 +881,9 @@
       "sources": [
         "aws-kms",
         "fips204"
+      ],
+      "terms": [
+        "kms"
       ]
     },
     {
@@ -846,6 +897,9 @@
       "sources": [
         "aws-kms",
         "aws-tls"
+      ],
+      "terms": [
+        "kms"
       ]
     },
     {
@@ -870,6 +924,9 @@
       ],
       "sources": [
         "google-kms"
+      ],
+      "terms": [
+        "kms"
       ]
     },
     {
@@ -923,6 +980,9 @@
       ],
       "sources": [
         "cao"
+      ],
+      "terms": [
+        "ir-8547"
       ]
     },
     {
@@ -975,6 +1035,9 @@
       ],
       "sources": [
         "bis"
+      ],
+      "terms": [
+        "export-control"
       ]
     },
     {
@@ -988,6 +1051,9 @@
       "sources": [
         "bip360",
         "optech"
+      ],
+      "terms": [
+        "bip-360-361"
       ]
     },
     {
@@ -1001,6 +1067,9 @@
       "sources": [
         "bip361",
         "optech"
+      ],
+      "terms": [
+        "bip-360-361"
       ]
     },
     {
@@ -1014,6 +1083,9 @@
       "sources": [
         "ethereum",
         "ethereum-plan"
+      ],
+      "terms": [
+        "validator-signature"
       ]
     },
     {
@@ -1027,6 +1099,10 @@
       "sources": [
         "ethereum-plan",
         "ethereum"
+      ],
+      "terms": [
+        "pqc-ready",
+        "validator-signature"
       ]
     }
   ]
