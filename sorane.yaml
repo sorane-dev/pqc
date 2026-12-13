@@ -33,6 +33,7 @@ build:
       - cms-documents.html
       - cms-sources.html
       - about.html
+      - license.html
       - assets/news-edition.css
       - assets/news-feed.mjs
       - assets/faq-search.mjs

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 import { loadFaq } from "./render-faq.mjs";
 
 const sourceIds = [...new Set(process.argv.slice(2))];

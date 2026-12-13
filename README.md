@@ -4,6 +4,8 @@
 
 記事の訂正や掲載候補の情報提供は [GitHub Issues](https://github.com/sorane-dev/pqc/issues/new/choose) で受け付けます。対象ページのURLと、参考となる公開資料を添えてください。記事や用語集の修正はプルリクエストでも提案できます。
 
+自作コードには `MIT OR Apache-2.0`、ニュースと技術解説のオリジナル部分には `CC BY 4.0` を適用しています。適用範囲は [LICENSE.md](LICENSE.md) を参照してください。
+
 ## ローカルプレビュー
 
 soraneSitesのチェックアウトとNode.jsが必要です。CIは `.node-version` と `.github/workflows/site.yml` に記載したsoraneSitesのコミットを使います。ローカルで別のsoraneSitesチェックアウトを使う場合は、依存関係をインストールし、そのディレクトリを `SORANE_SITES_REPO` で指定します。

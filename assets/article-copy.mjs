@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 if (navigator.clipboard?.writeText) {
   for (const block of document.querySelectorAll(".article-body :is(.prompt-preview, .command-block)")) {
     const code = block.querySelector("pre code");

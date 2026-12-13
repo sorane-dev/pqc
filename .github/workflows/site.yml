@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
 name: PQC portal
 
 on:
@@ -77,6 +79,8 @@ jobs:
           test -s dist/assets/webmcp-content.json
           grep -Fq '運営 空音プロジェクト' dist/index.html
           grep -Fq 'https://github.com/sorane-dev/pqc/issues/new/choose' dist/about.html
+          test -s dist/license.html
+          grep -Fq 'rel="license" href="https://creativecommons.org/licenses/by/4.0/"' dist/portal-tls.html
           grep -Fq 'class="prompt-preview"' dist/portal-tls.html
           grep -Fq 'class="command-block"' dist/portal-tls.html
           grep -Fq 'class="diagram diagram--ascii-art"' dist/portal-tls.html

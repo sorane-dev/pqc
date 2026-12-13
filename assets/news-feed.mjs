@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 const feed = document.querySelector("[data-news-feed]");
 const panels = [...feed.querySelectorAll("[data-feed-panel]")];
 const views = [...feed.querySelectorAll("[data-feed-view]")];

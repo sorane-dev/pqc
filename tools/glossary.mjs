@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
