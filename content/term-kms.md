@@ -4,6 +4,7 @@ title: KMS（鍵管理サービス）
 description: 暗号鍵の生成・保管・利用・失効を一元管理するサービス。クラウドKMSでは鍵素材を外に出さずに暗号操作を行う。
 profile: sorane-okf/0.3
 term_id: kms
+tags: [cloud, operations]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

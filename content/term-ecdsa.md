@@ -4,6 +4,7 @@ title: ECDSA
 description: 楕円曲線に基づくデジタル署名方式。TLS証明書やコード署名で広く使われているが、量子コンピューターに弱い。
 profile: sorane-okf/0.3
 term_id: ecdsa
+tags: [signatures, fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

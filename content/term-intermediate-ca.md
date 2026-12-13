@@ -4,6 +4,7 @@ title: 中間CA
 description: ルートCAに署名され、サーバー証明書などを発行する下位の認証局。
 profile: sorane-okf/0.3
 term_id: intermediate-ca
+tags: [pki]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

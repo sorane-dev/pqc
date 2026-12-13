@@ -4,6 +4,7 @@ title: HNDL（Harvest Now, Decrypt Later）
 description: 暗号化された通信を今のうちに収集し、将来の計算能力を使って解読を試みること。
 profile: sorane-okf/0.3
 term_id: hndl
+tags: [migration, fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

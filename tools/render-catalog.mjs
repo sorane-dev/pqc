@@ -6,10 +6,11 @@ async function data(name) {
   return JSON.parse(await readFile(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 }
 
-async function writePage(name, title, body) {
+async function writePage(name, title, body, entries) {
   const header = [
     "---",
     "type: reference",
+    ...(entries ? [`section_tags: ${JSON.stringify(Object.fromEntries(entries.map(e => [e.id, e.tags])))}`] : []),
     "profile: sorane-okf/0.3",
     `title: ${JSON.stringify(title)}`,
     `cms_managed: ${name}`,
@@ -28,12 +29,12 @@ await Promise.all([
     ...[...new Set(documents.map(doc => doc.kind))].map(kind => [
       `## ${kind}`,
       ...documents.filter(doc => doc.kind === kind).map(doc => [
-        `- [${doc.title}](${doc.url})`,
-        `  ${doc.publisher} · ${doc.version} · ${doc.state} · 確認日 ${doc.checked_on}`,
-        `  ${doc.description}`,
+        `## ${doc.title} {#${doc.id}}\n`,
+        `[${doc.publisher} · ${doc.version}](${doc.url}) · ${doc.state} · 確認日 ${doc.checked_on}`,
+        doc.description,
       ].join("  \n")),
     ].join("\n\n")),
-  ].join("\n\n")),
+  ].join("\n\n"), documents),
   writePage("cms-sources", "情報源", [
     ...sourceCategories.map(category => [
       `## ${category}`,

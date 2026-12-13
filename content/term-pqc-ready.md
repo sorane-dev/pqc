@@ -4,6 +4,7 @@ title: 「PQC対応済み」の定義
 description: ベンダーの「PQC対応済み」が何を指すかは製品ごとに異なるため、方式・範囲・既定値・検証方法まで確認が必要という論点。
 profile: sorane-okf/0.3
 term_id: pqc-ready
+tags: [procurement, migration]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

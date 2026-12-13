@@ -4,83 +4,82 @@
       "id": "technical-guides",
       "title": "技術解説",
       "tags": [
-        "技術解説"
+        "technical-guides"
       ]
     },
     {
       "id": "tls",
       "title": "TLS",
       "tags": [
-        "TLS"
+        "tls"
       ]
     },
     {
       "id": "ssh",
       "title": "SSH",
       "tags": [
-        "SSH",
-        "OpenSSH"
+        "ssh"
       ]
     },
     {
       "id": "pki",
       "title": "証明書・PKI",
       "tags": [
-        "PKI",
-        "証明書"
+        "pki"
       ]
     },
     {
       "id": "signatures",
       "title": "デジタル署名",
       "tags": [
-        "署名"
+        "signatures"
       ]
     },
     {
       "id": "bitcoin",
       "title": "Bitcoin",
       "tags": [
-        "Bitcoin"
+        "bitcoin"
       ]
     },
     {
       "id": "digital-assets",
       "title": "その他の暗号資産",
       "tags": [
-        "暗号資産"
+        "digital-assets"
       ]
     },
     {
       "id": "ai",
       "title": "AIと暗号",
       "tags": [
-        "AI"
+        "ai"
       ]
     },
     {
       "id": "quantum-policy",
       "title": "量子計算・輸出管理",
       "tags": [
-        "量子計算",
-        "輸出管理"
+        "quantum",
+        "export-control"
       ]
     },
     {
       "id": "standards",
       "title": "標準・方針",
       "tags": [
-        "標準",
-        "方針",
-        "認証"
+        "standards",
+        "policy",
+        "certification",
+        "standards-policy"
       ]
     },
     {
       "id": "operations",
       "title": "導入・運用",
       "tags": [
-        "運用",
-        "実装"
+        "operations",
+        "implementation"
       ]
     }
   ],

@@ -6,7 +6,7 @@ timestamp: '2026-12-11'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [TLS, Cloudflare, 運用]
+tags: [tls, cloudflare, operations]
 sources:
   - resource: https://blog.cloudflare.com/pq-your-domain/
     title: プロキシ配下ドメインの暗号移行手順

@@ -21,13 +21,26 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 公開用ビルドは、soraneSitesが生成した記事と月別アーカイブをもとに、トップの新着30件を組み立てます。話題別では、`data/news-feed.json` の `stories` に記事の公開パスを指定して、複数の発表を一つの話題として掲載できます。まだ話題に登録していない新着記事は「個別のニュース」に並びます。同ファイルの `topics` は、記事の `tags` とトップで絞り込むトピックとの対応です。
 
-各ニュースの `description` には、何が起きたかを短く伝えるリードを書きます。トップの新着順・話題別ではリードと原典リンクを表示し、記事ページではリードの下に本文を掲載します。月別アーカイブとタグ一覧では、短い記事の本文も読めます。
+各ニュースの `description` には、何が起きたかを短く伝えるリードを書きます。トップの新着順・話題別ではリードと原典リンクを表示し、記事ページではリードの下に本文を掲載します。月別アーカイブと記事専用タグアーカイブでは、短い記事の本文も読めます。
 
 FAQの原稿は `data/faq.json` に保存します。`entries` で質問・回答・検索語を編集し、`sources` のIDで原典と確認日を関連付けます。質問のIDは既存のリンクで使うため維持します。`node tools/build-public.mjs` で `content/faq.md`、公開ページ、出典付きJSONを生成します。FAQの検索は掲載済みの質問・回答・検索語をブラウザー内で照合し、`?q=...&topic=...` で検索条件を共有できます。
 
 原典の改定が分かったら、`node tools/faq-source-impact.mjs nccoe asd-vendors` のように出典IDを指定すると、参照しているFAQを重複なく確認できます。原典を読み直して、必要な回答と出典の確認日を更新します。
 
 スタイルは `assets/news-edition.css`、表示の切り替えとURLへの条件保存は `assets/news-feed.mjs` にあります。`?view=stories&topic=pki` のようなURLで表示条件を共有できます。
+
+## 共通タグ
+
+[共通タグの運用ガイド](docs/shared-topics.md) に、TLSを例にした編集手順、改名時のURL維持、生成と検証、エラーの調べ方をまとめています。
+
+記事、技術解説、用語はMarkdownの `tags`、FAQは `data/faq.json` の各質問、関連文書は `data/documents.json` の各文書の `tags` に、`sorane.yaml` の `build.topics` で定義したIDを配列で指定します。例えばTLSの鍵交換を扱う項目には `["tls", "key-exchange"]` を付けます。本文で言及しただけの用語は通常のリンクに留めます。
+
+- 表示名は `title`、タグ一覧の分類は `group` で調整します。公開後のIDと旧記事アーカイブの名前 `archive_tag` は維持します。
+- 新しいタグは既存のタグや複数タグの組み合わせで表現できるか確認してから登録します。国・地域や製品のタグは、その国の制度や製品自体が主題の場合に付けます。
+- ニュースの `topics` は共通タグを組み合わせた一覧用フィルターです。FAQの `topic` は従来の分野別メニューを維持するための値です。既存のフィルターURLは残ります。
+- `topics/tls.html` から `faq.html#tls13-pqc` や `cms-documents.html#rfc-10024` に直接移動できます。質問・文書の改題時はIDを維持します。タグと用語のIDは別々に管理します。
+
+公開用ビルドでタグの登録、項目のリンク先、検索索引とWebMCPのタグを照合します。生成された `content/faq.md` と `content/cms-documents.md` の `section_tags` は直接編集しません。
 
 ## 用語集
 

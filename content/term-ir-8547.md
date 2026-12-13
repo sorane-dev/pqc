@@ -4,6 +4,7 @@ title: NIST IR 8547
 description: NISTのPQC移行報告書。量子に弱い公開鍵暗号を2030年後に非推奨、2035年後に禁止とする期限を示す。
 profile: sorane-okf/0.3
 term_id: ir-8547
+tags: [nist, migration]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

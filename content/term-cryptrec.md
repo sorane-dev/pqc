@@ -4,6 +4,7 @@ title: CRYPTREC
 description: 日本の暗号技術検討会と関連委員会。電子政府調達で参照する暗号リスト（CRYPTREC暗号リスト）を策定する。
 profile: sorane-okf/0.3
 term_id: cryptrec
+tags: [japan, standards, procurement]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

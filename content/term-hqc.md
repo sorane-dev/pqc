@@ -4,6 +4,7 @@ title: HQC
 description: 誤り訂正符号に基づく鍵カプセル化メカニズム。ML-KEMの代替としてNISTが2025年3月に標準化対象に選定した。
 profile: sorane-okf/0.3
 term_id: hqc
+tags: [key-exchange]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

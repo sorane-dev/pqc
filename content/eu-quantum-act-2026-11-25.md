@@ -6,7 +6,7 @@ timestamp: '2026-11-25'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [方針, EU, 調達]
+tags: [policy, eu, procurement]
 sources:
   - resource: https://digital-strategy.ec.europa.eu/en/news/commission-proposes-quantum-act-and-new-sovereign-tech-equity-fund-strengthen-europes-industrial
     title: 欧州委員会の発表（11月25日）

@@ -4,6 +4,7 @@ title: NSPM-19
 description: 米国の国家安全保障大統領覚書。量子・PQC移行に関する連邦政府の方針を示す文書の一つ。
 profile: sorane-okf/0.3
 term_id: nspm-19
+tags: [us, policy]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

@@ -6,7 +6,7 @@ timestamp: '2026-12-13'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: 公開ホストの接続試験と配信設定をもとに、AIが執筆しました。
-tags: [技術解説, TLS, PKI, 運用]
+tags: [technical-guides, tls, pki, operations, key-exchange, measurement]
 sources:
   - resource: https://www.rfc-editor.org/rfc/rfc10024.html
     title: IETF RFC 10024

@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 import { execFileSync } from "node:child_process";
-import { cp, readFile, writeFile } from "node:fs/promises";
+import { cp, readFile, readdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { verifyTopics } from "./verify-topics.mjs";
 import { renderNewsEdition } from "./render-news-edition.mjs";
 import { glossaryBundle, glossaryPage, loadGlossary, verifyGlossaryIndexes } from "./glossary.mjs";
 import { loadFaq, writeFaqContent } from "./render-faq.mjs";
@@ -25,7 +26,10 @@ run(cli, "build", "--cwd", root, "--clean");
 
 const feed = JSON.parse(await readFile(new URL("../data/news-feed.json", import.meta.url), "utf8"));
 const outDir = join(root, "dist");
+const { loadSoraneConfig } = await engineModule("packages/cli/src/config-load.ts");
+const config = loadSoraneConfig(root);
 await verifyGlossaryIndexes(outDir, terms, faq);
+await verifyTopics(outDir, config.build.topics, feed, faq, terms);
 const recentArticles = await renderNewsEdition(outDir, engine, feed, faq, terms);
 
 await cp(join(engine, "faq/static/related-search.mjs"), join(root, "dist/assets/faq-related-search.mjs"));
@@ -51,14 +55,12 @@ await writeFile(new URL("../dist/_redirects", import.meta.url), [
 ].join("\n"));
 
 // Assemble the offline pack after the portal has finished rewriting its pages.
-const [{ loadSoraneConfig }, { emitPwaAssets }] = await Promise.all([
-  engineModule("packages/cli/src/config-load.ts"),
-  engineModule("packages/core/src/pwa.ts"),
-]);
-emitPwaAssets(outDir, loadSoraneConfig(root), [
+const { emitPwaAssets } = await engineModule("packages/core/src/pwa.ts");
+emitPwaAssets(outDir, config, [
   "search.html",
   glossaryPage,
   glossaryBundle,
+  ...(await readdir(join(outDir, "topics"))).filter(name => name.endsWith(".html")).map(name => "topics/" + name),
   ...[...terms.values()].map(({ slug }) => slug + ".html"),
   "assets/faq-related-search.mjs",
   "assets/sorane-mark.css",

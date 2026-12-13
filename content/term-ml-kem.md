@@ -4,6 +4,7 @@ title: ML-KEM
 description: 格子問題に基づく鍵カプセル化メカニズム。NISTがFIPS 203で標準化した。
 profile: sorane-okf/0.3
 term_id: ml-kem
+tags: [key-exchange, standards, nist]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

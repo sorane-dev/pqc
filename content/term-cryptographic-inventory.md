@@ -4,6 +4,7 @@ title: 暗号インベントリ
 description: 組織のシステムやサービスのどこで、何のために、どの暗号を使っているかを記録した台帳。
 profile: sorane-okf/0.3
 term_id: cryptographic-inventory
+tags: [inventory, migration]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

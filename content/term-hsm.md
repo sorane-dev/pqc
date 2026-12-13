@@ -4,6 +4,7 @@ title: HSM（ハードウェアセキュリティモジュール）
 description: 暗号鍵を耐タンパー性のある専用ハードウェア内で生成・保管し、暗号操作を行う装置。
 profile: sorane-okf/0.3
 term_id: hsm
+tags: [inventory, operations]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

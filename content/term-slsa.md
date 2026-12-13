@@ -4,6 +4,7 @@ title: SLSA（署名付き来歴）
 description: ソフトウェアのビルド来歴（provenance）に署名し、配布物がどのソースと手順から作られたか検証できるようにする枠組み。
 profile: sorane-okf/0.3
 term_id: slsa
+tags: [slsa]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

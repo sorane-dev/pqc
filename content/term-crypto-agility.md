@@ -4,6 +4,7 @@ title: 暗号アジリティ
 description: セキュリティと業務の継続性を保ちながら、使っている暗号方式を変更できる能力。
 profile: sorane-okf/0.3
 term_id: crypto-agility
+tags: [migration, operations]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

@@ -4,6 +4,7 @@ title: 前方秘匿性
 description: 長期鍵が漏えいしても過去の通信内容が解読できない性質。一時鍵を使う鍵交換で得られる。
 profile: sorane-okf/0.3
 term_id: forward-secrecy
+tags: [key-exchange, fundamentals]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

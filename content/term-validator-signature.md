@@ -4,6 +4,7 @@ title: バリデーター署名
 description: EthereumなどのPoSチェーンで、バリデーターがブロック提案や投票に使う署名。耐量子化ではサイズと集約が課題になる。
 profile: sorane-okf/0.3
 term_id: validator-signature
+tags: [digital-assets, signatures]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

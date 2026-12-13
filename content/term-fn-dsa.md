@@ -4,6 +4,7 @@ title: FN-DSA
 description: FALCONをもとにした格子ベースのデジタル署名方式。NISTがFIPS 206として標準化を進めている。
 profile: sorane-okf/0.3
 term_id: fn-dsa
+tags: [signatures, standards]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

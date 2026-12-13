@@ -4,6 +4,7 @@ title: MTC（マークルツリー証明書）
 description: CAが発行ログの木構造に署名し、証明書の包含証明で認証する新しいX.509証明書の形式。耐量子署名の大きさによる通信量増加を抑える狙いがある。
 profile: sorane-okf/0.3
 term_id: mtc
+tags: [pki, signatures]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

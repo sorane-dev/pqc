@@ -4,6 +4,7 @@ title: 暗号スキャン
 description: コード、設定、通信、証明書などを自動走査して暗号の使用箇所を洗い出す手法。
 profile: sorane-okf/0.3
 term_id: crypto-scan
+tags: [inventory]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

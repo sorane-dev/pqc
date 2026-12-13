@@ -4,6 +4,7 @@ title: SBOM（ソフトウェア部品表）
 description: ソフトウェアを構成する部品とバージョンの一覧。暗号ライブラリの所在を特定する出発点になる。
 profile: sorane-okf/0.3
 term_id: sbom
+tags: [sbom, inventory]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

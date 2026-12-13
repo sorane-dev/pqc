@@ -4,6 +4,7 @@ title: 輸出管理（BIS／ECCN）
 description: 暗号・量子関連技術の輸出を規制する米国の制度。BISが所管し、品目分類番号ECCNで対象を定める。
 profile: sorane-okf/0.3
 term_id: export-control
+tags: [export-control, policy]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

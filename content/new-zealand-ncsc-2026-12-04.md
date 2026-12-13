@@ -6,7 +6,7 @@ timestamp: '2026-12-04'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: [方針, ニュージーランド]
+tags: [policy, new-zealand, migration]
 sources:
   - resource: https://www.ncsc.govt.nz/news/preparing-for-post-quantum-cryptography/
     title: NCSC NZの案内（12月4日）

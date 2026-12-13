@@ -4,6 +4,7 @@ title: 証明書透明性（CT）
 description: 発行された証明書を公開ログに記録し、不正発行を検出できるようにする仕組み。
 profile: sorane-okf/0.3
 term_id: certificate-transparency
+tags: [pki]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

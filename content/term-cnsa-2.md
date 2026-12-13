@@ -4,6 +4,7 @@ title: CNSA 2.0
 description: 米国NSAが国家安全保障システム向けに定めた耐量子暗号の算法スイート。ML-KEM-1024とML-DSA-87など最強パラメーターを指定する。
 profile: sorane-okf/0.3
 term_id: cnsa-2
+tags: [us, policy, standards]
 inDefinedTermSet: glossary/terms/index.html
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した用語解説です。

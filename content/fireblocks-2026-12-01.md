@@ -6,7 +6,7 @@ timestamp: '2026-12-01'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: ["Bitcoin","署名","実装"]
+tags: [bitcoin, signatures, implementation]
 sources:
   - resource: "https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch"
     title: "FireblocksのPQB発表"

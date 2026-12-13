@@ -6,7 +6,7 @@ timestamp: '2026-12-10'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約です。
-tags: ["PKI","TLS","運用"]
+tags: [pki, tls, operations]
 sources:
   - resource: "https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c"
     title: "Mozilla dev-security-policyの12月10日投稿"
