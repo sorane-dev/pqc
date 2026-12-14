@@ -53,10 +53,18 @@ function termLinks(entry, terms) {
 
 export async function writeFaqContent(faq, terms) {
   const lastChecked = [...faq.sources.values()].map((source) => source.checked_on).sort().at(-1);
+  const sectionSources = Object.fromEntries(faq.data.entries.map(entry => [
+    entry.id,
+    entry.sources.map(id => {
+      const source = faq.sources.get(id);
+      return { id, resource: source.url, title: source.title, author: source.publisher, checked_on: source.checked_on };
+    }),
+  ]));
   const header = [
     "---",
     "type: faq",
     `section_tags: ${JSON.stringify(Object.fromEntries(faq.data.entries.map(e => [e.id, e.tags])))}`,
+    `section_sources: ${JSON.stringify(sectionSources)}`,
     "title: 実装・運用FAQ",
     "profile: sorane-okf/0.3",
     "digitalSourceType: trainedAlgorithmicMedia",

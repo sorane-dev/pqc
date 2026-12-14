@@ -17,7 +17,7 @@ concurrency:
 
 env:
   SORANE_SITES_REPO: .deps/sites
-  SORANE_SITES_COMMIT: 9692564b3cf247315b13edf7b15ef9ac54f10204
+  SORANE_SITES_COMMIT: 2428df6e8d634401820f5de931e0ead31f76b42b
   SORANE_MARK_REPO: .deps/mark
   SORANE_MARK_COMMIT: 70c18d3d876068a558a2f2e049489dd80d44622f
   WRANGLER_SEND_METRICS: "false"
@@ -226,7 +226,7 @@ jobs:
             echo "Public asset does not match the build: $path" >&2
             return 1
           }
-          for path in data/pqc-faq.json manifest.webmanifest sw.js assets/webmcp-content.json; do
+          for path in data/pqc-faq.json manifest.webmanifest sw.js assets/search.mjs assets/webmcp.mjs assets/webmcp-content.json; do
             check_asset "$path"
           done
           for file in site-manifest.json site-provenance.intoto.jsonl sbom.json build-sbom.json cbom.json; do
