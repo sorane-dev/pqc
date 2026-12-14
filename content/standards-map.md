@@ -1,6 +1,6 @@
 ---
 type: reference
-title: 標準化マップ
+title: 標準マップ
 profile: sorane-okf/0.3
 description: IETF、W3C、FIDO Alliance等のオープンな標準化団体におけるPQC対応状況と、仕様間の依存関係を整理します。
 excludeFromList: true

@@ -15,7 +15,7 @@ const sections = [
   ["index.html", latestTitle],
   [guidePage, guideTag],
   [eventPage, eventTag],
-  ["standards-map.html", "標準化マップ"],
+  ["standards-map.html", "標準マップ"],
   ["cms-documents.html", "関連文書"],
   [glossaryPage, "用語集"],
   ["faq.html", "FAQ"],
@@ -199,7 +199,7 @@ function siteFooter(prefix, hasArchive, footerInfo, siteTitle) {
 
 function referenceLinks() {
   const resources = [
-    ["standards-map.html", "標準化マップ"],
+    ["standards-map.html", "標準マップ"],
     ["cms-documents.html", "関連文書"],
     [glossaryPage, "用語集"],
     ["faq.html", "実装・運用FAQ"],
