@@ -16,8 +16,7 @@ const sections = [
   [guidePage, guideTag],
   [eventPage, eventTag],
   ["standards-map.html", "標準マップ"],
-  ["cms-documents.html", "関連文書"],
-  [glossaryPage, "用語集"],
+  [glossaryPage, "関連用語"],
   ["faq.html", "FAQ"],
   ["cms-sources.html", "情報源"],
 ];
@@ -200,8 +199,8 @@ function siteFooter(prefix, hasArchive, footerInfo, siteTitle) {
 function referenceLinks() {
   const resources = [
     ["standards-map.html", "標準マップ"],
-    ["cms-documents.html", "関連文書"],
-    [glossaryPage, "用語集"],
+    [glossaryPage, "関連用語"],
+    ["cms-documents.html", "文書索引"],
     ["faq.html", "実装・運用FAQ"],
     ["cms-sources.html", "情報源"],
     ["topics/index.html", "タグ一覧"],

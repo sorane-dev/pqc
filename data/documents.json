@@ -2,7 +2,11 @@
   "documents": [
     {
       "id": "nist-fips-203",
-      "tags": ["key-exchange", "standards", "nist"],
+      "tags": [
+        "key-exchange",
+        "standards",
+        "nist"
+      ],
       "title": "ML-KEM 鍵カプセル化方式",
       "publisher": "NIST",
       "url": "https://doi.org/10.6028/NIST.FIPS.203",
@@ -11,11 +15,18 @@
       "document_date": "2024-08-13",
       "description": "ML-KEMのパラメータセットと鍵確立の実装仕様。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "ml-kem"
+      ]
     },
     {
       "id": "nist-fips-204",
-      "tags": ["signatures", "standards", "nist"],
+      "tags": [
+        "signatures",
+        "standards",
+        "nist"
+      ],
       "title": "ML-DSA デジタル署名",
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/pubs/fips/204/final",
@@ -24,11 +35,18 @@
       "document_date": "2024-08-13",
       "description": "ML-DSAの鍵生成、署名、検証の実装仕様。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "ml-dsa"
+      ]
     },
     {
       "id": "nist-fips-205",
-      "tags": ["signatures", "standards", "nist"],
+      "tags": [
+        "signatures",
+        "standards",
+        "nist"
+      ],
       "title": "SLH-DSA デジタル署名",
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/pubs/fips/205/final",
@@ -37,11 +55,17 @@
       "document_date": "2024-08-13",
       "description": "ステートレスなハッシュベース署名の実装仕様。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "slh-dsa"
+      ]
     },
     {
       "id": "nist-sp-800-227",
-      "tags": ["key-exchange", "nist"],
+      "tags": [
+        "key-exchange",
+        "nist"
+      ],
       "title": "鍵カプセル化方式の推奨事項",
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/pubs/sp/800/227/final",
@@ -50,11 +74,17 @@
       "document_date": "2025-09-18",
       "description": "KEMの基本特性と、システムで使用する際の指針。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "kem"
+      ]
     },
     {
       "id": "rfc-9794",
-      "tags": ["standards", "fundamentals"],
+      "tags": [
+        "standards",
+        "fundamentals"
+      ],
       "title": "PQCと従来方式を組み合わせたハイブリッド方式の用語",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/rfc/rfc9794.html",
@@ -63,11 +93,18 @@
       "document_date": null,
       "description": "鍵確立と認証を含むPQCハイブリッド方式の用語整理。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "hybrid-key-exchange"
+      ]
     },
     {
       "id": "rfc-9954",
-      "tags": ["tls", "key-exchange", "standards"],
+      "tags": [
+        "tls",
+        "key-exchange",
+        "standards"
+      ],
       "title": "TLS 1.3におけるハイブリッド鍵交換",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/info/rfc9954/",
@@ -76,11 +113,18 @@
       "document_date": null,
       "description": "TLS 1.3で複数の鍵確立方式を組み合わせる設計。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "hybrid-key-exchange"
+      ]
     },
     {
       "id": "rfc-10024",
-      "tags": ["tls", "key-exchange", "standards"],
+      "tags": [
+        "tls",
+        "key-exchange",
+        "standards"
+      ],
       "title": "TLS 1.3のPQCハイブリッド鍵確立方式",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/info/rfc10024/",
@@ -89,11 +133,19 @@
       "document_date": null,
       "description": "X25519MLKEM768など具体的なTLSグループを確認する仕様。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "hybrid-key-exchange",
+        "x25519mlkem768"
+      ]
     },
     {
       "id": "rfc-9941",
-      "tags": ["ssh", "key-exchange", "standards"],
+      "tags": [
+        "ssh",
+        "key-exchange",
+        "standards"
+      ],
       "title": "SSHのsntrup761とX25519によるハイブリッド鍵交換",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/info/rfc9941/",
@@ -102,11 +154,18 @@
       "document_date": null,
       "description": "SSHのハイブリッド鍵交換と旧方式名との相互運用を確認する資料。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "ssh-key-exchange"
+      ]
     },
     {
       "id": "rfc-9881",
-      "tags": ["pki", "signatures", "standards"],
+      "tags": [
+        "pki",
+        "signatures",
+        "standards"
+      ],
       "title": "X.509でのML-DSAアルゴリズム識別子",
       "publisher": "IETF",
       "url": "https://www.rfc-editor.org/info/rfc9881/",
@@ -115,11 +174,17 @@
       "document_date": null,
       "description": "証明書と失効リストでML-DSAを扱う実装仕様。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "ml-dsa"
+      ]
     },
     {
       "id": "openssh-pq",
-      "tags": ["ssh", "operations"],
+      "tags": [
+        "ssh",
+        "operations"
+      ],
       "title": "OpenSSHのPQC運用ガイド",
       "publisher": "OpenSSH",
       "url": "https://www.openssh.org/pq.html",
@@ -128,11 +193,18 @@
       "document_date": null,
       "description": "鍵交換の警告と対向機器を確認する際の資料。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "ssh-key-exchange"
+      ]
     },
     {
       "id": "nccoe-migration",
-      "tags": ["inventory", "migration", "nist"],
+      "tags": [
+        "inventory",
+        "migration",
+        "nist"
+      ],
       "title": "暗号棚卸しとPQC相互運用性",
       "publisher": "NIST NCCoE",
       "url": "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc",
@@ -141,11 +213,18 @@
       "document_date": null,
       "description": "暗号の可視化、リスク管理、相互運用性の作業資料。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "cryptographic-inventory",
+        "cbom"
+      ]
     },
     {
       "id": "ncsc-timelines",
-      "tags": ["migration", "uk"],
+      "tags": [
+        "migration",
+        "uk"
+      ],
       "title": "PQC移行時期と作業段階",
       "publisher": "英国NCSC",
       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
@@ -154,11 +233,18 @@
       "document_date": null,
       "description": "棚卸し、優先システム、移行完了までの段階を示す英国のガイド。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "migration-roadmap"
+      ]
     },
     {
       "id": "cryptrec-list",
-      "tags": ["japan", "procurement", "standards"],
+      "tags": [
+        "japan",
+        "procurement",
+        "standards"
+      ],
       "title": "電子政府調達で参照するCRYPTREC暗号リスト",
       "publisher": "CRYPTREC",
       "url": "https://www.cryptrec.go.jp/list.html",
@@ -167,11 +253,17 @@
       "document_date": "2026-03-30",
       "description": "電子政府推奨暗号リストのPQCリストと調達時の参照先。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "cryptrec"
+      ]
     },
     {
       "id": "cryptrec-pqc-guide",
-      "tags": ["japan", "migration"],
+      "tags": [
+        "japan",
+        "migration"
+      ],
       "title": "CRYPTREC暗号技術ガイドライン（耐量子計算機暗号）",
       "publisher": "CRYPTREC",
       "url": "https://www.cryptrec.go.jp/tech_guidelines.html",
@@ -180,11 +272,18 @@
       "document_date": "2025-03-31",
       "description": "PQCの方式と評価を日本語で確認できる技術資料。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "cryptrec"
+      ]
     },
     {
       "id": "jp-government-roadmap",
-      "tags": ["japan", "migration", "policy"],
+      "tags": [
+        "japan",
+        "migration",
+        "policy"
+      ],
       "title": "政府機関等のPQC移行に関する中間とりまとめ",
       "publisher": "国家サイバー統括室",
       "url": "https://www.cas.go.jp/jp/seisaku/pqc/index.html",
@@ -193,11 +292,18 @@
       "document_date": "2025-11-20",
       "description": "日本の政府機関等における移行方針と工程表の検討資料。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "migration-roadmap"
+      ]
     },
     {
       "id": "fsa-pqc-guide",
-      "tags": ["japan", "finance", "migration"],
+      "tags": [
+        "japan",
+        "finance",
+        "migration"
+      ],
       "title": "預金取扱金融機関のPQC移行対応",
       "publisher": "金融庁",
       "url": "https://www.fsa.go.jp/news/r6/singi/20241126.html",
@@ -206,11 +312,18 @@
       "document_date": "2024-11-26",
       "description": "金融機関の暗号棚卸し、優先順位、移行体制を検討する資料。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "migration-roadmap"
+      ]
     },
     {
       "id": "eu-roadmap",
-      "tags": ["eu", "policy", "migration"],
+      "tags": [
+        "eu",
+        "policy",
+        "migration"
+      ],
       "title": "EUのPQC移行ロードマップ",
       "publisher": "欧州委員会",
       "url": "https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography",
@@ -219,11 +332,18 @@
       "document_date": null,
       "description": "EU加盟国の移行方針や公式ロードマップへの入口。",
       "state": "現行",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "terms": [
+        "migration-roadmap"
+      ]
     },
     {
       "id": "nist-ir-8547",
-      "tags": ["nist", "migration", "standards"],
+      "tags": [
+        "nist",
+        "migration",
+        "standards"
+      ],
       "title": "PQC標準への移行",
       "publisher": "NIST",
       "url": "https://csrc.nist.gov/pubs/ir/8547/final",
@@ -232,11 +352,18 @@
       "state": "現行",
       "document_date": null,
       "checked_on": "2026-12-12",
-      "description": "従来方式とPQC標準の移行指針。12月3日にNISTが廃止時期の見直しを予告。"
+      "description": "従来方式とPQC標準の移行指針。12月3日にNISTが廃止時期の見直しを予告。",
+      "terms": [
+        "ir-8547"
+      ]
     },
     {
       "id": "ncsc-tls",
-      "tags": ["tls", "operations", "uk"],
+      "tags": [
+        "tls",
+        "operations",
+        "uk"
+      ],
       "title": "PQCを含むTLS設定ガイドの改定",
       "publisher": "英国NCSC",
       "url": "https://www.ncsc.gov.uk/blogs/post-quantum-updates-to-our-tls-guidance",
@@ -245,11 +372,17 @@
       "state": "現行",
       "document_date": "2026-10-15",
       "checked_on": "2026-12-12",
-      "description": "TLS 1.3への移行とPQC対応を含む推奨構成を確認する入口。"
+      "description": "TLS 1.3への移行とPQC対応を含む推奨構成を確認する入口。",
+      "terms": [
+        "hybrid-key-exchange"
+      ]
     },
     {
       "id": "nccoe-pqc-faq",
-      "tags": ["migration", "nist"],
+      "tags": [
+        "migration",
+        "nist"
+      ],
       "title": "PQC移行FAQ",
       "publisher": "NIST NCCoE",
       "url": "https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/FAQ/index.html",
@@ -258,7 +391,10 @@
       "state": "現行",
       "document_date": null,
       "checked_on": "2026-12-12",
-      "description": "棚卸し、移行計画、実装の相互運用性に関する原典と用語への案内。"
+      "description": "棚卸し、移行計画、実装の相互運用性に関する原典と用語への案内。",
+      "terms": [
+        "migration-roadmap"
+      ]
     }
   ]
 }
