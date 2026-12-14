@@ -115,6 +115,7 @@ WebCrypto Level 2にPQCは含まれず、WICGの非公式提案「Modern Algorit
 | IKEv2 ML-KEM | 進行中（WGドラフト、RFC Editor Queue） | [datatracker](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/history/) |
 | DNSSEC ML-DSA-44 | 提案段階（個人ドラフト、アルゴリズム18） | [datatracker](https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa) |
 | PLANTS/Merkle Tree Certificates | 進行中（WG Last Call） | [PLANTS WG](https://datatracker.ietf.org/wg/plants/about/) |
+| MLS耐量子スイート | 進行中（IESG Evaluation、12月17日テレチャット、DISCUSS残存） | [MLS WG文書一覧](https://datatracker.ietf.org/wg/mls/documents/) |
 
 ### W3C
 
@@ -158,5 +159,6 @@ WebCrypto Level 2にPQCは含まれず、WICGの非公式提案「Modern Algorit
 
 ## 更新履歴
 
+- 2026年12月14日：IETF表にMLS耐量子スイートの行を追加。
 - 2026年12月14日：依存グラフをMermaid図に差し替え、状態で色分け。
 - 2026年12月14日：初版公開。IETF、W3C、FIDO Alliance、OASIS・ISO・ETSIの対応状況と依存グラフ、ボトルネック5点を整理。
