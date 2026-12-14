@@ -31,6 +31,26 @@ export async function verifyTopics(outDir, registry, feed, faq, terms) {
     if (doc_type === "article" && url !== "search.html") check(url);
   }
   for (const { slug, concept } of terms.values()) check(slug + ".html", undefined, concept.tags);
-  for (const { id, tags } of faq.entries.values()) check("faq.html", id, tags);
+  for (const entry of faq.entries.values()) {
+    check("faq.html", entry.id, entry.tags);
+    const section = published.get("faq.html").sections.find(section => section.id === entry.id);
+    if (section.sources?.length !== entry.sources.length || entry.sources.some((id, index) => {
+      const source = section.sources[index];
+      return source.id !== id || source.resource !== faq.sources.get(id).url;
+    })) {
+      throw new Error("Missing WebMCP citations for FAQ " + entry.id);
+    }
+    for (const id of entry.terms ?? []) {
+      if (!section.body.includes(`](${terms.get(id).slug}.html)`)) {
+        throw new Error("Missing public term link in WebMCP FAQ " + entry.id + ": " + id);
+      }
+    }
+  }
+  const tls = published.get("topics/tls.html");
+  for (const kind of ["article", "faq", "reference", "glossary-term"]) {
+    if (!tls?.sections.some(section => section.id === kind && section.body)) {
+      throw new Error("Missing WebMCP TLS topic section: " + kind);
+    }
+  }
   for (const { id, tags } of documents) check("cms-documents.html", id, tags);
 }
