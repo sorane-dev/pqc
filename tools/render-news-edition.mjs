@@ -356,7 +356,7 @@ function faqSourceDirectory(faq) {
   </details>`;
 }
 
-export async function renderNewsEdition(outDir, engine, site, editorial, faq, terms) {
+export async function renderNewsEdition(outDir, engine, site, editorial, faq, terms, registerLists) {
   // Use the same HTML parser installed by the soraneSites build.
   const resolveModule = createRequire(join(engine, "package.json"));
   const { parse, parseFragment, serialize, serializeOuter } = await import(pathToFileURL(resolveModule.resolve("parse5")));
@@ -489,19 +489,33 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
 
     if (path === "index.html") {
       setContent(main, frontPage(news, editorial, pages.has("archive/index.html"), featureArticle));
+      const homeSections = [
+        [byClass("feed-feature"), "feed-feature-title", "注目の記事"],
+        [node => attr(node, "id") === "news-latest", "news-latest", "新着順"],
+        [node => attr(node, "id") === "news-stories", "news-stories", "話題別"],
+        [byClass("feed-resources"), "reference-links-title", "実装・運用リファレンス"],
+      ];
+      registerLists(path, homeSections.flatMap(([match, id, title]) => {
+        const section = find(main, match);
+        return section ? [{ id, title, html: serializeOuter(section) }] : [];
+      }));
     } else if (path === guidePage) {
       const reference = required(main, byClass("reference-page"), "technical guides page");
       // The guide introduction already covers the metadata summary.
       const guideHeader = required(reference, byClass("reference-header"), "technical guides header");
       guideHeader.childNodes = guideHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
       const guides = news.filter((item) => item.tags.includes("technical-guides"));
-      setContent(reference, serialize(reference) + feedList(guides, 2));
+      const listing = `<section id="guides-list" aria-label="技術解説の記事一覧">${feedList(guides, 2)}</section>`;
+      setContent(reference, serialize(reference) + listing);
+      registerLists(path, [{ id: "guides-list", title: "技術解説の記事一覧", html: listing }]);
     } else if (path === eventPage) {
       const reference = required(main, byClass("reference-page"), "events page");
       const eventHeader = required(reference, byClass("reference-header"), "events header");
       eventHeader.childNodes = eventHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
       const events = news.filter((item) => item.tags.includes("events"));
-      setContent(reference, serialize(reference) + feedList(events, 2));
+      const listing = `<section id="events-list" aria-label="イベントの記事一覧">${feedList(events, 2)}</section>`;
+      setContent(reference, serialize(reference) + listing);
+      registerLists(path, [{ id: "events-list", title: "イベントの記事一覧", html: listing }]);
     } else if (path === "faq.html") {
       const faqPage = required(main, byClass("faq-page"), "FAQ page");
       const faqHeader = required(faqPage, byClass("faq-header"), "FAQ header");
@@ -517,7 +531,9 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
         const topic = faq.topics.get(entry.topic).title;
         setContent(question, `<p class="faq-topic-label">${html(topic)}</p>${serialize(question)}`);
       }
-      setContent(faqPage, serialize(faqPage) + faqSourceDirectory(faq));
+      const directory = faqSourceDirectory(faq);
+      setContent(faqPage, serialize(faqPage) + directory);
+      registerLists(path, [{ id: "faq-sources", title: "収録したFAQの原典とデータ", html: directory }]);
     } else if (path === "search.html") {
       const intro = find(main, byClass("search-intro"));
       const search = required(main, byClass("search"), "search interface");
