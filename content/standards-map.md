@@ -1,0 +1,124 @@
+---
+type: reference
+title: 標準化マップ
+profile: sorane-okf/0.3
+description: IETF、W3C、FIDO Alliance等のオープンな標準化団体におけるPQC対応状況と、仕様間の依存関係を整理します。
+excludeFromList: true
+---
+
+オープンな標準化団体で、何が既にPQCに対応し、何がまだかを整理する常設ページです。調査時点は2026年12月14日で、一次資料（各団体の仕様、ドラフト、議事録、公式ページ）で確認できたものを中心に記載します。
+
+## 読み方：3層モデルと状態の語彙
+
+PQC対応は3層で進みます。基盤層はNISTの方式標準（FIPS 203 ML-KEM、FIPS 204 ML-DSA、FIPS 205 SLH-DSAが2024年8月13日に確定、FIPS 206 FN-DSAは策定中）です。汎用コンテナ層はX.509、CMS、JOSE/COSE、XML Signature/Encryption、OpenPGPのように、方式を載せる器の仕様です。応用層はTLS、WebAuthn、OOXML署名、SAML、DNSSECなど、実際に使われるプロトコルと形式です。応用層が進めるかどうかは、依存するコンテナ層の対応でほぼ決まります。
+
+状態は4区分で統一します。**完了**はRFC・勧告・標準として発行済み、**進行中**はWGドラフトやFPWDなど標準トラック上、**提案段階**は個人ドラフトや非公式提案、**未着手・担い手不在**は担当する場がない、または議論が確認できないものです。表では区分に加えて正式な段階名も書きます。
+
+## 依存グラフ
+
+```ascii-art alt="PQC標準化の依存グラフ。基盤のNIST FIPSから、X.509、CMS、JOSE/COSE、OpenPGP、PKCS#11は対応済み、XML Signature/EncryptionとWebCryptoが取り残され、OOXML、ODF、SAML、XAdES、EPUBがXML待ちで止まっている。"
+基盤: NIST FIPS 203/204/205（確定） / FIPS 206 FN-DSA（策定中）
+  |
+  +-- X.509 [完了] ---- TLS鍵交換 [完了] / TLS ML-DSA認証 [進行中]
+  |                     PLANTS・Merkle Tree Certificates [進行中]
+  +-- CMS [完了] ------ PDF/PAdES [形式化待ち] / CAdES [指針先行]
+  +-- JOSE/COSE署名 [完了] -- WebAuthn/FIDO [移行手順待ち]
+  |                           JAdES [リエゾン中]
+  +-- OpenPGP [完了]
+  +-- PKCS#11 v3.2 [完了] -- HSM・トークン実装
+  +-- XMLDSIG/XMLENC [担い手不在] -- OOXML/OPC署名 [ブロック]
+  |                                   ODF署名 [ブロック]
+  |                                   SAML [ブロック]
+  |                                   WS-Security [保守主体なし]
+  |                                   XAdES [指針先行、形式は待ち]
+  |                                   EPUB [ブロック]
+  +-- WebCrypto [提案段階] -- Webアプリ暗号 [実装先行・標準待ち]
+```
+
+汎用コンテナ層ではX.509、CMS、JOSE/COSE署名、OpenPGPが対応済みで、XML Signature/Encryptionだけが取り残されています。PDFはCMS依存のため、XML系とは別の隘路（SubFilterや検証規則の形式化）を持ちます。
+
+## ボトルネック
+
+### 1. XML Security URIに担い手がいない
+
+W3CのXML Security WGは2016年12月31日に閉鎖され、勧告はXML Signature/Encryption 1.1（2013年）のままです。PQCアルゴリズムURIの提案はIETF個人ドラフト（draft-eastlake-rfc9231bis-xmlsec-uris）段階で、W3Cのstrategy issue #484も担当WG未割当のまま開いています。OOXML署名、ODF署名、SAML、WS-Security、XAdES、EPUBが共通してここで止まっています。独自URIを先に採用すると相互運用性が壊れるため、誰も先に動けない構造です。進めるには、W3CかIETFのいずれかがURI登録の場を引き受ける必要があります。
+
+### 2. XML Encryptionは署名よりさらに遅い
+
+ML-KEMは鍵輸送ではなくKEM（鍵カプセル化）なので、XML EncryptionのEncryptedKeyモデルへの載せ方自体が設計判断になります。SAMLの暗号化アサーション、EPUB、WS-Securityのメッセージ暗号化が該当します。署名は長期保存型でない限り脅威が限定的ですが、暗号化側には今捕捉して将来復号する攻撃が残るため、時間軸はこちらの方が厳しくなります。
+
+### 3. TLSのML-DSA認証と証明書サイズ
+
+TLSのハイブリッド鍵交換はRFC化済みですが、ML-DSAによる認証はRFC Editor Queueで保留（Stream Hold）中です。理由は一次資料で確認できていません。証明書サイズ問題への回答であるPLANTS／Merkle Tree CertificatesはWG Last Call入りしたばかりで、相互運用可能な2実装がIESG提出の条件とされています。
+
+### 4. WebAuthn/FIDOの移行手順
+
+COSEのアルゴリズム番号はRFC 9964で確定し、FIDOのサーバー要件ではML-DSAがRecommendedになりました。しかしCTAP本体とRegistryにPQCはなく、同一認証器での古典／PQCクレデンシャルの共存問題が未解決です。複合署名のCOSE値も未割当です。
+
+### 5. WebCryptoの標準トラック不在
+
+WebCrypto Level 2にPQCは含まれず、WICGの非公式提案「Modern Algorithms」とブラウザ実装が先行しています。実装が事実上の仕様になるリスクと、提案のAPI形状が変わるリスクが同居しています。Verifiable Credentialsの量子耐性暗号スイートがML-DSA-44のみに絞ったのも、相互運用性優先の同じ圧力の表れです。
+
+## 団体別表
+
+### IETF
+
+| 領域 | 状態 | 根拠 |
+| --- | --- | --- |
+| TLSハイブリッド鍵交換 | 完了（RFC 9954、RFC 10024） | [datatracker](https://datatracker.ietf.org/doc/rfc9954/) |
+| TLS ML-KEM単体 | 進行中（WGドラフト、RFC Editor Queue） | [TLS WG文書一覧](https://datatracker.ietf.org/wg/tls/documents/) |
+| TLS ML-DSA認証 | 進行中（Queue、Stream Hold） | [TLS WG文書一覧](https://datatracker.ietf.org/wg/tls/documents/) |
+| X.509 ML-DSA/ML-KEM/SLH-DSA | 完了（RFC 9881、9935、9909） | [LAMPS WG文書一覧](https://datatracker.ietf.org/wg/lamps/documents/) |
+| X.509複合署名 | 完了（RFC 10073） | [RFC Editor](https://www.rfc-editor.org/info/rfc10073) |
+| CMS ML-DSA/ML-KEM/SLH-DSA/複合 | 完了（RFC 9882、9936、9814、10082） | [LAMPS WG文書一覧](https://datatracker.ietf.org/wg/lamps/documents/) |
+| JOSE/COSE ML-DSA署名 | 完了（RFC 9964） | [COSE WG文書一覧](https://datatracker.ietf.org/wg/cose/documents/) |
+| JOSE/COSE KEM・複合署名 | 進行中（WGドラフト） | [JOSE WG文書一覧](https://datatracker.ietf.org/wg/jose/documents/) |
+| OpenPGP | 完了（RFC 9980） | [OpenPGP WG文書一覧](https://datatracker.ietf.org/wg/openpgp/documents/) |
+| SSH ML-KEM鍵交換 | 完了（RFC 10042） | [SSHM WG文書一覧](https://datatracker.ietf.org/wg/sshm/documents/) |
+| IKEv2 ML-KEM | 進行中（WGドラフト、RFC Editor Queue） | [datatracker](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/history/) |
+| DNSSEC ML-DSA-44 | 提案段階（個人ドラフト、アルゴリズム18） | [datatracker](https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa) |
+| PLANTS/Merkle Tree Certificates | 進行中（WG Last Call） | [PLANTS WG](https://datatracker.ietf.org/wg/plants/about/) |
+
+### W3C
+
+| 領域 | 状態 | 根拠 |
+| --- | --- | --- |
+| WebCrypto | 提案段階（Level 2にPQCなし、WICG提案） | [WebCrypto Level 2](https://www.w3.org/TR/webcrypto-2/)、[WICG提案](https://wicg.github.io/webcrypto-modern-algos/) |
+| XML Signature/Encryption | 未着手・担い手不在（WG解散、URIは個人ドラフト） | [XML Security WG](https://www.w3.org/2008/xmlsec/Overview.html)、[strategy issue #484](https://github.com/w3c/strategy/issues/484) |
+| VC Data Integrity量子耐性スイート | 進行中（FPWD、ML-DSA-44のみ） | [W3C TR](https://www.w3.org/TR/vc-di-quantum-resistant-1.0/) |
+| WebAuthn | 進行中（Level 3勧告にPQCなし、移行issue未解決） | [WebAuthn Level 3](https://www.w3.org/TR/webauthn-3/)、[issue #2417](https://github.com/w3c/webauthn/issues/2417) |
+| DID | 提案段階（did:keyは古典鍵のみ） | [did:key](https://w3c-ccg.github.io/did-key-spec/) |
+
+### FIDO Alliance
+
+| 領域 | 状態 | 根拠 |
+| --- | --- | --- |
+| ホワイトペーパー | 完了（2024年2月、IETF/W3C依存を明記） | [FIDO Alliance](https://fidoalliance.org/white-paper-addressing-fido-alliances-technologies-in-post-quantum-world/) |
+| CTAP本体・Registry | 未着手（CTAP 2.3にPQC言及なし） | [CTAP 2.3](https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html) |
+| Server Requirements | 進行中（ML-DSA Recommended） | [FIDO Server](https://fidoalliance.org/specs/fidoserver/fido-server-v2.3-rd-20260226.html) |
+| ハイブリッド署名 | 未着手（FIDO仕様としての規定なし） | [JOSE複合署名ドラフト](https://datatracker.ietf.org/doc/html/draft-ietf-jose-pq-composite-sigs-06) |
+
+### OASIS・ISO・ETSI・文書形式
+
+| 領域 | 状態 | 根拠 |
+| --- | --- | --- |
+| PKCS#11 v3.2 | 完了（OASIS Standard、ML-DSA/ML-KEM/SLH-DSA機構） | [OASIS](https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.2/pkcs11-spec-v3.2.html) |
+| KMIP 3.0 | 進行中（Committee Specification Draft） | [OASIS](https://docs.oasis-open.org/kmip/kmip-spec/v3.0/csd02/kmip-spec-v3.0-csd02.pdf) |
+| SAML 2.0 | 未着手（XMLDSIG/XMLENC依存） | [OASIS SSTC](https://www.oasis-open.org/committees/security/faq.php) |
+| ODF 1.4署名 | 未着手（XMLDSIG＋任意XAdES） | [OASIS](https://docs.oasis-open.org/office/OpenDocument/os/part2-packages/OpenDocument-v1.4-os-part2-packages.pdf) |
+| OOXML/OPC署名 | 未着手（URIはW3C勧告またはRFC 6931参照） | [ISO/IEC 29500-2](https://www.iso.org/standard/77818.html)、[ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/) |
+| PDF署名 | 進行中（CMS経由で理論上可能、形式化待ち） | [PDF Association](https://pdfa.org/iso-status) |
+| ETSI AdES/eIDAS | 進行中（暗号スイート指針と影響評価が先行） | [EUR-Lex](https://eur-lex.europa.eu/eli/reg_impl/2026/248/oj/eng) |
+
+## 未確認事項
+
+- FIPS 206（FN-DSA）の初期公開草案の時期
+- TLS ML-DSA認証ドラフトのStream Holdの理由
+- ISO/IEC JTC 1/SC 34、Ecma TC45、OASIS各TCでPQCが正式議題かどうか（公開情報では確認できず）
+- W3CにPQC専用グループがあるかどうか（網羅確認は未実施）
+- QUIC専用のPQC仕様の有無（TLS 1.3経由が前提で、固有仕様は確認できず）
+- FIDO認証済みのPQC認証器の有無
+
+## 更新履歴
+
+- 2026年12月14日：初版公開。IETF、W3C、FIDO Alliance、OASIS・ISO・ETSIの対応状況と依存グラフ、ボトルネック5点を整理。
