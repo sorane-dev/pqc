@@ -395,6 +395,229 @@
       "terms": [
         "migration-roadmap"
       ]
+    },
+    {
+      "id": "nsa-cnsa-2",
+      "tags": [
+        "standards",
+        "us",
+        "policy"
+      ],
+      "title": "CNSA 2.0（国家安全保障システム向け暗号スイート）",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+      "version": "FAQ v2.2",
+      "kind": "方針",
+      "document_date": "2026-10-01",
+      "description": "米国国家安全保障システムで使う暗号方式と移行期限を定めるNSAの文書。ML-KEM-1024とML-DSA-87を指定する。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "cnsa-2"
+      ]
+    },
+    {
+      "id": "rfc-10073",
+      "tags": [
+        "pki",
+        "signatures",
+        "standards"
+      ],
+      "title": "X.509 複合署名",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc10073/",
+      "version": "RFC 10073",
+      "kind": "標準",
+      "document_date": "2026-11-01",
+      "description": "古典署名と耐量子署名を1つのX.509証明書・署名に組み合わせる複合方式の仕様。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "composite-ml-dsa",
+        "ml-dsa"
+      ]
+    },
+    {
+      "id": "rfc-9935",
+      "tags": [
+        "pki",
+        "key-exchange",
+        "standards"
+      ],
+      "title": "X.509 ML-KEM公開鍵",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9935/",
+      "version": "RFC 9935",
+      "kind": "標準",
+      "document_date": "2026-03-01",
+      "description": "ML-KEM公開鍵をX.509証明書に載せるためのアルゴリズム識別子と符号化の仕様。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "ml-kem"
+      ]
+    },
+    {
+      "id": "rfc-9909",
+      "tags": [
+        "pki",
+        "signatures",
+        "standards"
+      ],
+      "title": "X.509 SLH-DSA署名",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9909/",
+      "version": "RFC 9909",
+      "kind": "標準",
+      "document_date": "2025-12-01",
+      "description": "SLH-DSAをX.509証明書の署名に使うためのアルゴリズム識別子と符号化の仕様。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "slh-dsa"
+      ]
+    },
+    {
+      "id": "rfc-9882",
+      "tags": [
+        "signatures",
+        "standards"
+      ],
+      "title": "CMS ML-DSA署名",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9882/",
+      "version": "RFC 9882",
+      "kind": "標準",
+      "document_date": "2025-10-01",
+      "description": "Cryptographic Message Syntax（CMS）でML-DSA署名を使う仕様。S/MIMEやPDF署名の基盤になる。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "ml-dsa"
+      ]
+    },
+    {
+      "id": "rfc-9964",
+      "tags": [
+        "signatures",
+        "standards"
+      ],
+      "title": "JOSE/COSE ML-DSA署名",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9964/",
+      "version": "RFC 9964",
+      "kind": "標準",
+      "document_date": "2026-05-01",
+      "description": "JOSEとCOSEでML-DSA署名を使うためのアルゴリズム識別子の仕様。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "ml-dsa"
+      ]
+    },
+    {
+      "id": "rfc-9980",
+      "tags": [
+        "signatures",
+        "key-exchange",
+        "standards"
+      ],
+      "title": "OpenPGP 耐量子暗号",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9980/",
+      "version": "RFC 9980",
+      "kind": "標準",
+      "document_date": "2026-06-01",
+      "description": "OpenPGPにML-KEM鍵交換とML-DSA・SLH-DSA署名を追加する仕様。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "ml-kem",
+        "ml-dsa",
+        "slh-dsa"
+      ]
+    },
+    {
+      "id": "rfc-10042",
+      "tags": [
+        "ssh",
+        "key-exchange",
+        "standards"
+      ],
+      "title": "SSH ML-KEM鍵交換",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc10042/",
+      "version": "RFC 10042",
+      "kind": "標準",
+      "document_date": "2026-08-01",
+      "description": "SSHの鍵交換にML-KEMハイブリッド方式を使う仕様。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "ssh-key-exchange",
+        "hybrid-key-exchange"
+      ]
+    },
+    {
+      "id": "us-eo-14412",
+      "tags": [
+        "policy",
+        "us",
+        "migration"
+      ],
+      "title": "大統領令14412号（高度な暗号攻撃への対策）",
+      "publisher": "米国大統領府",
+      "url": "https://www.federalregister.gov/d/2026-12909",
+      "version": "EO 14412",
+      "kind": "方針",
+      "document_date": "2026-06-22",
+      "description": "連邦政府システムのPQC移行期限と、政府調達へのPQC条項導入を指示する大統領令。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "migration-roadmap"
+      ]
+    },
+    {
+      "id": "us-omb-m-26-15",
+      "tags": [
+        "policy",
+        "us",
+        "migration"
+      ],
+      "title": "OMB覚書 M-26-15（PQC移行の実行）",
+      "publisher": "米国OMB",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+      "version": "M-26-15",
+      "kind": "方針",
+      "document_date": "2026-06-24",
+      "description": "大統領令14412を受け、連邦民事機関のPQC移行の段階と期限、移行計画の提出を指示する覚書。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "migration-roadmap",
+        "cryptographic-inventory"
+      ]
+    },
+    {
+      "id": "cyclonedx-cbom",
+      "tags": [
+        "inventory",
+        "migration"
+      ],
+      "title": "CycloneDX CBOM（暗号部品表）",
+      "publisher": "OWASP CycloneDX",
+      "url": "https://cyclonedx.org/capabilities/cbom/",
+      "version": "CycloneDX 1.7",
+      "kind": "実装資料",
+      "document_date": "2025-10-21",
+      "description": "暗号資産と依存関係を機械可読に記述するCBOMの仕様とガイド。",
+      "state": "現行",
+      "checked_on": "2026-12-14",
+      "terms": [
+        "cbom",
+        "cryptographic-inventory"
+      ]
     }
   ]
 }
