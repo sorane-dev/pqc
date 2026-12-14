@@ -618,6 +618,45 @@
         "cbom",
         "cryptographic-inventory"
       ]
+    },
+    {
+      "id": "aspen-qday-resources",
+      "tags": [
+        "migration",
+        "operations"
+      ],
+      "title": "Aspen Digital「In Case of Q-Day, Break Glass」PQC移行リソース",
+      "publisher": "Aspen Digital",
+      "url": "https://www.aspendigital.org/report/q-day-break-glass-resources",
+      "version": "2026年12月14日公開",
+      "kind": "移行ガイド",
+      "document_date": "2026-12-14",
+      "description": "通常・加速・緊急対応の3段階の移行計画とテンプレート、ガバナンス憲章、コミュニケーション計画。",
+      "state": "現行",
+      "checked_on": "2026-12-15",
+      "terms": [
+        "migration-roadmap",
+        "crypto-agility"
+      ]
+    },
+    {
+      "id": "kr-private-pqc-guide-draft",
+      "tags": [
+        "migration",
+        "policy"
+      ],
+      "title": "韓国民間耐量子暗号転換ガイド草案（配布発表）",
+      "publisher": "韓国科学技術情報通信部・KISA",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=&mPid=&bbsSeqNo=94&nttSeqNo=3188067",
+      "version": "草案（2026年12月9日配布）",
+      "kind": "移行ガイド",
+      "document_date": "2026-12-09",
+      "description": "民間企業向けに暗号資産把握、優先順位付け、実行計画、適用・検証の段階を示すガイド草案の配布発表。",
+      "state": "草案",
+      "checked_on": "2026-12-15",
+      "terms": [
+        "migration-roadmap"
+      ]
     }
   ]
 }

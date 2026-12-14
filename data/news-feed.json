@@ -95,6 +95,7 @@
     {
       "title": "公開WebのTLS・証明書移行",
       "articles": [
+        "lets-encrypt-api-pq-tls-2026-12-14.html",
         "chrome-pki-2026-12-11.html",
         "cloudflare-2026-12-11.html",
         "apple-pki-2026-12-10.html",
@@ -103,6 +104,14 @@
         "google-cloud-2026-12-04.html",
         "mozilla-2026-12-03.html",
         "cloudflare-2026-12-03.html"
+      ]
+    },
+    {
+      "title": "各国・地域のPQC移行体制とガイド",
+      "articles": [
+        "hong-kong-quantum-safe-liaison-2026-12-14.html",
+        "south-korea-private-pqc-guide-2026-12-09.html",
+        "uae-pqc-migration-2026-12-14.html"
       ]
     },
     {
@@ -125,6 +134,7 @@
     {
       "title": "Bitcoinの耐量子署名と移行案",
       "articles": [
+        "bitget-pq-roadmap-2026-12-14.html",
         "bitcoin-design-2026-12-08.html",
         "bitcoin-devs-2026-12-04.html",
         "fireblocks-2026-12-01.html"
@@ -157,6 +167,12 @@
       "title": "暗号資産業界の耐量子ロードマップ",
       "articles": [
         "blockchain-association-2026-12-09.html"
+      ]
+    },
+    {
+      "title": "PQC移行の実務計画と緊急対応",
+      "articles": [
+        "aspen-digital-qday-resources-2026-12-14.html"
       ]
     }
   ]
