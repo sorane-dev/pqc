@@ -9,11 +9,11 @@ aiDisclosureNote: AIが原典をもとに作成した要約です。
 tags: ["技術解説", pki, migration]
 sources:
   - resource: https://techcommunity.microsoft.com/blog/itopstalkblog/ad-cs-composite-post-quantum-certificates/4581737
-    title: Microsoft Tech Community「AD CS: Composite post-quantum certificates」（2026年12月13日）
+    title: "Microsoft Tech Community「AD CS: Composite post-quantum certificates」（2026年12月13日）"
   - resource: https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619
-    title: Microsoft Security Blog「Preparing for a Post-Quantum Future with TLS in Windows」（2026年11月17日）
+    title: "Microsoft Security Blog「Preparing for a Post-Quantum Future with TLS in Windows」（2026年11月17日）"
   - resource: https://www.rfc-editor.org/info/rfc10073/
-    title: IETF RFC 10073（X.509複合署名）
+    title: "IETF RFC 10073（X.509複合署名）"
 ---
 
 ## 何ができて、何ができないか
