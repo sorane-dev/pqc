@@ -16,6 +16,10 @@ sources:
     title: "セコムトラストシステムズ「SSL/TLSサーバー証明書の一部におけるシリアル番号生成の不備と失効・切り替えのお願い」（12月12日）"
   - resource: https://certs.nii.ac.jp/news/20261212
     title: "NII UPKI電子証明書発行サービス「【重要】証明書の失効と再発行のお願い」（12月12日）"
+  - resource: https://certs.nii.ac.jp/news/20261214-0
+    title: "NII UPKI電子証明書発行サービス「再発行が必要な証明書を確認するツール「再発行対象チェッカー」を提供いたします」（12月14日）"
+  - resource: https://gakunin.github.io/upki-reissue-checker/
+    title: "UPKI 証明書 再発行対象チェッカー"
   - resource: https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html
     title: "JPRS「サーバー証明書のシリアル番号に関するインシデントの発生に伴うサーバー証明書の失効対応に関するお詫びとご対応のお願い」（12月13日）"
   - resource: https://cabforum.org/working-groups/server/baseline-requirements/requirements/
@@ -106,7 +110,7 @@ BRを決めるのはCA/Browser Forum（CAとブラウザー各社のルール作
 
 1. **12月14日（月）棚卸し。** Web、メール、VPN、API、ロードバランサー、機器まで見る。サーバーの証明書は、発行者と開始日時で判別できる。NIIが示すopensslコマンドを、下に載せる。
 2. **12月15日（火）12:00 NIIへの相談。** UPKIの利用機関で入れ替えが特に難しいもの（大学病院、入試関連など）は、FQDN、利用者の範囲、理由、見込み時期を窓口へ連絡する。延期は保証されず、NIIは19日に失効される可能性があるとしている。
-3. **12月15日〜17日 再発行と入れ替え。** 11月5日の境目より後の証明書は対象外である。ACMEは強制更新する（NIIはcertbotの`--force-renewal`を例示）。JPRSのACME対応版は、ARI対応のクライアントなら自動更新される。入れ替え後は、新しい証明書が配備されたことを確かめる。
+3. **12月15日〜17日 再発行と入れ替え。** 11月5日の境目より後の証明書は対象外である。ACMEは、新しい鍵ペアで強制更新する。秘密鍵を使い回す設定のままでは鍵が変わらず、再発行にならないためである（NIIはcertbot 1.20.0以上の`--force-renewal --no-reuse-key`、acme.shの`--force --always-force-new-domain-key`を例示）。JPRSのACME対応版は、ARI対応のクライアントなら自動更新される。入れ替え後は、新しい証明書が配備されたことを確かめる。
 4. **12月18日（金）完了の目安。** 失効時刻が指定されず、JPRSの期限は19日0時なので、18日中の完了を勧める。
 5. **12月19日（土）失効日。** 入れ替え済みの旧証明書は後日SECOMがまとめて失効するため、NIIの利用機関による申請は不要である。S/MIMEの旧証明書と秘密鍵は、過去のメールを読むため残す。
 
@@ -116,6 +120,8 @@ openssl s_client -connect ホスト名:443 -servername ホスト名 </dev/null 2
 ```
 
 申請が集中すると接続に失敗することがあるが、時間をおけば処理できるとNIIは案内している。問い合わせ先は、SECOMが0120-39-0756（24時間365日）、JPRSが03-5215-8457（平日9時〜18時）である。
+
+【12月14日追記】NIIは12月14日、ACMEでの更新について、新しい鍵ペアで強制更新するよう案内を改めた。秘密鍵を使い回す設定のままでは、更新しても鍵が変わらず再発行にならないためで、certbot 1.20.0以上では`--force-renewal --no-reuse-key`、acme.shでは`--force --always-force-new-domain-key`を例示している。同日夕方には、支援システムから取得したTSVを読み込んで再発行が必要な証明書を一覧表示する「UPKI 証明書 再発行対象チェッカー」も公開された。
 
 ## PQCとのつながり
 
