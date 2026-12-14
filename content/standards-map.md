@@ -16,24 +16,61 @@ PQC対応は3層で進みます。基盤層はNISTの方式標準（FIPS 203 ML-
 
 ## 依存グラフ
 
-```ascii-art alt="PQC標準化の依存グラフ。基盤のNIST FIPSから、X.509、CMS、JOSE/COSE、OpenPGP、PKCS#11は対応済み、XML Signature/EncryptionとWebCryptoが取り残され、OOXML、ODF、SAML、XAdES、EPUBがXML待ちで止まっている。"
-基盤: NIST FIPS 203/204/205（確定） / FIPS 206 FN-DSA（策定中）
-  |
-  +-- X.509 [完了] ---- TLS鍵交換 [完了] / TLS ML-DSA認証 [進行中]
-  |                     PLANTS・Merkle Tree Certificates [進行中]
-  +-- CMS [完了] ------ PDF/PAdES [形式化待ち] / CAdES [指針先行]
-  +-- JOSE/COSE署名 [完了] -- WebAuthn/FIDO [移行手順待ち]
-  |                           JAdES [リエゾン中]
-  +-- OpenPGP [完了]
-  +-- PKCS#11 v3.2 [完了] -- HSM・トークン実装
-  +-- XMLDSIG/XMLENC [担い手不在] -- OOXML/OPC署名 [ブロック]
-  |                                   ODF署名 [ブロック]
-  |                                   SAML [ブロック]
-  |                                   WS-Security [保守主体なし]
-  |                                   XAdES [指針先行、形式は待ち]
-  |                                   EPUB [ブロック]
-  +-- WebCrypto [提案段階] -- Webアプリ暗号 [実装先行・標準待ち]
+```mermaid alt="PQC標準化の依存グラフ。基盤のNIST FIPSから、X.509、CMS、JOSE/COSE、OpenPGP、PKCS#11は対応済み、XML Signature/EncryptionとWebCryptoが取り残され、OOXML、ODF、SAML、XAdES、EPUBがXML待ちで止まっている。"
+flowchart LR
+  classDef done fill:#d9ead3,stroke:#38761d,color:#1e4620
+  classDef doing fill:#fff2cc,stroke:#bf9000,color:#5c4a00
+  classDef proposed fill:#cfe2f3,stroke:#3d85c6,color:#1c3d5a
+  classDef blocked fill:#f4cccc,stroke:#cc0000,color:#660000
+
+  subgraph base["基盤層"]
+    NIST["NIST FIPS 203/204/205<br/>確定"]:::done
+    FN["FIPS 206 FN-DSA<br/>策定中"]:::doing
+  end
+
+  subgraph container["汎用コンテナ層"]
+    X509["X.509<br/>完了"]:::done
+    CMS["CMS<br/>完了"]:::done
+    JOSE["JOSE/COSE署名<br/>完了"]:::done
+    PGP["OpenPGP<br/>完了"]:::done
+    PKCS["PKCS#11 v3.2<br/>完了"]:::done
+    XML["XMLDSIG / XMLENC<br/>担い手不在"]:::blocked
+    WC["WebCrypto<br/>提案段階"]:::proposed
+  end
+
+  subgraph app["応用層"]
+    TLS["TLS鍵交換<br/>完了"]:::done
+    TLSA["TLS ML-DSA認証<br/>進行中"]:::doing
+    PLANTS["PLANTS / MTC<br/>進行中"]:::doing
+    PDF["PDF / PAdES<br/>形式化待ち"]:::doing
+    WA["WebAuthn / FIDO<br/>移行手順待ち"]:::doing
+    OOXML["OOXML/OPC署名<br/>ブロック"]:::blocked
+    ODF["ODF署名<br/>ブロック"]:::blocked
+    SAML["SAML<br/>ブロック"]:::blocked
+    XADES["XAdES<br/>形式は待ち"]:::blocked
+    EPUB["EPUB<br/>ブロック"]:::blocked
+  end
+
+  NIST --> X509
+  NIST --> CMS
+  NIST --> JOSE
+  NIST --> PGP
+  NIST --> PKCS
+  NIST --> XML
+  NIST --> WC
+  X509 --> TLS
+  X509 --> TLSA
+  X509 --> PLANTS
+  CMS --> PDF
+  JOSE --> WA
+  XML ==> OOXML
+  XML ==> ODF
+  XML ==> SAML
+  XML ==> XADES
+  XML ==> EPUB
 ```
+
+図の色は状態に対応します。緑が完了、黄が進行中、青が提案段階、赤が未着手・ブロックです。
 
 汎用コンテナ層ではX.509、CMS、JOSE/COSE署名、OpenPGPが対応済みで、XML Signature/Encryptionだけが取り残されています。PDFはCMS依存のため、XML系とは別の隘路（SubFilterや検証規則の形式化）を持ちます。
 
@@ -121,4 +158,5 @@ WebCrypto Level 2にPQCは含まれず、WICGの非公式提案「Modern Algorit
 
 ## 更新履歴
 
+- 2026年12月14日：依存グラフをMermaid図に差し替え、状態で色分け。
 - 2026年12月14日：初版公開。IETF、W3C、FIDO Alliance、OASIS・ISO・ETSIの対応状況と依存グラフ、ボトルネック5点を整理。
