@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { cp, readFile, readdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { verifyTopics } from "./verify-topics.mjs";
+import { verifyWebMcpCoverage, verifyTopics } from "./verify-topics.mjs";
 import { renderNewsEdition } from "./render-news-edition.mjs";
 import { glossaryBundle, glossaryPage, loadGlossary, verifyGlossaryIndexes } from "./glossary.mjs";
 import { loadFaq, writeFaqContent } from "./render-faq.mjs";
@@ -30,7 +30,14 @@ const { loadSoraneConfig } = await engineModule("packages/cli/src/config-load.ts
 const config = loadSoraneConfig(root);
 await verifyGlossaryIndexes(outDir, terms, faq);
 await verifyTopics(outDir, config.build.topics, feed, faq, terms);
-const recentArticles = await renderNewsEdition(outDir, engine, config.site, feed, faq, terms);
+const { extendWebMcpLists, webMcpGeneratedList } = await engineModule("packages/core/src/webmcp-lists.ts");
+const manifestPath = join(outDir, "assets/webmcp-content.json");
+const webmcp = JSON.parse(await readFile(manifestPath, "utf8"));
+const recentArticles = await renderNewsEdition(outDir, engine, config.site, feed, faq, terms, (url, sections) => {
+  extendWebMcpLists(webmcp, url, sections.map(({ id, title, html }) => webMcpGeneratedList(html, title, id)));
+});
+await writeFile(manifestPath, JSON.stringify(webmcp) + "\n");
+await verifyWebMcpCoverage(outDir, config.site.base_url, webmcp);
 
 await cp(join(engine, "faq/static/related-search.mjs"), join(root, "dist/assets/faq-related-search.mjs"));
 await cp(join(mark, "assets/sorane-mark.css"), join(root, "dist/assets/sorane-mark.css"));

@@ -54,3 +54,43 @@ export async function verifyTopics(outDir, registry, feed, faq, terms) {
   }
   for (const { id, tags } of documents) check("cms-documents.html", id, tags);
 }
+
+// Compare generated navigation and release data after the portal customizes its pages.
+export async function verifyWebMcpCoverage(outDir, baseUrl, manifest) {
+  const origin = new URL(baseUrl).origin;
+  const pathOf = url => new URL(url, baseUrl).pathname;
+  const pages = new Map(manifest.pages.map(page => [pathOf(page.url), page]));
+  const sitemap = await readFile(join(outDir, "sitemap.xml"), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  if (!urls.length) throw new Error("No public sitemap URLs found");
+  const missing = urls.filter(url => !pages.has(pathOf(url)));
+  if (missing.length) throw new Error("Missing WebMCP pages: " + missing.join(", "));
+
+  const required = [
+    ["/index.html", "news-latest", "article"],
+    ["/index.html", "news-stories", "article"],
+    ["/index.html", "reference-links-title", "standards-map.html"],
+    ["/technical-guides.html", "guides-list", "portal-tls.html"],
+    ["/events.html", "events-list", "article"],
+    ["/faq.html", "faq-sources", "data/pqc-faq.json"],
+  ];
+  for (const [url, id, target] of required) {
+    const section = pages.get(url)?.sections.find(section => section.id === id);
+    if (!section?.items.some(({ href }) => target === "article"
+      ? pages.get(pathOf(href))?.doc_type === "article" : href === target)) {
+      throw new Error(`Missing WebMCP list entries: ${url}#${id}`);
+    }
+  }
+  for (const [url, page] of pages) {
+    for (const item of page.items ?? []) {
+      const target = new URL(item.href, new URL(url, baseUrl));
+      if (target.origin === origin && target.pathname.endsWith(".html") && !pages.has(target.pathname)) {
+        throw new Error(`WebMCP list on ${url} links to an uncovered page: ${target.pathname}`);
+      }
+    }
+    if (/^\/(?:archive|tag|page)\//.test(url) || url.endsWith("/glossary/terms/index.html")) {
+      if (!page.items?.length) throw new Error("Empty WebMCP navigation list: " + url);
+    }
+  }
+  console.log(`WebMCP coverage: ${urls.length} public sitemap pages and ${required.length} editorial lists`);
+}
