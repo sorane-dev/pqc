@@ -527,6 +527,7 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
         const entry = faq.entries.get(id);
         if (!entry) throw new Error(`FAQ output has an unknown question: ${id}`);
         question.attrs.push({ name: "data-faq-topic", value: entry.topic });
+        question.attrs.push({ name: "data-faq-answer", value: entry.answer });
         question.attrs.push({ name: "data-faq-keywords", value: entry.keywords.join(" ") });
         const topic = faq.topics.get(entry.topic).title;
         setContent(question, `<p class="faq-topic-label">${html(topic)}</p>${serialize(question)}`);

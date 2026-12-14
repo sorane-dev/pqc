@@ -38,6 +38,15 @@ const recentArticles = await renderNewsEdition(outDir, engine, config.site, feed
 });
 await writeFile(manifestPath, JSON.stringify(webmcp) + "\n");
 await verifyWebMcpCoverage(outDir, config.site.base_url, webmcp);
+const indexPath = join(outDir, "assets/search-index.json");
+const index = JSON.parse(await readFile(indexPath, "utf8"));
+const { indexPublicNavigation } = await engineModule("packages/search/src/index.ts");
+indexPublicNavigation(index, webmcp.pages, config.build.security?.search_snippet_only);
+index.faq_ranker = "pqc-faq-ranker.mjs";
+const searchable = new Set(index.chunks.map(chunk => chunk.url));
+const uncovered = webmcp.pages.filter(page => !searchable.has(page.url));
+if (uncovered.length) throw new Error("WebMCP pages missing from search: " + uncovered.map(page => page.url).join(", "));
+await writeFile(indexPath, JSON.stringify(index) + "\n");
 
 await cp(join(engine, "faq/static/related-search.mjs"), join(root, "dist/assets/faq-related-search.mjs"));
 await cp(join(mark, "assets/sorane-mark.css"), join(root, "dist/assets/sorane-mark.css"));
@@ -70,6 +79,7 @@ emitPwaAssets(outDir, config, [
   ...(await readdir(join(outDir, "topics"))).filter(name => name.endsWith(".html")).map(name => "topics/" + name),
   ...[...terms.values()].map(({ slug }) => slug + ".html"),
   "assets/faq-related-search.mjs",
+  "assets/pqc-faq-ranker.mjs",
   "assets/sorane-mark.css",
   "assets/ai-labels/fully-generated.svg",
   "assets/ai-labels/partially-modified.svg",
