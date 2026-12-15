@@ -22,6 +22,12 @@ sources:
     title: "UPKI 証明書 再発行対象チェッカー"
   - resource: https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html
     title: "JPRS「サーバー証明書のシリアル番号に関するインシデントの発生に伴うサーバー証明書の失効対応に関するお詫びとご対応のお願い」（12月13日）"
+  - resource: https://jprs.jp/pubcert/info/notice/20261214-certificate-reissue_1.html
+    title: "JPRS「サーバー証明書のシリアル番号に関するインシデントの発生に伴うサーバー証明書の失効対応について（第2報）」（12月14日）"
+  - resource: https://jprs.jp/pubcert/info/notice/20261214-certificate-reissue_2.html
+    title: "JPRS「補足資料：ご利用中のサーバー証明書の確認方法」（12月14日）"
+  - resource: https://www.sakura.ad.jp/corporate/information/announcements/2026/12/14/1968226526/
+    title: "さくらインターネット「【重要】「さくらのSSL」JPRS社SSLサーバー証明書の失効に伴う再発行・更新のお願い」（12月14日、15日追記）"
   - resource: https://cabforum.org/working-groups/server/baseline-requirements/requirements/
     title: "CA/Browser Forum「TLS Baseline Requirements」v2.3.2（7.1.2.7、4.9.1.1、6.3.2）"
   - resource: https://wiki.mozilla.org/CA/Responding_To_An_Incident
@@ -122,6 +128,8 @@ openssl s_client -connect ホスト名:443 -servername ホスト名 </dev/null 2
 申請が集中すると接続に失敗することがあるが、時間をおけば処理できるとNIIは案内している。問い合わせ先は、SECOMが0120-39-0756（24時間365日）、JPRSが03-5215-8457（平日9時〜18時）である。
 
 【12月14日追記】NIIは12月14日、ACMEでの更新について、新しい鍵ペアで強制更新するよう案内を改めた。秘密鍵を使い回す設定のままでは、更新しても鍵が変わらず再発行にならないためで、certbot 1.20.0以上では`--force-renewal --no-reuse-key`、acme.shでは`--force --always-force-new-domain-key`を例示している。同日夕方には、支援システムから取得したTSVを読み込んで再発行が必要な証明書を一覧表示する「UPKI 証明書 再発行対象チェッカー」も公開された。
+
+【12月15日追記】JPRSは12月14日に第2報を出し、対象の証明書は12月19日0時から順次失効が始まり、同日中にすべて失効すると説明した。販売代理店のさくらインターネットも同日夜に案内を出し、再発行の期限を12月18日とした。2月18日以降に発行したドメイン認証型はさくら側で再発行し、利用者は新しい証明書をダウンロードしてサーバーに設定する。12月中に有効期限を迎える証明書は再発行できないため、18日までに通常の更新を行う。さくらは15日、組織認証型の扱いも追記した。2月18日以降に発行したもののうち、再発行時に電話認証が要らない証明書は同様にさくら側で再発行する。電話認証が必要なものや、12月中に期限を迎えるものなどは18日までに間に合わない見込みのため、正式な証明書が出るまでの暫定措置として、ドメイン認証型の証明書を無償で提供するとしている。
 
 ## PQCとのつながり
 
