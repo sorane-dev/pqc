@@ -68,6 +68,29 @@ for (const link of views) {
 select?.addEventListener("change", () => navigate(view, select.value));
 window.addEventListener("popstate", render);
 
+
+// Shuffle entries sharing the newest date so same-day articles take turns
+// at the top on each visit. Older entries keep their order.
+function shuffleNewest() {
+  const panel = panels.find((item) => item.dataset.feedPanel === "latest");
+  const list = panel?.querySelector(".feed-list");
+  if (!list) return;
+  const entries = [...list.children];
+  const dateOf = (entry) => entry.querySelector("time")?.dateTime?.slice(0, 10) ?? "";
+  const newest = entries.map(dateOf).sort().at(-1);
+  if (!newest) return;
+  const head = entries.filter((entry) => dateOf(entry) === newest);
+  if (head.length < 2) return;
+  for (let i = head.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [head[i], head[j]] = [head[j], head[i]];
+  }
+  const rest = entries.filter((entry) => dateOf(entry) !== newest);
+  list.replaceChildren(...head, ...rest);
+}
+shuffleNewest();
+
 feed.dataset.feedEnhanced = "";
 if (filter) filter.hidden = false;
 render();
+
