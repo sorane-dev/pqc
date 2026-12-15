@@ -166,12 +166,15 @@
     {
       "title": "暗号資産業界の耐量子ロードマップ",
       "articles": [
+        "taurus-swissquote-pq-mainnet-2026-12-15.html",
         "blockchain-association-2026-12-09.html"
       ]
     },
     {
       "title": "PQC移行の実務計画と緊急対応",
       "articles": [
+        "dongfeng-pqc-production-2026-12-15.html",
+        "bt-ciena-intercity-quantum-safe-2026-12-14.html",
         "aspen-digital-qday-resources-2026-12-14.html"
       ]
     }
