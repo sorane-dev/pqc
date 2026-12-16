@@ -95,6 +95,7 @@
     {
       "title": "公開WebのTLS・証明書移行",
       "articles": [
+        "sectigo-pqcertified-2026-12-16.html",
         "lets-encrypt-api-pq-tls-2026-12-14.html",
         "chrome-pki-2026-12-11.html",
         "cloudflare-2026-12-11.html",
@@ -173,6 +174,8 @@
     {
       "title": "PQC移行の実務計画と緊急対応",
       "articles": [
+        "ibm-quantum-safe-explorer-2026-12-15.html",
+        "ietf-sidrops-pqc-rpki-2026-12-16.html",
         "dongfeng-pqc-production-2026-12-15.html",
         "bt-ciena-intercity-quantum-safe-2026-12-14.html",
         "aspen-digital-qday-resources-2026-12-14.html"
