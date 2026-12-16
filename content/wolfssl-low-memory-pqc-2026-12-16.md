@@ -6,7 +6,7 @@ timestamp: '2026-12-16'
 profile: sorane-okf/0.3
 digitalSourceType: trainedAlgorithmicMedia
 aiDisclosureNote: AIが原典をもとに作成した要約と論評です。
-tags: ["技術解説", operations, implementation]
+tags: [technical-guides, operations, implementation]
 sources:
   - resource: https://www.wolfssl.com/post-quantum-crypto-in-a-few-kilobytes-low-memory-pqc-in-wolfssl/
     title: wolfSSL公式ブログ（2026年12月15日、低メモリPQC）
