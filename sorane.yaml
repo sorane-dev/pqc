@@ -97,3 +97,5 @@ build:
 search:
   webmcp:
     read_page: true
+    datasets: true
+    knowledge_packs: true
