@@ -95,6 +95,7 @@
     {
       "title": "公開WebのTLS・証明書移行",
       "articles": [
+        "digicert-mtc-early-access-2026-12-17.html",
         "sectigo-pqcertified-2026-12-16.html",
         "lets-encrypt-api-pq-tls-2026-12-14.html",
         "chrome-pki-2026-12-11.html",
@@ -110,6 +111,7 @@
     {
       "title": "各国・地域のPQC移行体制とガイド",
       "articles": [
+        "denmark-fsa-quantum-survey-2026-12-17.html",
         "hong-kong-quantum-safe-liaison-2026-12-14.html",
         "south-korea-private-pqc-guide-2026-12-09.html",
         "uae-pqc-migration-2026-12-14.html"
@@ -167,6 +169,9 @@
     {
       "title": "暗号資産業界の耐量子ロードマップ",
       "articles": [
+        "base-pq-working-group-2026-12-17.html",
+        "layerzero-zero-pq-roadmap-2026-12-17.html",
+        "blockstream-calla-2026-12-16.html",
         "taurus-swissquote-pq-mainnet-2026-12-15.html",
         "blockchain-association-2026-12-09.html"
       ]

@@ -657,6 +657,48 @@
       "terms": [
         "migration-roadmap"
       ]
+    },
+    {
+      "id": "ietf-plants-merkle-tree-certs",
+      "tags": [
+        "pki",
+        "tls",
+        "standards"
+      ],
+      "title": "Merkle Tree Certificates（MTC）仕様ドラフト",
+      "publisher": "IETF PLANTS WG",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/history/",
+      "version": "draft-ietf-plants-merkle-tree-certs-09",
+      "kind": "標準ドラフト",
+      "document_date": "2026-12-02",
+      "description": "公開ログと統合したX.509証明書の新形式。2026年12月11日にWGラストコール入り。",
+      "state": "WGラストコール中",
+      "checked_on": "2026-12-18",
+      "terms": [
+        "mtc"
+      ]
+    },
+    {
+      "id": "dk-finanstilsynet-quantum-2026",
+      "tags": [
+        "policy",
+        "finance",
+        "inventory",
+        "eu"
+      ],
+      "title": "金融セクターは量子対応できているか（デンマーク金融監督庁報告書）",
+      "publisher": "Finanstilsynet",
+      "url": "https://www.finanstilsynet.dk/Media/639330294904758162/er-finanssektoren-kvanteklar-endelig-rapport.pdf",
+      "version": "2026年12月版",
+      "kind": "監督当局報告書",
+      "document_date": "2026-12-17",
+      "description": "金融機関21社の調査に基づく耐量子移行の進捗評価。優先システム2029年、全システム2034年の国内目標への対応状況。",
+      "state": "現行",
+      "checked_on": "2026-12-18",
+      "terms": [
+        "migration-roadmap",
+        "cryptographic-inventory"
+      ]
     }
   ]
 }
