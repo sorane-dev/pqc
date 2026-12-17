@@ -128,7 +128,7 @@ WebCrypto Level 2にPQCは含まれず、WICGの非公式提案「Modern Algorit
 | IKEv2 ML-KEM | 進行中（WGドラフト、RFC Editor Queue） | [datatracker](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/history/) |
 | DNSSEC ML-DSA-44 | 提案段階（個人ドラフト、アルゴリズム18） | [datatracker](https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa) |
 | PLANTS/Merkle Tree Certificates | 進行中（WG Last Call） | [PLANTS WG](https://datatracker.ietf.org/wg/plants/about/) |
-| MLS耐量子スイート | 進行中（IESG Evaluation、12月17日テレチャット、DISCUSS残存） | [MLS WG文書一覧](https://datatracker.ietf.org/wg/mls/documents/) |
+| MLS耐量子スイート | 進行中（IESG Evaluation - Defer、テレチャットは2027年1月7日へ延期、DISCUSS残存） | [MLS WG文書一覧](https://datatracker.ietf.org/wg/mls/documents/) |
 
 ### W3C
 
