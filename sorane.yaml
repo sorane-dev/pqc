@@ -5,7 +5,7 @@ site:
   base_url: https://pqc.sorane.dev
   google_analytics_id: G-9NGPSGN9HD
   lang: ja
-  favicon: assets/pqc-icon-192.png
+  favicon: assets/pqc-icon.svg
   organization:
     name: 空音プロジェクト
     type: Organization
