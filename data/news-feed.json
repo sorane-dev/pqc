@@ -95,6 +95,7 @@
     {
       "title": "公開WebのTLS・証明書移行",
       "articles": [
+        "magnolia-mtc-ca-2026-12-17.html",
         "digicert-mtc-early-access-2026-12-17.html",
         "sectigo-pqcertified-2026-12-16.html",
         "lets-encrypt-api-pq-tls-2026-12-14.html",
@@ -111,6 +112,8 @@
     {
       "title": "各国・地域のPQC移行体制とガイド",
       "articles": [
+        "bank-of-canada-pqc-letter-2026-12-17.html",
+        "ireland-ncsc-pqc-roadmap-2026-12-17.html",
         "denmark-fsa-quantum-survey-2026-12-17.html",
         "hong-kong-quantum-safe-liaison-2026-12-14.html",
         "south-korea-private-pqc-guide-2026-12-09.html",
@@ -169,6 +172,7 @@
     {
       "title": "暗号資産業界の耐量子ロードマップ",
       "articles": [
+        "solana-pq-acceleration-2026-12-17.html",
         "base-pq-working-group-2026-12-17.html",
         "layerzero-zero-pq-roadmap-2026-12-17.html",
         "blockstream-calla-2026-12-16.html",
@@ -179,6 +183,7 @@
     {
       "title": "PQC移行の実務計画と緊急対応",
       "articles": [
+        "microsoft-pqc-acceleration-2026-12-18.html",
         "ibm-quantum-safe-explorer-2026-12-15.html",
         "ietf-sidrops-pqc-rpki-2026-12-16.html",
         "dongfeng-pqc-production-2026-12-15.html",

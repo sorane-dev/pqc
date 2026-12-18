@@ -699,6 +699,27 @@
         "migration-roadmap",
         "cryptographic-inventory"
       ]
+    },
+    {
+      "id": "ie-ncsc-pqc-roadmap-2026",
+      "tags": [
+        "policy",
+        "migration",
+        "eu"
+      ],
+      "title": "アイルランド国家PQC移行ロードマップ",
+      "publisher": "アイルランドNCSC",
+      "url": "https://www.ncsc.gov.ie/pdfs/Gov-NCSC-National-Roadmap-PQC-DIGITAL.pdf",
+      "version": "2026年版",
+      "kind": "ロードマップ",
+      "document_date": "2026-12-17",
+      "description": "高リスクシステムは2030年末、残りは可能な範囲で2035年末までに移行完了を目標とするアイルランドの国家ロードマップ。",
+      "state": "現行",
+      "checked_on": "2026-12-19",
+      "terms": [
+        "migration-roadmap",
+        "nis2"
+      ]
     }
   ]
 }
