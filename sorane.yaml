@@ -28,6 +28,8 @@ build:
     icon_512: assets/pqc-icon-512.png
     precache:
       - technical-guides.html
+      - standards-map.html
+      - migration-guide.html
       - faq.html
       - cms-documents.html
       - cms-sources.html

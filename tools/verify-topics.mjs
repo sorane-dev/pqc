@@ -70,6 +70,7 @@ export async function verifyWebMcpCoverage(outDir, baseUrl, manifest) {
     ["/index.html", "news-latest", "article"],
     ["/index.html", "news-stories", "article"],
     ["/index.html", "reference-links-title", "standards-map.html"],
+    ["/index.html", "reference-links-title", "migration-guide.html"],
     ["/technical-guides.html", "guides-list", "portal-tls.html"],
     ["/events.html", "events-list", "article"],
     ["/faq.html", "faq-sources", "data/pqc-faq.json"],

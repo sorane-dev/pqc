@@ -8,6 +8,7 @@ profile: sorane-okf/0.3
 
 - [関連文書](cms-documents.html) — 標準、移行ガイド、国内の調達・運用資料
 - [標準マップ](standards-map.html) — IETF・W3C・FIDO等のPQC対応状況と依存関係
+- [移行ガイド](migration-guide.html) — いま着手すべきTLS 1.3移行、SBOM・CBOM対象選定、整備・閲覧ツール
 - [用語集](glossary/terms/index.html) — 暗号方式や移行に関する用語の定義と原典
 - [FAQ](faq.html) — 自分のシステムで最初に確認すること
 - [情報源](cms-sources.html) — 更新を追う公式サイト
