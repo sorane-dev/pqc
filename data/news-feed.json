@@ -123,6 +123,7 @@
     {
       "title": "暗号研究を受けた移行方針",
       "articles": [
+        "bsi-ecc-384-update-2026-12-18.html",
         "ny-psc-utilities-2026-12-12.html",
         "new-zealand-ncsc-2026-12-04.html",
         "anssi-2026-12-04.html",
@@ -149,6 +150,7 @@
     {
       "title": "Ethereum・Solanaの耐量子署名計画",
       "articles": [
+        "ethereum-hegota-2026-12-17.html",
         "ethereum-2026-12-08.html",
         "solana-2026-12-03.html"
       ]
@@ -172,6 +174,7 @@
     {
       "title": "暗号資産業界の耐量子ロードマップ",
       "articles": [
+        "canton-ml-dsa-activation-2026-12-19.html",
         "solana-pq-acceleration-2026-12-17.html",
         "base-pq-working-group-2026-12-17.html",
         "layerzero-zero-pq-roadmap-2026-12-17.html",
