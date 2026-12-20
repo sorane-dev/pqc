@@ -120,6 +120,41 @@ SSHについても同様に、鍵交換（[SSHのPQC鍵交換](term-ssh-key-exch
 
 ### 目標期限 × リプレース時期による4レーンのトリアージ
 
+```mermaid alt="目標期限とリプレース時期による4レーンのトリアージ手順。システム一覧を棚卸し台帳へ登録し、目標期限前に廃止予定なら①個別改修の対象外（長期保管データと廃止までの高機密通信は別確認）、目標期限前にリプレース予定なら②次期更改のRFP・設計へPQC対応や暗号アジリティを組み込み、保守継続中で改修・更新可能なら③詳細CBOM整備と個別改修の本丸、保守終了・改修不能なら④暫定措置で時間稼ぎしつつ撤去を前倒しする。②と③は3層棚卸しで暗号インベントリ化し、標準待ち領域はStep 3へ引き継ぐ。"
+flowchart TD
+  classDef stop fill:#d9ead3,stroke:#38761d,color:#1e4620
+  classDef rfp fill:#cfe2f3,stroke:#3d85c6,color:#1c3d5a
+  classDef main fill:#fff2cc,stroke:#bf9000,color:#5c4a00
+  classDef legacy fill:#f4cccc,stroke:#cc0000,color:#660000
+  classDef inv fill:#e8f3ed,stroke:#14583f,color:#162a25
+
+  Q0["システム一覧を棚卸し台帳へ登録<br/>(目標期限・データ保持期間・更改予定)"]
+  Q1{"目標期限前に<br/>廃止予定か？"}
+  Q2{"目標期限前に<br/>リプレース予定か？"}
+  Q3{"保守継続中で<br/>改修・更新可能か？"}
+
+  L1["① 個別改修の対象外<br/>※長期保管データ・廃止までの<br/>高機密通信のみ切り分けて確認"]:::stop
+  L2["② 次期更改のRFP・設計へ<br/>PQC対応 / 暗号アジリティを組込<br/>※遅延トリガー・暫定保護を設定"]:::rfp
+  L3["③ 詳細CBOM整備・個別改修の本丸<br/>(ソフト更新か機器/HSM交換か切分け)"]:::main
+  L4["④ 暫定措置で時間稼ぎ＋撤去前倒し<br/>(公開停止・分離・VPN/Tunnel保護)"]:::legacy
+
+  INV["3層棚卸しで暗号インベントリ化<br/>①静的スキャン＋②実測＋③ベンダー回答"]:::inv
+  S3["標準待ち領域はStep 3へ<br/>(回避策・更改時乗り換え・再開監視)"]:::rfp
+
+  Q0 --> Q1
+  Q1 -->|はい| L1
+  Q1 -->|いいえ| Q2
+  Q2 -->|はい| L2
+  Q2 -->|いいえ| Q3
+  Q3 -->|はい| L3
+  Q3 -->|いいえ| L4
+  L2 --> INV
+  L3 --> INV
+  INV --> S3
+```
+
+図の色は対応レーンを表します。緑が対象外（切り分け確認のみ）、青が更改・追跡に載せる領域、黄が個別改修の本丸、赤が暫定措置と撤去前倒しの対象です。各レーンの条件と注意点は次の表で整理します。
+
 | トリアージ区分 | 該当するシステム | 基本方針 | 見落としやすい注意点 |
 | --- | --- | --- | --- |
 | **① 期限前に廃止予定** | 目標期限より前に廃棄が確定しているシステム | **個別改修の対象外**とする | 廃棄後も**長期保管する暗号化データ・バックアップ**や、廃止までの**高機密通信（HNDL）**は切り離して評価する |
@@ -184,13 +219,15 @@ flowchart LR
 | 発見の入口 | [GitHub AI Scan](https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/) | 開発基盤 | リポジトリ内の「弱い暗号」と「古典暗号」を指摘。完全な棚卸しではなく優先付けの出発点（[解説記事](github-ai-scan-crypto-alerts-2026-12-18.md)） |
 | 発見・統合 | [IBM Quantum Safe Explorer](https://www.ibm.com/think/news/ibm-quantum-safe-security-software-update-cryptographic-defenses) | 商用 | ソースコード走査に加え、アプリの通信インターフェース特定や暗号ポリシー違反検出に対応（[解説記事](ibm-quantum-safe-explorer-2026-12-15.md)） |
 | 実測・観測 | [OpenSSL 3.5+ `s_client`](https://docs.openssl.org/3.5/man1/openssl-s_client/)、BoringSSL `bssl`、Cloudflareログ | CLI・基盤ログ | 実際の接続で交渉された鍵交換グループ（`X25519MLKEM768`等）や証明書署名、`OriginTLSKeyExchangeGroup`を観測記録として取得（[実測記事](portal-tls.md)） |
-| 閲覧・台帳運用 | [`ibisOffice`](https://github.com/ibisjp/ibis-office)（ver.0.8.11〜） | OSS・デスクトップ/Web | 株式会社アイビスによるRust/GPUI製オフィススイート（AGPL-3.0と商用ライセンスのデュアルライセンス）。CycloneDXのSBOM・CBOMやOSV-ScannerのJSONを脆弱性・資産確認用の表として開き、**担当・期限・判断を残したまま更新できる**（[2026年12月11日発表](https://prtimes.jp/main/html/rd/p/000000101.000015594.html)） |
+| 閲覧・台帳運用 | [`ibisOffice`](https://github.com/ibisjp/ibis-office)（ver.0.8.11〜） | OSS・デスクトップ/Web | 株式会社アイビスによるRust/GPUI製オフィススイート。`AGPL-3.0-only` で無償公開（製品・サービス組込み等でAGPL義務を負えない場合の商用ライセンスは条件・価格とも個別問い合わせ。[COMMERCIAL-LICENSE.md](https://github.com/ibisjp/ibis-office/blob/main/COMMERCIAL-LICENSE.md)）。CycloneDXのSBOM・CBOMやOSV-ScannerのJSONを脆弱性・資産確認用の表として開き、**担当・期限・判断を残したまま更新できる**（[2026年12月11日発表](https://prtimes.jp/main/html/rd/p/000000101.000015594.html)） |
 
-### 閲覧・台帳運用に`ibisOffice`を使う意味
+### 閲覧・台帳運用に`ibisOffice`を使う意味とライセンス確認
 
 開発チームやCIが出力したCycloneDX JSONをそのまま会議・監査・ベンダー調整に持ち込むと、非エンジニアが内容を確認しづらく、表計算ソフトへ手作業で転記すると「再スキャンのたびに過去の判断メモが上書きされて消える」問題が起きます。
 
-[`ibisOffice`](https://github.com/ibisjp/ibis-office)（0.8.11以降）は、CycloneDXのSBOM・CBOMやOSV-ScannerのJSONを表として開き、担当・期限・判断を残したまま更新できる点が実務にかみ合います。Windows・macOS・Linuxのデスクトップ版に加えてWebGPU対応ブラウザ版もあり、ローカルファイルを開いた場合の内容は外部サーバーへ送信されない仕様と案内されています。社内の未公開CBOMを扱う場合は、デスクトップ版やブラウザ版の運用ポリシーとライセンス条件（AGPL-3.0 / 商用）を確認したうえで導入します。
+[`ibisOffice`](https://github.com/ibisjp/ibis-office)（0.8.11以降）は、CycloneDXのSBOM・CBOMやOSV-ScannerのJSONを表として開き、担当・期限・判断を残したまま更新できる点が実務にかみ合います。Windows・macOS・Linuxのデスクトップ版に加えてWebGPU対応ブラウザ版もあり、ローカルファイルを開いた場合の内容は外部サーバーへ送信されない仕様と案内されています。
+
+評価・利用にあたっては、まずライセンス条件を認識しておく必要があります。`ibisOffice`はGitHub上で**AGPL-3.0-only**として無償公開されており、手元での閲覧・評価はOSSとして利用できます。一方で、改変した版の配布やネットワーク越しに利用者へサービス提供する場合は、そのソースコード全体をAGPL-3.0で公開する義務が生じます（[COMMERCIAL-LICENSE.md](https://github.com/ibisjp/ibis-office/blob/main/COMMERCIAL-LICENSE.md)）。製品・サービスへの組み込みなどAGPL-3.0の条件を満たせない用途向けの商用ライセンスは、一般向けの定額販売ではなく条件・価格とも個別問い合わせと案内されているため、デスクトップ版での利用かWebシステムへの組込みかを含め、自組織のOSS利用・情報管理ポリシーと照らし合わせて評価・利用します。
 
 ## Step 3：見通しが立たない領域の扱いと追跡
 
@@ -222,5 +259,6 @@ flowchart LR
 
 ## 更新履歴
 
+- 2026年12月20日：Step 2に目標期限×リプレース時期の4レーンと3層棚卸しへの分岐を俯瞰するMermaid図を追加。`ibisOffice`のライセンス記載を一次資料（`COMMERCIAL-LICENSE.md`）に基づき、AGPL-3.0-onlyでの評価・利用条件と商用ライセンスの位置づけを明確化。
 - 2026年12月19日：リプレース時期を軸にした4レーンのトリアージと4つの判断観点を追加し、見通しが立たない領域（XML/SAML、公開Web証明書/MTC、FIDO・身分証、PDF/C2PA）の回避策・再開トリガー表を新設。ツール一覧表から特定サイト固有のジェネレーター表記を整理。
 - 2026年12月19日：初版公開。各国ガイダンスの比較、TLS 1.3移行におけるCDN活用と注意点、SBOM・CBOMの対象選定、ibisOfficeを含む整備・閲覧ツールを整理。
