@@ -17,9 +17,9 @@ concurrency:
 
 env:
   SORANE_SITES_REPO: .deps/sites
-  SORANE_SITES_COMMIT: c1fc8f3eea06431e1a9d9ea2991ce7712c63a6d9
+  SORANE_SITES_COMMIT: e9c5a29e042c1d15edfff399d1cace14d1442732
   SORANE_MARK_REPO: .deps/mark
-  SORANE_MARK_COMMIT: 70c18d3d876068a558a2f2e049489dd80d44622f
+  SORANE_MARK_COMMIT: 7b83fd72f8569a61890ce57eb4a48a1076718b33
   WRANGLER_SEND_METRICS: "false"
 
 jobs:
@@ -64,7 +64,7 @@ jobs:
         run: |
           rustup toolchain install 1.96.0 --profile minimal
           cargo +1.96.0 build --locked --manifest-path "$SORANE_MARK_REPO/Cargo.toml" \
-            --no-default-features --features diagrams,specifications --bin sorane-render
+            --no-default-features --features standard-fences --bin sorane-render
           echo "SORANE_MARKUP_BIN=$CARGO_TARGET_DIR/debug/sorane-render" >> "$GITHUB_ENV"
 
       - name: Build and validate the site
