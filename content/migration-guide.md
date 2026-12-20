@@ -2,7 +2,7 @@
 type: reference
 title: 移行ガイド
 profile: sorane-okf/0.3
-description: 各国ガイダンスの共通手順、TLS 1.3（CDN活用と注意点）、リプレース時期を軸にしたトリアージ、ibisOffice等の整備・閲覧ツール、標準化待ち領域の扱いと追跡ポイントをまとめます。
+description: 各国ガイダンスの共通手順、TLS 1.3（CDN活用と注意点）、リプレース時期を軸にしたトリアージ、ibisOffice等の整備・閲覧ツール、待つ領域とOIDC/JOSE・CBOR/COSE・PDF等へ乗り換える領域の移行パスをまとめます。
 excludeFromList: true
 ---
 
@@ -53,9 +53,9 @@ flowchart LR
   - 目標期限と各システムの廃止・リプレース予定時期を突き合わせ、個別改修の対象を絞り込む。
   - 静的スキャン（コード・コンテナ）、実行時観測（TLSハンドシェイク・証明書）、ベンダー回答を組み合わせて[暗号インベントリ](term-cryptographic-inventory.md)を作る。
   - [CBOM](term-cbom.md)のJSONを生成するだけでなく、担当・期限・判断を保持したまま更新できる閲覧・台帳運用を決める。
-- **Step 3（見通しが立たない領域の扱いと追跡）**:
-  - 公開Web向け[ML-DSA](term-ml-dsa.md)証明書・[MTC](term-mtc.md)は提供条件とブラウザ信頼チェーンの確定を待って切り替える。
-  - XML署名/暗号化（SAML・OOXML/ODF等）、WebAuthn/FIDO・身分証系、長期文書署名など標準化待ちの領域は、独自拡張を避けつつ暫定緩和策・リプレース時の規格乗り換え・再開トリガーの監視をセットで管理する（仕様の最新状態は[標準マップ](standards-map.md)で追跡）。
+- **Step 3（待つ領域と乗り換える領域）**:
+  - PDF署名（PAdES）や公開WebのTLS証明書（[MTC](term-mtc.md) / [ML-DSA](term-ml-dsa.md)）、WebAuthn/FIDO、C2PAは基盤の標準化が進んでいるため、更新自動化や再登録運用を整えながら標準・SDKの対応を待つ。
+  - SAML・XML署名/暗号化・OOXML/ODF署名など担い手不在のXML系は標準を待ち続けず、リプレースに合わせてOIDC/JOSE、CBOR/COSE、CMS/PDF、SD-JWT VC / ISO mdocなど別規格へ段階的に乗り換える（仕様の最新状態は[標準マップ](standards-map.md)で追跡）。
 
 ## 各国ガイダンスの共通点と期限の読み方
 
@@ -229,20 +229,53 @@ flowchart LR
 
 評価・利用にあたっては、まずライセンス条件を認識しておく必要があります。`ibisOffice`はGitHub上で**AGPL-3.0-only**として無償公開されており、手元での閲覧・評価はOSSとして利用できます。一方で、改変した版の配布やネットワーク越しに利用者へサービス提供する場合は、そのソースコード全体をAGPL-3.0で公開する義務が生じます（[COMMERCIAL-LICENSE.md](https://github.com/ibisjp/ibis-office/blob/main/COMMERCIAL-LICENSE.md)）。製品・サービスへの組み込みなどAGPL-3.0の条件を満たせない用途向けの商用ライセンスは、一般向けの定額販売ではなく条件・価格とも個別問い合わせと案内されているため、デスクトップ版での利用かWebシステムへの組込みかを含め、自組織のOSS利用・情報管理ポリシーと照らし合わせて評価・利用します。
 
-## Step 3：見通しが立たない領域の扱いと追跡
+## Step 3：待つ領域と乗り換える領域 — 形式別の具体的な移行パス
 
-通信の鍵交換と棚卸しの次に問題になるのは、**標準化や移行手順がまだ確定しておらず、現時点では自組織で移行先を決めきれない領域**です。これらの領域は、無理に独自方式を先取りせず、台帳上で「標準待ち（ブロック）」として隔離したうえで、**①当面の回避・緩和策、②リプレース時の規格乗り換え余地、③再検討を始める追跡トリガー**の3点をセットで管理します。
+通信の鍵交換と棚卸しの次に迷いやすいのが、「今の形式のまま待ってよいのか、それとも別の規格へ乗り換えるべきなのか」という判断です。結論から言うと、**基盤の標準化が動いている領域**は形式を捨てずに下準備しながら待てますが、**W3C XML Security WG解散で担い手不在のXML系**は標準化を待ち続けるより、リプレースに合わせて別規格へ段階的に乗り換える方が現実的です。
 
-[標準マップ](standards-map.md)で整理した主要ボトルネックを、現場の運用方針へ落とすと次のようになります。
+```mermaid alt="待ってよい領域と乗り換えを検討すべき領域の移行パス一覧図。待ってよい領域はPDF署名（PAdES）、公開Web TLS証明書、WebAuthn・FIDO、C2PA来歴。乗り換えを検討すべきXML系は、SAML 2.0からOIDC・JOSEへ、XML署名・電文からJWS・SD-JWTやCBOR・COSE、CMSへ、Word・Excel・ODF署名からPDF化してPAdES署名へ、属性証明・デジタル身分証はSD-JWT VCやISO mdocへ段階的に移る。"
+flowchart LR
+  classDef wait fill:#fff2cc,stroke:#bf9000,color:#5c4a00
+  classDef blocked fill:#f4cccc,stroke:#cc0000,color:#660000
+  classDef target fill:#d9ead3,stroke:#38761d,color:#1e4620
 
-| 領域 | 見通しが立たない理由 | いま現場でとる方針（回避・暫定策） | 追跡すべきシグナル（再開トリガー） |
-| --- | --- | --- | --- |
-| **XML署名・暗号化系**<br/>（SAML、OOXML/ODF署名、XAdES、EPUB、WS-Security） | W3C XML Security WGが解散済みで担い手不在。URIは個人ドラフト止まりで独自採用すると相互運用が壊れる。特に**XML EncryptionはKEMの載せ方が未設計のままHNDLリスクが残る** | 台帳で「標準待ち（ブロック）」と明示し、**独自URIに手を出さない**。SAML暗号化アサーション等は**伝送路（TLS 1.3 PQC）側でHNDLを緩和**する。**リプレース時はSAML→OIDC/JOSE系、XML署名→CMS/PDF系など別規格への乗り換え余地**を検討する | W3C（strategy issue #484）またはIETFでの担当WG割当、URI仕様の標準トラック入り |
-| **公開WebのPQC証明書**<br/>（TLS ML-DSA / 複合 / MTC） | 証明書サイズ問題と複合署名の是非が議論中。CA/Browser Forumで従来型X.509へのML-DSA許可は棚上げされ、PLANTS WGの[MTC](term-mtc.md)が本命 | 鍵交換（TLS 1.3）を先行し、**ACME等による証明書更新の自動化と短命化**で差し替え体制を整えておく | PLANTS WG（MTC）のIESG承認、主要ブラウザとCAの提供開始（[AWS進捗記事](aws-pqc-migration-2026-12-17.md)等） |
-| **WebAuthn / FIDO・身分証系**<br/>（SD-JWT VC / HAIP / EUDI / ISO mdoc） | CTAP本体と同一認証器での共存手順が未解決。身分証系は形式がPQC可能でもHAIP/EUDIプロファイルがES256必須で古典固定、ISO mdocはPQC暗号スイート未定義 | 認証器・プロファイルの独自拡張は避け、**再登録・複数認証器・アカウント回復など差し替え運用**を設計しておく（[FIDO記事](fido-crypto-agility-2026-12-16.md)） | CTAP次版・WebAuthn移行手順、HAIP/EUDI次版でのPQC採用、ISO/IEC 18013-5改訂 |
-| **長期文書署名・コンテンツ来歴**<br/>（PDF/PAdES、C2PA） | PDFはCMS経由で理論上可能だが形式化待ち。C2PAは仕様先行で参照SDK・信頼リストが未追随。タイムスタンプ（TSA）依存も残る | 既存の長期検証文書は**アーカイブタイムスタンプ更新運用と鍵管理を棚卸し**し、SDK・検証ツールの対応状況を定期確認する | PDF Association/ISOの形式化、`c2pa-rs`等SDK・信頼リストのML-DSA対応、TSAのPQC対応 |
+  subgraph keep["待ってよい領域（下準備＋監視）"]
+    PDF["PDF署名 (PAdES)<br/>基盤CMSはPQC完了 → 仕様待ち"]:::wait
+    WEB["公開Web TLS証明書<br/>ACME自動化 → MTC / ML-DSA待ち"]:::wait
+    FIDO["WebAuthn / FIDO<br/>再登録運用整備 → CTAP次版待ち"]:::wait
+    C2PA["C2PA来歴<br/>仕様先行 → SDK・信頼リスト待ち"]:::wait
+  end
 
-特にXML系のように担い手不在の領域では、「標準が出るのを待ってから改修する」だけでなく、**Step 2のリプレース時期のトリアージと結び付けて、次期更改でOIDC/JOSE系やCMS/PDF系など標準化が進んでいる別規格へ乗り換えられないか**を検討対象に含めておくと、手詰まりを避けられます。どの領域でも共通する土台は、方式や設定を後から差し替えられる[暗号アジリティ](term-crypto-agility.md)の確保です。
+  subgraph migrate["乗り換えを検討すべき領域（XML系）"]
+    SAML["SAML 2.0"]:::blocked --> OIDC["OIDC / JOSE<br/>(RFC 9964完了)"]:::target
+    XML["XML署名・電文<br/>(XMLDSIG / XAdES等)"]:::blocked --> JCOSE["JWS / SD-JWT または<br/>CBOR / COSE (RFC 9964完了)"]:::target
+    XML --> CMS["CMS署名コンテナ<br/>(RFC 9882等完了)"]:::target
+    OOXML["Word / Excel / ODF署名"]:::blocked --> PDFOUT["確定版をPDF化して<br/>PAdES署名へ寄せる"]:::target
+    IDXML["属性証明・デジタル身分証"]:::blocked --> IDNEW["SD-JWT VC / ISO mdoc<br/>(器を移しつつプロファイル待ち)"]:::wait
+  end
+```
+
+図の色は基本方針を表します。黄が「今の器を維持しつつ下準備して待つ（または器を移しつつプロファイル待ち）」、赤が「標準化の担い手が不在で詰まっている出発点」、緑が「PQC標準化が完了・進行している移行先」です。
+
+### 形式・用途別の移行パス早見表
+
+何をどうしてよいか分からないときは、まず自社で使っている仕組みを次の表に当てはめ、「今日からやること」の順に手を動かします。
+
+| いま使っている仕組み | 基本判定 | 具体的な移行先 | 今日からやること（手順） | 確認・再開トリガー |
+| --- | --- | --- | --- | --- |
+| **PDF署名（PAdES）** | **待ってよい（下準備のみ）** | PDF / PAdESのまま（基盤のCMSはRFC 9882・9936・9814・10082でPQC標準化済み） | 形式を乗り換える必要はありません。既存の長期検証文書（PAdES-LTA等）のタイムスタンプ期限、再付与手順、署名鍵と検証ツールの版を棚卸ししておきます | PDF Association / ISOでのSubFilter・検証規則の形式化、RFC 3161 TSAのPQC対応 |
+| **Word / Excel / LibreOfficeの文書署名（OOXML / ODF署名）** | **運用を切り替える** | **確定版をPDF化してPAdES（CMS）で署名**、またはファイル全体を**CMS / COSEの外部署名**で包む | 編集用ファイル（`.docx` / `.xlsx` / `.odt`）へ直接XML署名を付ける新規業務を増やしません。承認・保管用はPDF変換後に署名する運用へ寄せます | W3C / IETFのXML URI担い手確定（PDF・CMS運用へ寄せれば待たずに済みます） |
+| **SAML 2.0（企業SSO・外部認証連携）** | **リプレース時に乗り換える** | **OpenID Connect（OIDC / OAuth 2.0 + JOSE）**（JOSEのML-DSA署名はRFC 9964完了、KEM・複合もWG進行中） | ①新規SaaS・システム連携は原則OIDCを選びます。②既存SAMLはIdP / SP更改時にOIDC化を要件化します。③移行までの間は通信路をTLS 1.3 PQCで保護します。④OIDC側でも**JWKSに未知の鍵が混ざっても落ちないRPライブラリか**を確認しておきます（[2026年PQC議論の地図](pqc-discussion-map-2026-12-17.md)） | JOSE KEM / 複合ドラフトのRFC化、利用IdP・SPのPQC対応リリース |
+| **XML署名・暗号化（XMLDSIG / XMLENC / XAdES / WS-Security等のAPI・申請電文）** | **リプレース時に乗り換える** | Web・JSON系なら**JWS / SD-JWT（JOSE）**、サイズ効率・バイナリ・組み込み重視なら**CBOR / COSE**（ともにML-DSA署名はRFC 9964完了）、ファイル・公文書・メール系なら**CMS**（RFC 9882等完了） | ①独自XMLアルゴリズムURIに手を出さない。②次期更改のIF設計からXMLDSIG / XMLENCを外す方針を決めます。③特にXML EncryptionはKEMの載せ方が未設計のままHNDLリスクがあるため、現行電文はTLS 1.3 PQCやPQC対応VPNで伝送路を保護します | W3C（strategy issue #484）やIETFでの担い手割当（別規格への更改を基本線にします） |
+| **デジタル身分証・属性証明（XML系や独自証明書）** | **器を移しつつプロファイル待ち** | **SD-JWT VC（JOSE）** または **CBOR / COSEベースのISO mdoc（ISO/IEC 18013-5）** | XMLの担い手不在から脱却し、JOSE / COSE基盤の新しい器へ寄せます。ただし下述の「プロファイル・スイート制約」を踏まえ、後から暗号スイートを差し替えられる構成で導入します | HAIP / EUDI次版でのPQCプロファイル採用、ISO/IEC 18013-5へのPQCスイート追加 |
+| **公開WebのTLS証明書（RSA / ECDSA）** | **待ってよい（自動化が先）** | **[MTC](term-mtc.md)** または ML-DSA証明書（2027年以降段階展開） | Step 1のTLS 1.3鍵交換を先行し、ACME等による証明書更新の自動化と短命化で差し替え耐性を整えます | PLANTS WG（MTC）のIESG承認、主要ブラウザとCAの提供開始（[AWS進捗記事](aws-pqc-migration-2026-12-17.md)等） |
+| **WebAuthn / FIDO（パスキー・認証器）** | **待ってよい（運用設計が先）** | ML-DSA対応の次期CTAP / WebAuthn | 独自拡張を避け、複数パスキー登録・再登録・アカウント回復手順など「後から鍵を差し替える運用」を先に設計します（[FIDO記事](fido-crypto-agility-2026-12-16.md)） | CTAP次版・WebAuthnにおける古典／PQC共存移行手順の確定 |
+| **コンテンツ来歴（C2PA）** | **SDK・信頼リスト待ち** | C2PA 2.5のML-DSA対応SDK・信頼リスト | C2PA 2.5仕様はML-DSAを許容済みですが参照SDK（`c2pa-rs`）や信頼リスト・TSAが未追随のため、検証・署名基盤の更新計画を押さえておきます | `c2pa-rs`等参照SDK・信頼リストのML-DSA対応、TSAのPQC対応 |
+
+### 移行先を選ぶときの2つの補足
+
+- **JOSE（JSON）とCBOR / COSE（バイナリ）の使い分け**: どちらもRFC 9964でML-DSA署名の識別子が確定しており、XML署名・電文からの有力な乗り換え先です。Web APIやSaaS連携・既存のJSON基盤と馴染ませやすいなら **JWS / SD-JWT（JOSE）** を選びます。一方、PQC署名は従来署名よりサイズが大きいため、JSON / Base64符号化による膨張を抑えたいIoT・組み込み・電子チケット・大規模電文では、バイナリ形式の **CBOR / COSE** が有力な選択肢になります。
+- **SD-JWT VCとISO mdocの現在地の違い**: どちらもXML系や独自形式から移る先の本流ですが、現時点の制約は異なります（[標準マップ](standards-map.md)）。**SD-JWT VC** はJOSE継承で形式上すでにML-DSA署名が可能ですが、実配備を決めるHAIPとEUDIのプロファイルがES256必須で古典に固定されています。**ISO mdoc（ISO/IEC 18013-5）** はCBOR / COSEベースですが、規格本文にPQC暗号スイートが未定義です。どちらも「今は器を移してエコシステムに合わせ、暗号スイートを後から差し替えられる[暗号アジリティ](term-crypto-agility.md)を残す」前提で進めます。
 
 ## 次に確認するページ
 
@@ -259,6 +292,7 @@ flowchart LR
 
 ## 更新履歴
 
+- 2026年12月20日：Step 3を「待つ領域（PDF/PAdES、公開Web証明書、FIDO、C2PA）」と「別規格へ乗り換える領域（XML系 → OIDC/JOSE、CBOR/COSE、CMS/PDF、SD-JWT VC / ISO mdoc）」の2分類で再構成し、移行パス一覧Mermaid図・形式別早見表・JOSE/COSEおよびSD-JWT VC/mdocの補足解説を追加。
 - 2026年12月20日：Step 2に目標期限×リプレース時期の4レーンと3層棚卸しへの分岐を俯瞰するMermaid図を追加。`ibisOffice`のライセンス記載を一次資料（`COMMERCIAL-LICENSE.md`）に基づき、AGPL-3.0-onlyでの評価・利用条件と商用ライセンスの位置づけを明確化。
 - 2026年12月19日：リプレース時期を軸にした4レーンのトリアージと4つの判断観点を追加し、見通しが立たない領域（XML/SAML、公開Web証明書/MTC、FIDO・身分証、PDF/C2PA）の回避策・再開トリガー表を新設。ツール一覧表から特定サイト固有のジェネレーター表記を整理。
 - 2026年12月19日：初版公開。各国ガイダンスの比較、TLS 1.3移行におけるCDN活用と注意点、SBOM・CBOMの対象選定、ibisOfficeを含む整備・閲覧ツールを整理。
