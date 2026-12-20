@@ -6,11 +6,13 @@ if (navigator.clipboard?.writeText) {
     if (!code) continue;
 
     const command = block.classList.contains("command-block");
+    const caption = block.querySelector("figcaption")?.textContent ?? "";
+    const template = !command && /雛形|テンプレート/.test(caption);
     const controls = document.createElement("div");
     controls.className = "block-copy-controls";
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = command ? "コマンドをコピー" : "プロンプトをコピー";
+    button.textContent = command ? "コマンドをコピー" : template ? "雛形をコピー" : "プロンプトをコピー";
     const status = document.createElement("span");
     status.setAttribute("role", "status");
     controls.append(button, status);

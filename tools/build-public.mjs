@@ -48,8 +48,6 @@ const uncovered = webmcp.pages.filter(page => !searchable.has(page.url));
 if (uncovered.length) throw new Error("WebMCP pages missing from search: " + uncovered.map(page => page.url).join(", "));
 await writeFile(indexPath, JSON.stringify(index) + "\n");
 
-await cp(join(engine, "faq/static/related-search.mjs"), join(root, "dist/assets/faq-related-search.mjs"));
-await cp(join(mark, "assets/sorane-mark.css"), join(root, "dist/assets/sorane-mark.css"));
 await writeFile(new URL("../dist/data/pqc-faq.json", import.meta.url), JSON.stringify(faq.data, null, 2) + "\n");
 
 // The engine's default template lives in the separate soraneSites checkout.

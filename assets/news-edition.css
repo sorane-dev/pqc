@@ -203,7 +203,14 @@ a:hover { text-decoration-thickness: 2px; }
 .command-block > pre { margin: 0; padding: 0.9rem; overflow-x: auto; border-radius: 0 0 5px 5px; background: #172b25; color: #ecf6f0; font: 0.875rem/1.65 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: normal; white-space: pre; }
 .command-block > pre:focus-visible { outline-color: #a4e2c2; outline-offset: -3px; }
 .command-block > pre > code { padding: 0; background: transparent; color: inherit; font: inherit; }
-.article-body .sorane-spec { overflow-wrap: anywhere; }
+.article-body .prompt-preview pre { max-height: 28rem; overflow: auto; }
+.article-body .sorane-spec { width: 100%; margin: 1rem 0 1.4rem; border-collapse: collapse; overflow-wrap: anywhere; font-size: 0.92rem; }
+.article-body .sorane-spec caption { margin-bottom: 0.45rem; color: var(--text); font-weight: 700; text-align: left; }
+.article-body .sorane-spec :is(th, td) { padding: 0.5rem 0.65rem; border: 1px solid var(--border); vertical-align: top; }
+.article-body .sorane-spec thead th { background: var(--wash); font-weight: 700; text-align: left; }
+.article-body blockquote { margin: 1.15rem 0; padding: 0.78rem 1rem; border: 1px solid var(--border); border-inline-start: 4px solid var(--link); border-radius: 6px; background: var(--wash); }
+.article-body blockquote > :first-child { margin-top: 0; }
+.article-body blockquote > :last-child { margin-bottom: 0; }
 .article-sources { margin-top: 2rem; padding: 0.8rem 1rem; border: 1px solid var(--border); background: var(--surface); }
 .article-sources h2 { margin: 0; font-size: 1rem; }
 .article-sources ul { margin: 0.45rem 0 0; padding-left: 1.2rem; }

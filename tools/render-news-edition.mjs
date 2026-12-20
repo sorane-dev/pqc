@@ -477,8 +477,11 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
     if (path === "faq.html") script = "faq-search.mjs";
     else if (path === "index.html" && news.length) script = "news-feed.mjs";
     else if (commands.length || find(body, byClass("prompt-preview"))) script = "article-copy.mjs";
-    const markStyles = guide ? `<link rel="stylesheet" href="${prefix}assets/sorane-mark.css">` : "";
-    setContent(head, serialize(head) + `${markStyles}<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
+    const headHtml = serialize(head);
+    const markStyles = guide && !headHtml.includes("assets/sorane-mark.css")
+      ? `<link rel="stylesheet" href="${prefix}assets/sorane-mark.css">`
+      : "";
+    setContent(head, headHtml + `${markStyles}<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
     setContent(header, siteHeader(prefix, active, path, site));
     const footerMetadata = find(footer, byClass("site-footer-meta"));
     const footerInfo = find(footer, byClass("site-footer-info"));
