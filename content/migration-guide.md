@@ -279,6 +279,7 @@ flowchart LR
 
 ## 次に確認するページ
 
+- そのまま使える雛形と実例記入（PR証跡付き）：[PQC移行計画の雛形と記入例（PQC移行メモ・soraneSites・soraneDocs・soraneSend・moji）](pqc-migration-plan-template.md)
 - 仕様・標準化の最新状態と依存関係：[標準マップ](standards-map.md)
 - 個別の疑問への回答：[FAQ](faq.html)
 - 一次資料・ガイドライン索引：[関連文書](cms-documents.html)
@@ -292,6 +293,7 @@ flowchart LR
 
 ## 更新履歴
 
+- 2026年12月20日：[PQC移行計画の雛形と記入例](pqc-migration-plan-template.md)への導線を追加。
 - 2026年12月20日：Step 3を「待つ領域（PDF/PAdES、公開Web証明書、FIDO、C2PA）」と「別規格へ乗り換える領域（XML系 → OIDC/JOSE、CBOR/COSE、CMS/PDF、SD-JWT VC / ISO mdoc）」の2分類で再構成し、移行パス一覧Mermaid図・形式別早見表・JOSE/COSEおよびSD-JWT VC/mdocの補足解説を追加。
 - 2026年12月20日：Step 2に目標期限×リプレース時期の4レーンと3層棚卸しへの分岐を俯瞰するMermaid図を追加。`ibisOffice`のライセンス記載を一次資料（`COMMERCIAL-LICENSE.md`）に基づき、AGPL-3.0-onlyでの評価・利用条件と商用ライセンスの位置づけを明確化。
 - 2026年12月19日：リプレース時期を軸にした4レーンのトリアージと4つの判断観点を追加し、見通しが立たない領域（XML/SAML、公開Web証明書/MTC、FIDO・身分証、PDF/C2PA）の回避策・再開トリガー表を新設。ツール一覧表から特定サイト固有のジェネレーター表記を整理。
