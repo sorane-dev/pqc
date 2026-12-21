@@ -720,6 +720,28 @@
         "migration-roadmap",
         "nis2"
       ]
+    },
+    {
+      "id": "norway-nsm-pqc-roadmap-2026",
+      "tags": [
+        "policy",
+        "migration",
+        "inventory"
+      ],
+      "title": "ノルウェー国家耐量子暗号移行ロードマップ",
+      "publisher": "Nasjonal sikkerhetsmyndighet (NSM)",
+      "url": "https://nsm.no/regelverk-og-hjelp/rad-og-anbefalinger/overgang-til-kvantesikker-kryptografi-nasjonalt-veikart",
+      "version": "2026年12月15日公表",
+      "kind": "移行ガイド",
+      "document_date": "2026-12-15",
+      "description": "安全保障法・デジタル安全保障法の対象組織向けに、2028年までの棚卸しと戦略、2031年までの高リスクシステム移行、2035年までの移行完了と暗号アジリティ確保の期限を示す国家ロードマップ。",
+      "state": "現行",
+      "checked_on": "2026-12-22",
+      "terms": [
+        "migration-roadmap",
+        "cryptographic-inventory",
+        "crypto-agility"
+      ]
     }
   ]
 }
