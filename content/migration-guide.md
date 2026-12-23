@@ -2,7 +2,7 @@
 type: reference
 title: 移行ガイド
 profile: sorane-okf/0.3
-description: 暗号移行計画の前提条件、Most Valuable CBOM整備前の原課向け簡易チェックシート（TLS 1.3移行時期・SSH鍵P-384移行・重要な情報システム該当性・モスカの不等式・HSM/配布トークン/XML等の困難性）、難易度×4レーンのトリアージ、ibisOffice等の整備・閲覧ツール、待つ領域と乗り換える領域の移行パスをまとめます。
+description: 暗号移行計画の前提条件、Most Valuable CBOM整備前の原課向け簡易チェックシート（TLS 1.3移行時期・SSH鍵P-384移行・重要な情報システム該当性・モスカの不等式・HSM/配布トークン/XML等の困難性）、難易度×4レーンのトリアージ、整備・閲覧ツール、待つ領域と乗り換える領域の移行パスをまとめます。
 excludeFromList: true
 ---
 
@@ -177,7 +177,7 @@ flowchart LR
 - （ここに「不明」と付けた項目、確認依頼先、期限を列挙する）
 ```
 
-複数システムを統括部門・情シスが集計して、Excel・スプレッドシートや[`ibisOffice`](https://github.com/ibisjp/ibis-office)で一覧化する場合は、次のCSV形式（記入例3件付き）を利用できます。
+複数システムを統括部門・情シスが集計して、Excel・スプレッドシート等の表計算ソフトで一覧化する場合は、次のCSV形式（記入例3件付き）を利用できます。
 
 ```prompt title="複数システム一括集計用テンプレート（CSV・記入例付き）"
 system_id,system_name,department,lifecycle_type,retire_or_replace,eosl_status,critical_system,public_exposure,has_web,tls13_target,has_ssh,ssh_p384_target,secret_years_X,migration_years_Y,horizon_years_Z,mosca_exceeded,has_hsm_kms,has_tokens_ic,has_xml_saml,has_external_peer,has_long_sig,unknown_count,urgency,difficulty,triage_lane,mvcbom_target,notes
@@ -364,7 +364,7 @@ Step 0の簡易チェックシートと4レーンのトリアージで③（本�
 
 CBOM整備でつまずきやすいのは、「スキャンしてJSONを作れても、開発・情シス・監査の間で読んで更新を回しにくい」という運用面です。ツールは**生成・実測・閲覧と台帳運用・継続運用と共有**の役割ごとに選びます。
 
-```mermaid alt="CBOMの整備と運用のワークフロー。生成ツールで静的解析したJSONと、実測ツールで得たTLS・証明書観測を合わせ、ibisOffice等の閲覧・台帳運用ツールで担当・期限・判断を管理し、継続運用や監査共有へつなげる。"
+```mermaid alt="CBOMの整備と運用のワークフロー。生成ツールで静的解析したJSONと、実測ツールで得たTLS・証明書観測を合わせ、閲覧・台帳運用ツールで担当・期限・判断を管理し、継続運用や監査共有へつなげる。"
 flowchart LR
   classDef gen fill:#e8f3ed,stroke:#14583f,color:#162a25
   classDef obs fill:#fff2cc,stroke:#bf9000,color:#5c4a00
@@ -372,7 +372,7 @@ flowchart LR
 
   G["生成（静的・コンテナ）<br/>cdxgen / CBOMkit 等"]:::gen
   O["実測（TLS・証明書）<br/>OpenSSL / bssl / CDNログ"]:::obs
-  V["閲覧・台帳運用<br/>ibisOffice / CBOMkit UI"]:::view
+  V["閲覧・台帳運用<br/>表計算ソフト / CBOMkit UI 等"]:::view
   S["継続運用・監査共有<br/>(台帳更新・来歴検証)"]:::gen
 
   G --> V
@@ -387,15 +387,13 @@ flowchart LR
 | 発見の入口 | [GitHub AI Scan](https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/) | 開発基盤 | リポジトリ内の「弱い暗号」と「古典暗号」を指摘。完全な棚卸しではなく優先付けの出発点（[解説記事](github-ai-scan-crypto-alerts-2026-12-18.md)） |
 | 発見・統合 | [IBM Quantum Safe Explorer](https://www.ibm.com/think/news/ibm-quantum-safe-security-software-update-cryptographic-defenses) | 商用 | ソースコード走査に加え、アプリの通信インターフェース特定や暗号ポリシー違反検出に対応（[解説記事](ibm-quantum-safe-explorer-2026-12-15.md)） |
 | 実測・観測 | [OpenSSL 3.5+ `s_client`](https://docs.openssl.org/3.5/man1/openssl-s_client/)、BoringSSL `bssl`、Cloudflareログ | CLI・基盤ログ | 実際の接続で交渉された鍵交換グループ（`X25519MLKEM768`等）や証明書署名、`OriginTLSKeyExchangeGroup`を観測記録として取得（[実測記事](portal-tls.md)） |
-| 閲覧・台帳運用 | [`ibisOffice`](https://github.com/ibisjp/ibis-office)（ver.0.8.11〜） | OSS・デスクトップ/Web | 株式会社アイビスによるRust/GPUI製オフィススイート。`AGPL-3.0-only` で無償公開（製品・サービス組込み等でAGPL義務を負えない場合の商用ライセンスは条件・価格とも個別問い合わせ。[COMMERCIAL-LICENSE.md](https://github.com/ibisjp/ibis-office/blob/main/COMMERCIAL-LICENSE.md)）。CycloneDXのSBOM・CBOMやOSV-ScannerのJSONを脆弱性・資産確認用の表として開き、**担当・期限・判断を残したまま更新できる**（[2026年12月11日発表](https://prtimes.jp/main/html/rd/p/000000101.000015594.html)） |
+| 閲覧・台帳運用 | 表計算ソフト、[`CBOMkit`](https://github.com/cbomkit/cbomkit) のWeb UI、[`ibisOffice`](https://github.com/ibisjp/ibis-office) 等 | 各種 | CycloneDX JSON等を表として開き、担当・期限・判断を台帳として管理する。ツールごとにJSONの取り込み方法や更新時の挙動、ライセンス条件が異なるため、自組織の利用形態に合わせて選ぶ |
 
-### 閲覧・台帳運用に`ibisOffice`を使う意味とライセンス確認
+### 閲覧・台帳運用ツールの選び方
 
-開発チームやCIが出力したCycloneDX JSONをそのまま会議・監査・ベンダー調整に持ち込むと、非エンジニアが内容を確認しづらく、表計算ソフトへ手作業で転記すると「再スキャンのたびに過去の判断メモが上書きされて消える」問題が起きます。
+開発チームやCIが出力したCycloneDX JSONをそのまま会議・監査・ベンダー調整に持ち込むと、非エンジニアが内容を確認しづらく、表計算ソフトへ手作業で転記すると、再スキャンのたびに過去の判断メモが上書きされて消える問題が起きます。
 
-[`ibisOffice`](https://github.com/ibisjp/ibis-office)（0.8.11以降）は、CycloneDXのSBOM・CBOMやOSV-ScannerのJSONを表として開き、担当・期限・判断を残したまま更新できる点が実務にかみ合います。Windows・macOS・Linuxのデスクトップ版に加えてWebGPU対応ブラウザ版もあり、ローカルファイルを開いた場合の内容は外部サーバーへ送信されない仕様と案内されています。
-
-評価・利用にあたっては、まずライセンス条件を認識しておく必要があります。`ibisOffice`はGitHub上で**AGPL-3.0-only**として無償公開されており、手元での閲覧・評価はOSSとして利用できます。一方で、改変した版の配布やネットワーク越しに利用者へサービス提供する場合は、そのソースコード全体をAGPL-3.0で公開する義務が生じます（[COMMERCIAL-LICENSE.md](https://github.com/ibisjp/ibis-office/blob/main/COMMERCIAL-LICENSE.md)）。製品・サービスへの組み込みなどAGPL-3.0の条件を満たせない用途向けの商用ライセンスは、一般向けの定額販売ではなく条件・価格とも個別問い合わせと案内されているため、デスクトップ版での利用かWebシステムへの組込みかを含め、自組織のOSS利用・情報管理ポリシーと照らし合わせて評価・利用します。
+閲覧・台帳運用の手段としては、表計算ソフトへの取り込み、CBOMkitのようなWeb UI、JSONを表として開けるオフィススイート等があります。選ぶ際の観点は、再スキャン時に担当・期限・判断の記録を残したまま更新できるか、ファイルの内容が外部へ送信されない運用にできるか、そしてライセンス条件が自組織の利用形態（手元での利用か、配布・サービス提供を伴うか）に合うかです。特定のツールを前提にせず、この観点で比較して選ぶのが無難です。
 
 ## Step 3：待つ領域と乗り換える領域 — 形式別の具体的な移行パス
 
@@ -455,15 +453,16 @@ flowchart LR
 
 ## 未確認事項・今後の拡張
 
-- `ibisOffice`でのCycloneDX CBOM JSONの具体的な取り込み列・再更新時の挙動（今後、技術解説記事として実測手順をまとめる予定）
+- 閲覧・台帳運用ツールごとのCycloneDX CBOM JSONの取り込み列・再更新時の挙動の比較
 - Cloudflare以外の主要CDN各社における、エッジ〜オリジン間のPQC鍵交換・認証の対応状況比較
 - 2027年初頭に予定されている各国ガイダンスの更新（英NCSCの「後悔しない行動」・サプライヤー質問集・IPsec/PKI指針、米FAR調達規則案の公表内容など）の反映
 
 ## 更新履歴
 
+- 2026年12月24日：閲覧・台帳運用ツールの記載を、特定ツールの推奨に見えないよう一般的な選び方の観点に整理。
 - 2026年12月23日：Step 0として「暗号移行計画の前提条件5項目」「Most Valuable CBOM整備前の最低限5領域」「ベンダー照会前に原課で記入できる簡易チェックシート（Markdown／CSV）」「難易度×緊急度×4レーンの判定表（decision-table）」を新設し、Step 1のSSH点検に認証鍵P-384移行の速やかな実施とBSI 12月18日勧告・GitLab 19.7動向を追記。全体図・Step 2/3・[移行計画雛形](pqc-migration-plan-template.md)・[トップページ案内](index.md)を連携更新。
 - 2026年12月20日：[PQC移行計画の雛形と記入例](pqc-migration-plan-template.md)への導線を追加。
 - 2026年12月20日：Step 3を「待つ領域（PDF/PAdES、公開Web証明書、FIDO、C2PA）」と「別規格へ乗り換える領域（XML系 → OIDC/JOSE、CBOR/COSE、CMS/PDF、SD-JWT VC / ISO mdoc）」の2分類で再構成し、移行パス一覧Mermaid図・形式別早見表・JOSE/COSEおよびSD-JWT VC/mdocの補足解説を追加。
-- 2026年12月20日：Step 2に目標期限×リプレース時期の4レーンと3層棚卸しへの分岐を俯瞰するMermaid図を追加。`ibisOffice`のライセンス記載を一次資料（`COMMERCIAL-LICENSE.md`）に基づき、AGPL-3.0-onlyでの評価・利用条件と商用ライセンスの位置づけを明確化。
+- 2026年12月20日：Step 2に目標期限×リプレース時期の4レーンと3層棚卸しへの分岐を俯瞰するMermaid図を追加。閲覧・台帳運用ツールの記載を整理。
 - 2026年12月19日：リプレース時期を軸にした4レーンのトリアージと4つの判断観点を追加し、見通しが立たない領域（XML/SAML、公開Web証明書/MTC、FIDO・身分証、PDF/C2PA）の回避策・再開トリガー表を新設。ツール一覧表から特定サイト固有のジェネレーター表記を整理。
-- 2026年12月19日：初版公開。各国ガイダンスの比較、TLS 1.3移行におけるCDN活用と注意点、SBOM・CBOMの対象選定、ibisOfficeを含む整備・閲覧ツールを整理。
+- 2026年12月19日：初版公開。各国ガイダンスの比較、TLS 1.3移行におけるCDN活用と注意点、SBOM・CBOMの対象選定、整備・閲覧ツールを整理。
