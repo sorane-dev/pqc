@@ -112,6 +112,7 @@
     {
       "title": "各国・地域のPQC移行体制とガイド",
       "articles": [
+        "us-house-finance-pqc-letter-2026-12-22.html",
         "norway-nsm-pqc-roadmap-2026-12-15.html",
         "bank-of-canada-pqc-letter-2026-12-17.html",
         "ireland-ncsc-pqc-roadmap-2026-12-17.html",
@@ -176,6 +177,7 @@
     {
       "title": "暗号資産業界の耐量子ロードマップ",
       "articles": [
+        "arcium-devnet-post-quantum-2026-12-22.html",
         "aptos-slh-dsa-vote-2026-12-21.html",
         "canton-ml-dsa-activation-2026-12-19.html",
         "solana-pq-acceleration-2026-12-17.html",
@@ -189,6 +191,7 @@
     {
       "title": "PQC移行の実務計画と緊急対応",
       "articles": [
+        "marvell-liquidsecurity2-cmvp-pqc-2026-12-22.html",
         "meta-pqc-acceleration-2026-12-21.html",
         "microsoft-pqc-acceleration-2026-12-18.html",
         "github-ai-scan-crypto-alerts-2026-12-18.html",
