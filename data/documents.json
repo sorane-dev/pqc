@@ -742,6 +742,29 @@
         "cryptographic-inventory",
         "crypto-agility"
       ]
+    },
+    {
+      "checked_on": "2026-12-25",
+      "description": "市場参加者に適時でリスクに応じたPQC移行の加速を呼びかけ、棚卸し、優先順位、調達、試験、暗号アジリティ、マイルストーンの取組事項を示す声明。統一期限や法的義務は示されていない。",
+      "document_date": "2026-12-23",
+      "id": "iosco-pqc-statement-2026",
+      "kind": "方針",
+      "publisher": "IOSCO",
+      "state": "現行",
+      "tags": [
+        "policy",
+        "finance",
+        "migration",
+        "inventory"
+      ],
+      "terms": [
+        "migration-roadmap",
+        "cryptographic-inventory",
+        "crypto-agility"
+      ],
+      "title": "IOSCO 耐量子計算機暗号への移行に関する声明",
+      "url": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD836.pdf",
+      "version": "OR/14/26（2026年12月23日）"
     }
   ]
 }
