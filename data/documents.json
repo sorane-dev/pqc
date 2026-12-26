@@ -248,12 +248,12 @@
       "title": "電子政府調達で参照するCRYPTREC暗号リスト",
       "publisher": "CRYPTREC",
       "url": "https://www.cryptrec.go.jp/list.html",
-      "version": "LS-0001-2022R2",
+      "version": "LS-0001-2026",
       "kind": "方針",
-      "document_date": "2026-03-30",
-      "description": "電子政府推奨暗号リストのPQCリストと調達時の参照先。",
+      "document_date": "2026-12-25",
+      "description": "電子政府推奨暗号リストのPQCリスト（ML-DSA・SLH-DSA・ML-KEM掲載、Category 3以上推奨）と調達時の参照先。",
       "state": "現行",
-      "checked_on": "2026-12-12",
+      "checked_on": "2026-12-26",
       "terms": [
         "cryptrec"
       ]
