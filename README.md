@@ -13,7 +13,7 @@ soraneSitesのチェックアウトとNode.jsが必要です。CIは `.node-vers
 技術解説のフェンスはsoraneMarkで描画します。既定のチェックアウトは `../mark` です。別の場所にある場合は `SORANE_MARK_REPO` を指定します。確認する版はCIの `SORANE_MARK_COMMIT` に記録しています。チェックアウト先で `cargo build --locked --no-default-features --features diagrams,specifications --bin sorane-render` を実行してください。ビルド済みのバイナリは `SORANE_MARKUP_BIN` で指定できます。
 
 ```sh
-node tools/build-public.mjs
+node --conditions=sorane-source tools/build-public.mjs
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
@@ -25,7 +25,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 各ニュースの `description` には、何が起きたかを短く伝えるリードを書きます。トップの新着順・話題別ではリードと原典リンクを表示し、記事ページではリードの下に本文を掲載します。月別アーカイブと記事専用タグアーカイブでは、短い記事の本文も読めます。
 
-FAQの原稿は `data/faq.json` に保存します。`entries` で質問・回答・検索語を編集し、`sources` のIDで原典と確認日を関連付けます。質問のIDは既存のリンクで使うため維持します。`node tools/build-public.mjs` で `content/faq.md`、公開ページ、出典付きJSONを生成します。FAQの検索は掲載済みの質問・回答・検索語をブラウザー内で照合し、`?q=...&topic=...` で検索条件を共有できます。
+FAQの原稿は `data/faq.json` に保存します。`entries` で質問・回答・検索語を編集し、`sources` のIDで原典と確認日を関連付けます。質問のIDは既存のリンクで使うため維持します。`node --conditions=sorane-source tools/build-public.mjs` で `content/faq.md`、公開ページ、出典付きJSONを生成します。FAQの検索は掲載済みの質問・回答・検索語をブラウザー内で照合し、`?q=...&topic=...` で検索条件を共有できます。
 
 原典の改定が分かったら、`node tools/faq-source-impact.mjs nccoe asd-vendors` のように出典IDを指定すると、参照しているFAQを重複なく確認できます。原典を読み直して、必要な回答と出典の確認日を更新します。
 

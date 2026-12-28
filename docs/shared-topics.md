@@ -47,7 +47,7 @@ build:
 [ローカルプレビューの準備](../README.md#ローカルプレビュー) を済ませ、[公開ワークフロー](../.github/workflows/site.yml) の `SORANE_SITES_COMMIT` と `SORANE_MARK_COMMIT` に対応するチェックアウトを指定します。次は両リポジトリが隣にある場合の例です。
 
 ```sh
-SORANE_SITES_REPO=../sites SORANE_MARK_REPO=../mark node tools/build-public.mjs
+SORANE_SITES_REPO=../sites SORANE_MARK_REPO=../mark node --conditions=sorane-source tools/build-public.mjs
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 

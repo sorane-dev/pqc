@@ -10,19 +10,20 @@ import { glossaryBundle, glossaryPage, loadGlossary, verifyGlossaryIndexes } fro
 import { loadFaq, writeFaqContent } from "./render-faq.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const engine = resolve(root, process.env.SORANE_SITES_REPO || "../sites-pqc-cms");
+const engine = resolve(root, process.env.SORANE_SITES_REPO || "../sites");
 const mark = resolve(root, process.env.SORANE_MARK_REPO || "../mark");
 const cli = join(engine, "packages/cli/src/main.ts");
 const engineModule = (path) => import(pathToFileURL(join(engine, path)).href);
 const env = { ...process.env, SORANE_MARKUP_BIN: process.env.SORANE_MARKUP_BIN || join(mark, "target/debug/sorane-render") };
 const run = (...args) => execFileSync(process.execPath, args, { cwd: root, stdio: "inherit", env });
+const runCli = (...args) => run("--conditions=sorane-source", cli, ...args);
 
 run("tools/render-catalog.mjs");
 const faq = await loadFaq();
 const terms = await loadGlossary(root, engineModule);
 await writeFaqContent(faq, terms);
-run(cli, "validate", "--cwd", root);
-run(cli, "build", "--cwd", root, "--clean");
+runCli("validate", "--cwd", root);
+runCli("build", "--cwd", root, "--clean");
 
 const feed = JSON.parse(await readFile(new URL("../data/news-feed.json", import.meta.url), "utf8"));
 const outDir = join(root, "dist");
