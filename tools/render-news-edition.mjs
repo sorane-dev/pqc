@@ -504,23 +504,20 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
         const section = find(main, match);
         return section ? [{ id, title, html: serializeOuter(section) }] : [];
       }));
-    } else if (path === guidePage) {
-      const reference = required(main, byClass("reference-page"), "technical guides page");
-      // The guide introduction already covers the metadata summary.
-      const guideHeader = required(reference, byClass("reference-header"), "technical guides header");
-      guideHeader.childNodes = guideHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
-      const guides = news.filter((item) => item.tags.includes("technical-guides"));
-      const listing = `<section id="guides-list" aria-label="技術解説の記事一覧">${feedList(guides, 2)}</section>`;
+    } else if (path === guidePage || path === eventPage) {
+      const isGuidePage = path === guidePage;
+      const label = isGuidePage ? "technical guides" : "events";
+      const tag = isGuidePage ? "technical-guides" : "events";
+      const listId = isGuidePage ? "guides-list" : "events-list";
+      const listTitle = isGuidePage ? "技術解説の記事一覧" : "イベントの記事一覧";
+      const reference = required(main, byClass("reference-page"), `${label} page`);
+      // The page introduction already covers the metadata summary.
+      const refHeader = required(reference, byClass("reference-header"), `${label} header`);
+      refHeader.childNodes = refHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
+      const items = news.filter((item) => item.tags.includes(tag));
+      const listing = `<section id="${listId}" aria-label="${listTitle}">${feedList(items, 2)}</section>`;
       setContent(reference, serialize(reference) + listing);
-      registerLists(path, [{ id: "guides-list", title: "技術解説の記事一覧", html: listing }]);
-    } else if (path === eventPage) {
-      const reference = required(main, byClass("reference-page"), "events page");
-      const eventHeader = required(reference, byClass("reference-header"), "events header");
-      eventHeader.childNodes = eventHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
-      const events = news.filter((item) => item.tags.includes("events"));
-      const listing = `<section id="events-list" aria-label="イベントの記事一覧">${feedList(events, 2)}</section>`;
-      setContent(reference, serialize(reference) + listing);
-      registerLists(path, [{ id: "events-list", title: "イベントの記事一覧", html: listing }]);
+      registerLists(path, [{ id: listId, title: listTitle, html: listing }]);
     } else if (path === "faq.html") {
       const faqPage = required(main, byClass("faq-page"), "FAQ page");
       const faqHeader = required(faqPage, byClass("faq-header"), "FAQ header");
