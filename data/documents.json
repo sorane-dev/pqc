@@ -351,8 +351,28 @@
       "kind": "移行ガイド",
       "state": "現行",
       "document_date": null,
-      "checked_on": "2026-12-12",
-      "description": "従来方式とPQC標準の移行指針。12月3日にNISTが廃止時期の見直しを予告。",
+      "checked_on": "2026-12-31",
+      "description": "従来方式とPQC標準の移行指針。移行時期の指針は2026年12月30日のNIST移行表に置き換えられた。",
+      "terms": [
+        "ir-8547"
+      ]
+    },
+    {
+      "id": "nist-crypto-transitions-timelines",
+      "tags": [
+        "nist",
+        "migration",
+        "standards"
+      ],
+      "title": "暗号アルゴリズム移行表（Cryptographic Algorithm Transitions）",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines",
+      "version": "2026年12月30日改訂",
+      "kind": "移行ガイド",
+      "document_date": "2026-12-30",
+      "description": "方式ごとの状態（承認・非推奨・不許可）と変更日を示すNISTの移行表。384ビット未満の楕円曲線は今すぐ非推奨、2027年末後は不許可。SP 800-131AとIR 8547の移行指針を置き換える。",
+      "state": "現行",
+      "checked_on": "2026-12-31",
       "terms": [
         "ir-8547"
       ]
