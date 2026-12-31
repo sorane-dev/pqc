@@ -72,8 +72,12 @@ jobs:
           npm ci --prefix "$SORANE_SITES_REPO"
           node --conditions=sorane-source tools/build-public.mjs
           for page in index.html portal-tls.html faq.html archive/index.html; do
-            grep -Fq 'https://www.googletagmanager.com/gtag/js?id=G-9NGPSGN9HD' "dist/$page"
+            ! grep -Fq 'googletagmanager.com' "dist/$page"
+            ! grep -Fq 'G-9NGPSGN9HD' "dist/$page"
           done
+          test -s dist/.well-known/security.txt
+          grep -Eq '^  Strict-Transport-Security: .*preload' dist/_headers
+          grep -Fq "script-src 'self';" dist/_headers
           test -s dist/topics/index.html
           test -s dist/topics/tls.html
           grep -Fq 'topics/index.html' dist/index.html
@@ -222,7 +226,7 @@ jobs:
           printf '%s\n' "$headers" | grep -Eiq '^x-frame-options:[[:space:]]*DENY$'
           printf '%s\n' "$headers" | grep -Eiq '^strict-transport-security:'
           curl --fail --silent --show-error --retry 5 --max-time 20 https://pqc.sorane.dev/ |
-            grep -F 'https://www.googletagmanager.com/gtag/js?id=G-9NGPSGN9HD' > /dev/null
+            grep -vq 'G-9NGPSGN9HD'
           check_asset() {
             local path="$1"
             for attempt in {1..6}; do
@@ -235,7 +239,7 @@ jobs:
             echo "Public asset does not match the build: $path" >&2
             return 1
           }
-          for path in data/pqc-faq.json manifest.webmanifest sw.js assets/search.mjs assets/search-index.json assets/pqc-faq-ranker.mjs assets/webmcp.mjs assets/webmcp-content.json; do
+          for path in .well-known/security.txt data/pqc-faq.json manifest.webmanifest sw.js assets/search.mjs assets/search-index.json assets/pqc-faq-ranker.mjs assets/webmcp.mjs assets/webmcp-content.json; do
             check_asset "$path"
           done
           for file in site-manifest.json site-provenance.intoto.jsonl sbom.json build-sbom.json cbom.json; do
