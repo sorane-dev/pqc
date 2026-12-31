@@ -128,6 +128,7 @@
     {
       "title": "暗号研究を受けた移行方針",
       "articles": [
+        "usg-followup-joint-statement-pqc-2026-12-30.html",
         "go-256ecc-pqc-2026-12-17.html",
         "bsi-ecc-384-update-2026-12-18.html",
         "ny-psc-utilities-2026-12-12.html",
@@ -156,6 +157,8 @@
     {
       "title": "Ethereum・Solanaの耐量子署名計画",
       "articles": [
+        "ethereum-pq-orbit-izar-2026-12-22.html",
+        "lido-core-staking-pqai-plan-2026-12-28.html",
         "ethereum-hegota-2026-12-17.html",
         "ethereum-2026-12-08.html",
         "solana-2026-12-03.html"
