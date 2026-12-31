@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 import { execFileSync } from "node:child_process";
-import { cp, readFile, readdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { verifyWebMcpCoverage, verifyTopics } from "./verify-topics.mjs";
@@ -56,11 +57,35 @@ await cp(join(engine, "templates/default/assets/ai-labels"), join(root, "dist/as
 
 // soraneSites keeps these asset filenames stable, including its search index.
 const headersPath = new URL("../dist/_headers", import.meta.url);
-const headers = await readFile(headersPath, "utf8");
-await writeFile(headersPath, headers.replace(
+let headers = await readFile(headersPath, "utf8");
+headers = headers.replace(
   "Cache-Control: public, max-age=31536000, immutable",
   "Cache-Control: public, max-age=0, must-revalidate",
-));
+);
+if (!/^  Strict-Transport-Security:.*preload/m.test(headers)) {
+  headers = headers.replace(
+    /^  Strict-Transport-Security: max-age=\d+; includeSubDomains$/m,
+    "  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload",
+  );
+}
+if (!headers.includes("/.well-known/security.txt")) {
+  headers = `${headers.trimEnd()}\n\n/.well-known/security.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=3600\n`;
+}
+await writeFile(headersPath, headers);
+
+const securityTxtPath = join(outDir, ".well-known/security.txt");
+if (!existsSync(securityTxtPath)) {
+  await mkdir(join(outDir, ".well-known"), { recursive: true });
+  await writeFile(securityTxtPath, [
+    "Contact: mailto:security@sorane.dev",
+    "Contact: https://github.com/sorane-dev/pqc/security/advisories/new",
+    "Preferred-Languages: ja, en",
+    "Canonical: https://pqc.sorane.dev/.well-known/security.txt",
+    "Policy: https://sorane.dev/security.html",
+    "Expires: 2027-06-30T00:00:00Z",
+    "",
+  ].join("\n"));
+}
 
 await writeFile(new URL("../dist/_redirects", import.meta.url), [
   "/ /index.html 200",

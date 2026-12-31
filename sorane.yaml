@@ -3,7 +3,6 @@ site:
   title: PQC移行メモ
   description: 耐量子計算機暗号の動向と、実装・運用の知見
   base_url: https://pqc.sorane.dev
-  google_analytics_id: G-9NGPSGN9HD
   lang: ja
   favicon: assets/pqc-icon.svg
   organization:
@@ -96,6 +95,15 @@ build:
     glossary_bundle: true
     catalog: true
     llms_txt: true
+  security:
+    csp_profile: strict
+    link_scheme_check: error
+    security_txt:
+      contact:
+        - mailto:security@sorane.dev
+        - https://github.com/sorane-dev/pqc/security/advisories/new
+      preferred_languages: [ja, en]
+      policy: https://sorane.dev/security.html
 search:
   webmcp:
     read_page: true
