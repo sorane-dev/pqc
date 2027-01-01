@@ -129,6 +129,7 @@
       "title": "暗号研究を受けた移行方針",
       "articles": [
         "usg-followup-joint-statement-pqc-2026-12-30.html",
+        "ncsc-statement-us-update-2026-12-30.html",
         "go-256ecc-pqc-2026-12-17.html",
         "bsi-ecc-384-update-2026-12-18.html",
         "ny-psc-utilities-2026-12-12.html",
@@ -148,6 +149,7 @@
     {
       "title": "Bitcoinの耐量子署名と移行案",
       "articles": [
+        "bitcoin-waystone-secp256k1-standalone-2026-12-30.html",
         "bitget-pq-roadmap-2026-12-14.html",
         "bitcoin-design-2026-12-08.html",
         "bitcoin-devs-2026-12-04.html",
