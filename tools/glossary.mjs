@@ -14,7 +14,8 @@ export async function loadGlossary(root, engineModule) {
   for (const name of (await readdir(dir)).sort()) {
     if (!name.startsWith("term-") || !name.endsWith(".md")) continue;
     const file = join(dir, name);
-    const { concept } = parseConcept(file, name, await readFile(file, "utf8"));
+    const raw = await readFile(file, "utf8");
+    const { concept } = parseConcept(file, name, raw);
     if (isDraftFrontmatter(concept.frontmatter)) continue;
     const { term_id: id } = concept.frontmatter;
     if (concept.type !== "glossary-term" || typeof id !== "string" || !/^[a-z][a-z0-9-]*$/.test(id)
@@ -25,16 +26,16 @@ export async function loadGlossary(root, engineModule) {
       !title || URL.parse(resource)?.protocol !== "https:")) {
       throw new Error(`Missing glossary source or title: ${name}`);
     }
-    terms.set(id, { slug: name.slice(0, -3), concept });
+    terms.set(id, { slug: name.slice(0, -3), concept, file, raw });
   }
   return terms;
 }
 
 // Check that search results and WebMCP can return to the published terms and FAQ answers.
-export async function verifyGlossaryIndexes(outDir, terms, faq) {
+export async function verifyGlossaryIndexes(outDir, terms, faq, preloaded = {}) {
   const readIndex = async (name) => JSON.parse(await readFile(join(outDir, "assets", name), "utf8"));
-  const { chunks } = await readIndex("search-index.json");
-  const { pages } = await readIndex("webmcp-content.json");
+  const { chunks } = preloaded.searchIndex ?? await readIndex("search-index.json");
+  const { pages } = preloaded.webmcp ?? await readIndex("webmcp-content.json");
   const searchable = new Set(chunks.filter((c) => c.doc_type === "glossary-term").map((c) => c.url));
   const readable = new Set(pages.filter((p) => p.doc_type === "glossary-term" && p.sources?.length).map((p) => p.url));
   for (const { slug } of terms.values()) {

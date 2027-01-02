@@ -84,9 +84,11 @@ function required(node, match, label) {
   return child;
 }
 
-const html = (value = "") => value.replace(/[&<>"']/g, (char) => ({
+const defaultEscapeHtml = (value = "") => value.replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[char]));
+let escapeHtmlFn = defaultEscapeHtml;
+const html = (value = "") => escapeHtmlFn(value);
 const nodeText = (node) => node?.value ?? node?.childNodes?.map(nodeText).join("") ?? "";
 
 function publisherFrom(source) {
@@ -362,6 +364,12 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
   // Use the same HTML parser installed by the soraneSites build.
   const resolveModule = createRequire(join(engine, "package.json"));
   const { parse, parseFragment, serialize, serializeOuter } = await import(pathToFileURL(resolveModule.resolve("parse5")));
+  try {
+    const { escapeHtml } = await import(pathToFileURL(join(engine, "packages/core/src/html-escape.ts")).href);
+    escapeHtmlFn = typeof escapeHtml === "function" ? (value = "") => escapeHtml(value) : defaultEscapeHtml;
+  } catch {
+    escapeHtmlFn = defaultEscapeHtml;
+  }
   const filenames = (await readdir(outDir, { recursive: true }))
     .filter((path) => path.endsWith(".html") && path !== "assets/pwa-offline.html");
   const pages = new Map();
@@ -429,6 +437,14 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
     required(page, byClass("topic-links"), `tags for ${id}`);
     required(page, byClass("article-sources"), `sources for ${id}`);
   }
+  const idsByPage = new Map();
+  for (const [path, document] of pages) {
+    const ids = new Set();
+    for (const node of elements(document, (element) => attr(element, "id") !== undefined)) {
+      ids.add(attr(node, "id"));
+    }
+    idsByPage.set(path, ids);
+  }
   for (const [path, document] of pages) {
     const backlinks = new Set(elements(find(document, byClass("glossary-references")), byTag("a")));
     for (const link of elements(document, byTag("a"))) {
@@ -436,8 +452,8 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
       if (url?.origin !== portalOrigin) continue;
       if (!url.pathname.startsWith("/term-") && !backlinks.has(link)
         && !url.pathname.startsWith("/topics/") && !path.startsWith("topics/")) continue;
-      const target = pages.get(decodeURIComponent(url.pathname.slice(1)));
-      if (!target || (url.hash && !find(target, (node) => attr(node, "id") === decodeURIComponent(url.hash.slice(1))))) {
+      const targetIds = idsByPage.get(decodeURIComponent(url.pathname.slice(1)));
+      if (!targetIds || (url.hash && !targetIds.has(decodeURIComponent(url.hash.slice(1))))) {
         throw new Error(`Broken internal link in ${path}: ${url.href}`);
       }
     }
@@ -446,6 +462,18 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
   function setContent(node, markup) {
     node.childNodes = parseFragment(node, markup).childNodes;
     for (const child of node.childNodes) child.parentNode = node;
+  }
+
+  function appendContent(node, markup) {
+    const children = parseFragment(node, markup).childNodes;
+    for (const child of children) child.parentNode = node;
+    node.childNodes.push(...children);
+  }
+
+  function prependContent(node, markup) {
+    const children = parseFragment(node, markup).childNodes;
+    for (const child of children) child.parentNode = node;
+    node.childNodes.unshift(...children);
   }
 
   for (const [path, document] of pages) {
@@ -462,8 +490,10 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
       const parent = command.parentNode;
       command.attrs.push({ name: "tabindex", value: "0" });
       const [panel] = parseFragment(parent,
-        `<figure class="command-block"><figcaption>シェルコマンド</figcaption>${serializeOuter(command)}</figure>`,
+        '<figure class="command-block"><figcaption>シェルコマンド</figcaption></figure>',
       ).childNodes;
+      command.parentNode = panel;
+      panel.childNodes.push(command);
       panel.parentNode = parent;
       parent.childNodes[parent.childNodes.indexOf(command)] = panel;
     }
@@ -477,11 +507,11 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
     if (path === "faq.html") script = "faq-search.mjs";
     else if (path === "index.html" && news.length) script = "news-feed.mjs";
     else if (commands.length || find(body, byClass("prompt-preview"))) script = "article-copy.mjs";
-    const headHtml = serialize(head);
-    const markStyles = guide && !headHtml.includes("assets/sorane-mark.css")
+    const hasMarkStyles = Boolean(find(head, (node) => node.tagName === "link" && attr(node, "href")?.includes("assets/sorane-mark.css")));
+    const markStyles = guide && !hasMarkStyles
       ? `<link rel="stylesheet" href="${prefix}assets/sorane-mark.css">`
       : "";
-    setContent(head, headHtml + `${markStyles}<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
+    appendContent(head, `${markStyles}<link rel="stylesheet" href="${prefix}assets/news-edition.css">${script ? `<script type="module" src="${prefix}assets/${script}"></script>` : ""}`);
     setContent(header, siteHeader(prefix, active, path, site));
     const footerMetadata = find(footer, byClass("site-footer-meta"));
     const footerInfo = find(footer, byClass("site-footer-info"));
@@ -490,7 +520,11 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
       pages.has("archive/index.html"),
       footerInfo ? serializeOuter(footerInfo) : "",
       site.title,
-    ) + (footerMetadata ? serializeOuter(footerMetadata) : ""));
+    ));
+    if (footerMetadata) {
+      footerMetadata.parentNode = footer;
+      footer.childNodes.push(footerMetadata);
+    }
 
     if (path === "index.html") {
       setContent(main, frontPage(news, editorial, pages.has("archive/index.html"), featureArticle));
@@ -516,12 +550,12 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
       refHeader.childNodes = refHeader.childNodes.filter((node) => !hasClass(node, "reference-description"));
       const items = news.filter((item) => item.tags.includes(tag));
       const listing = `<section id="${listId}" aria-label="${listTitle}">${feedList(items, 2)}</section>`;
-      setContent(reference, serialize(reference) + listing);
+      appendContent(reference, listing);
       registerLists(path, [{ id: listId, title: listTitle, html: listing }]);
     } else if (path === "faq.html") {
       const faqPage = required(main, byClass("faq-page"), "FAQ page");
       const faqHeader = required(faqPage, byClass("faq-header"), "FAQ header");
-      setContent(faqHeader, serialize(faqHeader) + faqControls(faq));
+      appendContent(faqHeader, faqControls(faq));
       const questions = [...elements(faqPage, byClass("faq"))];
       if (questions.length !== faq.entries.size) throw new Error("FAQ output has a different question count from the catalogue");
       for (const question of questions) {
@@ -532,15 +566,17 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
         question.attrs.push({ name: "data-faq-answer", value: entry.answer });
         question.attrs.push({ name: "data-faq-keywords", value: entry.keywords.join(" ") });
         const topic = faq.topics.get(entry.topic).title;
-        setContent(question, `<p class="faq-topic-label">${html(topic)}</p>${serialize(question)}`);
+        prependContent(question, `<p class="faq-topic-label">${html(topic)}</p>`);
       }
       const directory = faqSourceDirectory(faq);
-      setContent(faqPage, serialize(faqPage) + directory);
+      appendContent(faqPage, directory);
       registerLists(path, [{ id: "faq-sources", title: "収録したFAQの原典とデータ", html: directory }]);
     } else if (path === "search.html") {
       const intro = find(main, byClass("search-intro"));
       const search = required(main, byClass("search"), "search interface");
-      setContent(main, `<header class="page-heading"><h1>サイト内検索</h1>${intro ? serializeOuter(intro) : ""}</header>${serializeOuter(search)}`);
+      setContent(main, `<header class="page-heading"><h1>サイト内検索</h1>${intro ? serializeOuter(intro) : ""}</header>`);
+      search.parentNode = main;
+      main.childNodes.push(search);
     } else if (articles.has(path)) {
       const article = articles.get(path);
       const articlePage = find(main, byClass("article-page"));
@@ -550,7 +586,7 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
       const formattedDate = dateLabel(attr(time, "datetime"));
       if (formattedDate) setContent(time, formattedDate);
       if (meta && article.publisher) {
-        setContent(meta, `<span class="news-publisher">${html(article.publisher)}</span>${serialize(meta)}`);
+        prependContent(meta, `<span class="news-publisher">${html(article.publisher)}</span>`);
       }
       const titleIndex = articleHead.childNodes.findIndex(byTag("h1"));
       if (article.lead && titleIndex >= 0) {
@@ -558,12 +594,11 @@ export async function renderNewsEdition(outDir, engine, site, editorial, faq, te
         lead.parentNode = articleHead;
         articleHead.childNodes.splice(titleIndex + 1, 0, lead);
       }
-      const [license] = parseFragment(articlePage,
+      appendContent(
+        articlePage,
         '<p class="article-license">この記事のオリジナル部分は <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> で再利用できます。' +
         ` <a href="${prefix}license.html">適用範囲と出典表示</a></p>`,
-      ).childNodes;
-      license.parentNode = articlePage;
-      articlePage.childNodes.push(license);
+      );
     } else {
       for (const row of elements(main, byClass("blog-list-item"))) {
         const item = listItem(row, path, byClass("blog-list-title"));

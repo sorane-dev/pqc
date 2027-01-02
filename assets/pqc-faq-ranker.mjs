@@ -43,16 +43,35 @@ export function rankFaqSearch(search, rawQuery) {
   return [...new Set([...phrase, ...related])].map((order) => search.records[order]);
 }
 
-let search;
+let searchPromise;
+
+function loadFaqSearch() {
+  if (!searchPromise) {
+    searchPromise = fetch(new URL("../data/pqc-faq.json", import.meta.url))
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`FAQ data unavailable (${response.status})`);
+        const { entries } = await response.json();
+        return prepareFaqSearch(entries.map((entry) => ({ ...entry, keywords: entry.keywords.join(" ") })));
+      })
+      .catch((error) => {
+        searchPromise = undefined;
+        throw error;
+      });
+  }
+  return searchPromise;
+}
 
 export async function rankFaq(query, { signal } = {}) {
   signal?.throwIfAborted();
-  if (!search) {
-    const response = await fetch(new URL("../data/pqc-faq.json", import.meta.url), { signal });
-    if (!response.ok) throw new Error(`FAQ data unavailable (${response.status})`);
-    const { entries } = await response.json();
-    signal?.throwIfAborted();
-    search = prepareFaqSearch(entries.map(entry => ({ ...entry, keywords: entry.keywords.join(" ") })));
-  }
+  const loaded = loadFaqSearch();
+  const search = await (signal ? new Promise((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    signal.addEventListener("abort", onAbort, { once: true });
+    loaded.then(
+      (value) => { signal.removeEventListener("abort", onAbort); resolve(value); },
+      (error) => { signal.removeEventListener("abort", onAbort); reject(error); },
+    );
+  }) : loaded);
+  signal?.throwIfAborted();
   return rankFaqSearch(search, query).map(({ id }) => `faq.html#${id}`);
 }
