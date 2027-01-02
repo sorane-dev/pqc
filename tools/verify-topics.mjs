@@ -4,11 +4,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 // Check published projections, including the ID of each answer and each document.
-export async function verifyTopics(outDir, registry, feed, faq, terms) {
+export async function verifyTopics(outDir, registry, feed, faq, terms, preloaded = {}) {
   const read = async path => JSON.parse(await readFile(join(outDir, path), "utf8"));
-  const { chunks } = await read("assets/search-index.json");
-  const { pages } = await read("assets/webmcp-content.json");
-  const { documents } = await read("../data/documents.json");
+  const { chunks } = preloaded.searchIndex ?? await read("assets/search-index.json");
+  const { pages } = preloaded.webmcp ?? await read("assets/webmcp-content.json");
+  const documents = Array.isArray(preloaded.documents)
+    ? preloaded.documents
+    : (preloaded.documents?.documents ?? (await read("../data/documents.json")).documents);
   const ids = new Set(Object.keys(registry));
   const valid = tags => Array.isArray(tags) && tags.length && tags.every(id => ids.has(id))
     && tags.length === new Set(tags).size;
@@ -16,11 +18,21 @@ export async function verifyTopics(outDir, registry, feed, faq, terms) {
     if (!valid(filter.tags)) throw new Error("Unknown feed tag in " + filter.id);
   }
   const published = new Map(pages.map(page => [page.url, page]));
+  const chunksByUrl = new Map();
+  for (const chunk of chunks) {
+    let list = chunksByUrl.get(chunk.url);
+    if (!list) {
+      list = [];
+      chunksByUrl.set(chunk.url, list);
+    }
+    list.push(chunk);
+  }
   function check(url, anchor, expected) {
     const page = published.get(url);
     const entry = anchor ? page?.sections.find(section => section.id === anchor) : page;
     const tags = entry?.tags;
-    const hits = chunks.filter(chunk => chunk.url === url && (!anchor || chunk.heading_slug === anchor));
+    const urlChunks = chunksByUrl.get(url) ?? [];
+    const hits = anchor ? urlChunks.filter(chunk => chunk.heading_slug === anchor) : urlChunks;
     if (!valid(tags) || (expected && (!valid(expected) || tags.length !== expected.length
       || expected.some(tag => !tags.includes(tag)))) || !hits.length
       || hits.some(hit => tags.some(tag => !hit.tags.split(",").includes(tag)))) {

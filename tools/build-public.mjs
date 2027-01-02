@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { verifyWebMcpCoverage, verifyTopics } from "./verify-topics.mjs";
+import { renderCatalog } from "./render-catalog.mjs";
 import { renderNewsEdition } from "./render-news-edition.mjs";
 import { glossaryBundle, glossaryPage, loadGlossary, verifyGlossaryIndexes } from "./glossary.mjs";
 import { loadFaq, writeFaqContent } from "./render-faq.mjs";
@@ -19,9 +20,9 @@ const env = { ...process.env, SORANE_MARKUP_BIN: process.env.SORANE_MARKUP_BIN |
 const run = (...args) => execFileSync(process.execPath, args, { cwd: root, stdio: "inherit", env });
 const runCli = (...args) => run("--conditions=sorane-source", cli, ...args);
 
-run("tools/render-catalog.mjs");
 const faq = await loadFaq();
 const terms = await loadGlossary(root, engineModule);
+const { documents } = await renderCatalog({ terms });
 await writeFaqContent(faq, terms);
 runCli("validate", "--cwd", root);
 runCli("build", "--cwd", root, "--clean");
@@ -30,18 +31,20 @@ const feed = JSON.parse(await readFile(new URL("../data/news-feed.json", import.
 const outDir = join(root, "dist");
 const { loadSoraneConfig } = await engineModule("packages/cli/src/config-load.ts");
 const config = loadSoraneConfig(root);
-await verifyGlossaryIndexes(outDir, terms, faq);
-await verifyTopics(outDir, config.build.topics, feed, faq, terms);
-const { extendWebMcpLists, webMcpGeneratedList } = await engineModule("packages/core/src/webmcp-lists.ts");
 const manifestPath = join(outDir, "assets/webmcp-content.json");
-const webmcp = JSON.parse(await readFile(manifestPath, "utf8"));
+const indexPath = join(outDir, "assets/search-index.json");
+const [webmcp, index] = await Promise.all([
+  readFile(manifestPath, "utf8").then(JSON.parse),
+  readFile(indexPath, "utf8").then(JSON.parse),
+]);
+await verifyGlossaryIndexes(outDir, terms, faq, { searchIndex: index, webmcp });
+await verifyTopics(outDir, config.build.topics, feed, faq, terms, { searchIndex: index, webmcp, documents });
+const { extendWebMcpLists, webMcpGeneratedList } = await engineModule("packages/core/src/webmcp-lists.ts");
 const recentArticles = await renderNewsEdition(outDir, engine, config.site, feed, faq, terms, (url, sections) => {
   extendWebMcpLists(webmcp, url, sections.map(({ id, title, html }) => webMcpGeneratedList(html, title, id)));
 });
 await writeFile(manifestPath, JSON.stringify(webmcp) + "\n");
 await verifyWebMcpCoverage(outDir, config.site.base_url, webmcp);
-const indexPath = join(outDir, "assets/search-index.json");
-const index = JSON.parse(await readFile(indexPath, "utf8"));
 const { indexPublicNavigation } = await engineModule("packages/search/src/index.ts");
 indexPublicNavigation(index, webmcp.pages, config.build.security?.search_snippet_only);
 index.faq_ranker = "pqc-faq-ranker.mjs";
